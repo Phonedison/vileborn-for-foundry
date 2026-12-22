@@ -72,7 +72,8 @@
     },
     "Error": {
       "Permission": "Você não pode editar este personagem.",
-      "Update": "Falha ao atualizar o personagem. Consulte o console."
+      "Update": "Falha ao atualizar o personagem. Consulte o console.",
+      "InvalidCommand": "Não foi possível executar a ação do personagem."
     }
   }
 }

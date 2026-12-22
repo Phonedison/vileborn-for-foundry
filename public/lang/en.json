@@ -72,7 +72,8 @@
     },
     "Error": {
       "Permission": "You cannot edit this character.",
-      "Update": "Character update failed. See console."
+      "Update": "Character update failed. See console.",
+      "InvalidCommand": "Unable to execute the character command."
     }
   }
 }
