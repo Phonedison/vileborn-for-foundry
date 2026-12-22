@@ -8,10 +8,10 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
+    "verbatimModuleSyntax": false,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "verbatimModuleSyntax": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["node", "vite/client", "@dfreds/foundry-types"],
     "paths": {
