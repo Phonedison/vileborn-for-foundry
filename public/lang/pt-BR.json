@@ -1,0 +1,12 @@
+{
+  "VILEBORN": {
+    "Actor": {
+      "character": "Personagem"
+    },
+    "Fields": {
+      "HP": "Vida",
+      "Resolve": "Determinação",
+      "Biography": "Biografia"
+    }
+  }
+}
