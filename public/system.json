@@ -7,16 +7,30 @@
     "minimum": "14",
     "maximum": "14"
   },
-  "authors": [{ "name": "Lucas Leal da Silva (Phonedison)" }],
+  "authors": [
+    {
+      "name": "Lucas Leal da Silva (Phonedison)"
+    }
+  ],
   "esmodules": ["vileborn.mjs"],
   "styles": ["vileborn.css"],
   "languages": [
-    { "lang": "en", "name": "English", "path": "lang/en.json" },
-    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
   ],
   "documentTypes": {
     "Actor": {
-      "character": { "htmlFields": ["biography"] }
+      "character": {
+        "htmlFields": ["biography"]
+      }
     }
   }
 }
