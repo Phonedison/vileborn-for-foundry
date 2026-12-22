@@ -1,5 +1,3 @@
-import { localize } from "@/utils/i18n.ts";
-import { notify } from "@/utils/notifications.ts";
 import type { DocumentSheetRenderOptions } from "@client/applications/api/document-sheet.mjs";
 import type Actor from "@client/documents/actor.mjs";
 import {
@@ -21,6 +19,9 @@ import type { CharacterCommand } from "../rules/character.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
 import { updateCharacter } from "../services/character-service.ts";
 
+import { openRollDialog } from "../applications/roll-dialog.ts";
+import { notify } from "../utils/notifications.ts";
+
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
@@ -31,7 +32,10 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
     classes: ["vileborn", "sheet", "actor", "character"],
     position: { width: 680, height: 720 },
     form: { submitOnChange: false, closeOnSubmit: false },
-    actions: { characterCommand: VilebornCharacterSheet.onCommand },
+    actions: {
+      characterCommand: VilebornCharacterSheet.onCommand,
+      rollApproach: VilebornCharacterSheet.onRoll,
+    },
   };
 
   static override PARTS = {
@@ -54,6 +58,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
       actor,
       system: actor.system,
       editable: this.isEditable,
+      canRoll: this.isEditable && actor.isOwner && actor.canAct,
       approaches: APPROACHES.map((id) => ({
         id,
         label: APPROACH_LABELS[id],
@@ -87,7 +92,25 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
       outOfPlay: state.outOfPlay,
     };
   }
-
+  static async onRoll(
+    this: unknown,
+    _event: Event,
+    target: HTMLElement,
+  ): Promise<void> {
+    if (
+      !(this instanceof VilebornCharacterSheet) ||
+      !this.isEditable ||
+      !(this.actor instanceof VilebornActor)
+    )
+      return;
+    const { approach, kind } = target.dataset;
+    if (
+      !isApproach(approach) ||
+      (kind !== "test" && kind !== "reaction" && kind !== "dark")
+    )
+      return;
+    await openRollDialog(this.actor, approach, kind);
+  }
   static async onCommand(
     this: unknown,
     _event: Event,
@@ -155,7 +178,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
       await this.render();
     } catch (error) {
       console.error("vileborn | Character command failed", error);
-      notify.error(localize("VILEBORN.Error.InvalidCommand"));
+      notify.error("VILEBORN.Error.Update");
     } finally {
       if (target instanceof HTMLButtonElement) target.disabled = false;
     }
