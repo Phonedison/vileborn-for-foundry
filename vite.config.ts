@@ -1,7 +1,9 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+
 const fromRoot = (path: string) =>
   fileURLToPath(new URL(path, import.meta.url));
+
 export default defineConfig(({ mode }) => ({
   base: "./",
   publicDir: "public",
