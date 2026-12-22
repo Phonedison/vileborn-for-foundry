@@ -8,12 +8,6 @@
     "Actor": {
       "character": "Vileborn character sheet"
     },
-    "Fields": {
-      "Name": "Name",
-      "HP": "Health (prototype)",
-      "Resolve": "Resolve (prototype)",
-      "Biography": "Biography"
-    },
     "Approach": {
       "Strength": "Strength",
       "Will": "Will",
@@ -29,6 +23,56 @@
       "Fear": "Fear",
       "Confusion": "Confusion",
       "Anger": "Anger"
+    },
+    "Effect": {
+      "Anxiety": "−1 to Reason, Precision and Subterfuge tests.",
+      "Exhaustion": "−1 to Strength, Will and Influence tests.",
+      "Shame": "Personality cannot be used.",
+      "Fear": "Training cannot be used.",
+      "Confusion": "Motivations cannot be used.",
+      "Anger": "Bonds cannot be used."
+    },
+    "Fields": {
+      "Name": "Name",
+      "Biography": "Biography",
+      "DistinguishingMark": "Distinguishing mark",
+      "PastEvent": "Past event",
+      "Approaches": "Approaches",
+      "Personality": "Personality",
+      "Training": "Training",
+      "Conditions": "Conditions",
+      "Wounds": "Wounds",
+      "Identity": "Identity",
+      "TestModifier": "Test modifier",
+      "NewTrait": "New trait",
+      "WoundDescription": "Wound description (optional)",
+      "UnnamedWound": "Wound"
+    },
+    "State": {
+      "OutOfPlay": "Out of play — cannot act or take tests",
+      "InPlay": "In play",
+      "Blocked": "Blocked by a condition",
+      "Marked": "Marked",
+      "Unmarked": "Unmarked"
+    },
+    "Actions": {
+      "Apply": "Apply",
+      "Add": "Add",
+      "Remove": "Remove",
+      "Suffer": "Suffer",
+      "SufferAgain": "Suffer again (+1 wound)",
+      "Heal": "Heal",
+      "Wound": "Suffer wound",
+      "Return": "Return to play",
+      "SaveIdentity": "Save identity"
+    },
+    "Help": {
+      "Return": "Confirm only when the scene is safe and ends, or an ally succeeds in a test to bring the character back.",
+      "SaveIdentity": "Save identity before using mechanical actions, which may refresh the sheet."
+    },
+    "Error": {
+      "Permission": "You cannot edit this character.",
+      "Update": "Character update failed. See console."
     }
   }
 }

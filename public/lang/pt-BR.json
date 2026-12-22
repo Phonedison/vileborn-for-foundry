@@ -8,12 +8,6 @@
     "Actor": {
       "character": "Ficha de Maculado"
     },
-    "Fields": {
-      "Name": "Nome",
-      "HP": "Vida (protótipo)",
-      "Resolve": "Determinação (protótipo)",
-      "Biography": "Biografia"
-    },
     "Approach": {
       "Strength": "Força",
       "Will": "Vontade",
@@ -29,6 +23,56 @@
       "Fear": "Medo",
       "Confusion": "Confusão",
       "Anger": "Raiva"
+    },
+    "Effect": {
+      "Anxiety": "−1 em testes de Razão, Precisão e Subterfúgio.",
+      "Exhaustion": "−1 em testes de Força, Vontade e Influência.",
+      "Shame": "Não pode usar Personalidade.",
+      "Fear": "Não pode usar Treinamento.",
+      "Confusion": "Não pode usar Motivações.",
+      "Anger": "Não pode usar Vínculos."
+    },
+    "Fields": {
+      "Name": "Nome",
+      "Biography": "Biografia",
+      "DistinguishingMark": "Marca distintiva",
+      "PastEvent": "Evento do passado",
+      "Approaches": "Abordagens",
+      "Personality": "Personalidade",
+      "Training": "Treinamento",
+      "Conditions": "Condições",
+      "Wounds": "Feridas",
+      "Identity": "Identidade",
+      "TestModifier": "Modificador de teste",
+      "NewTrait": "Novo traço",
+      "WoundDescription": "Descrição da ferida (opcional)",
+      "UnnamedWound": "Ferida"
+    },
+    "State": {
+      "OutOfPlay": "Fora de Jogo — não pode agir ou enfrentar testes",
+      "InPlay": "Em jogo",
+      "Blocked": "Bloqueado por uma condição",
+      "Marked": "Marcada",
+      "Unmarked": "Não marcada"
+    },
+    "Actions": {
+      "Apply": "Aplicar",
+      "Add": "Adicionar",
+      "Remove": "Remover",
+      "Suffer": "Sofrer",
+      "SufferAgain": "Sofrer novamente (+1 ferida)",
+      "Heal": "Curar",
+      "Wound": "Sofrer ferida",
+      "Return": "Voltar ao jogo",
+      "SaveIdentity": "Salvar identidade"
+    },
+    "Help": {
+      "Return": "Confirme apenas ao fim da cena sem ameaças ou após um teste bem-sucedido de um aliado para trazer o personagem de volta.",
+      "SaveIdentity": "Salve a identidade antes de usar ações mecânicas, que podem atualizar a ficha."
+    },
+    "Error": {
+      "Permission": "Você não pode editar este personagem.",
+      "Update": "Falha ao atualizar o personagem. Consulte o console."
     }
   }
 }
