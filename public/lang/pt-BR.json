@@ -1,12 +1,28 @@
 {
+  "TYPES": { "Actor": { "character": "Maculado" } },
   "VILEBORN": {
-    "Actor": {
-      "character": "Personagem"
-    },
+    "Actor": { "character": "Ficha de Maculado" },
     "Fields": {
-      "HP": "Vida",
-      "Resolve": "Determinação",
+      "Name": "Nome",
+      "HP": "Vida (protótipo)",
+      "Resolve": "Determinação (protótipo)",
       "Biography": "Biografia"
+    },
+    "Approach": {
+      "Strength": "Força",
+      "Will": "Vontade",
+      "Influence": "Influência",
+      "Reason": "Razão",
+      "Precision": "Precisão",
+      "Subterfuge": "Subterfúgio"
+    },
+    "Condition": {
+      "Anxiety": "Ansiedade",
+      "Exhaustion": "Exaustão",
+      "Shame": "Vergonha",
+      "Fear": "Medo",
+      "Confusion": "Confusão",
+      "Anger": "Raiva"
     }
   }
 }

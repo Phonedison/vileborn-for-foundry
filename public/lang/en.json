@@ -1,0 +1,28 @@
+{
+  "TYPES": { "Actor": { "character": "Vileborn" } },
+  "VILEBORN": {
+    "Actor": { "character": "Vileborn character sheet" },
+    "Fields": {
+      "Name": "Name",
+      "HP": "Health (prototype)",
+      "Resolve": "Resolve (prototype)",
+      "Biography": "Biography"
+    },
+    "Approach": {
+      "Strength": "Strength",
+      "Will": "Will",
+      "Influence": "Influence",
+      "Reason": "Reason",
+      "Precision": "Precision",
+      "Subterfuge": "Subterfuge"
+    },
+    "Condition": {
+      "Anxiety": "Anxiety",
+      "Exhaustion": "Exhaustion",
+      "Shame": "Shame",
+      "Fear": "Fear",
+      "Confusion": "Confusion",
+      "Anger": "Anger"
+    }
+  }
+}

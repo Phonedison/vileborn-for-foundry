@@ -1,33 +1,22 @@
 {
   "id": "vileborn",
   "title": "Vileborn",
-  "description": "Sistema não-oficial de Vileborn para Foundry VTT.",
+  "description": "Unofficial Vileborn game system for Foundry Virtual Tabletop. Private development project.",
   "version": "0.1.0",
   "compatibility": {
     "minimum": "14",
-    "verified": "14"
+    "maximum": "14"
   },
   "authors": [{ "name": "Lucas Leal da Silva (Phonedison)" }],
   "esmodules": ["vileborn.mjs"],
   "styles": ["vileborn.css"],
   "languages": [
-    {
-      "lang": "pt-BR",
-      "name": "Português (Brasil)",
-      "path": "lang/pt-BR.json"
-    }
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }
   ],
   "documentTypes": {
     "Actor": {
-      "character": {
-        "htmlFields": ["biography"]
-      }
+      "character": { "htmlFields": ["biography"] }
     }
-  },
-  "grid": {
-    "distance": 1.5,
-    "units": "m"
-  },
-  "primaryTokenAttribute": "hp",
-  "secondaryTokenAttribute": "resolve"
+  }
 }
