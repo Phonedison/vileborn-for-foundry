@@ -1,33 +1,28 @@
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
-export default defineConfig({
-  base: "/systems/vileborn/",
+const fromRoot = (path: string) =>
+  fileURLToPath(new URL(path, import.meta.url));
+
+export default defineConfig(({ mode }) => ({
+  base: "./",
   publicDir: "public",
   resolve: {
     alias: {
-      "@": resolve(__dirname, "src"),
+      "@": fromRoot("./src"),
     },
   },
   build: {
+    target: "es2022",
     outDir: "dist",
     emptyOutDir: true,
-    sourcemap: true,
+    sourcemap: mode === "development",
+    minify: false,
     lib: {
-      entry: resolve(__dirname, "src/vileborn.ts"),
-      name: "Vileborn",
+      entry: fromRoot("./src/vileborn.ts"),
       formats: ["es"],
       fileName: () => "vileborn.mjs",
-    },
-    rollupOptions: {
-      output: {
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.names?.some((name) => name.endsWith(".css"))) {
-            return "vileborn.css";
-          }
-          return "assets/[name][extname]";
-        },
-      },
+      cssFileName: "vileborn",
     },
   },
-});
+}));
