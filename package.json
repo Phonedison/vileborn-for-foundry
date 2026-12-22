@@ -3,9 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24.14.1 <25"
+  },
   "scripts": {
-    "dev": "vite build --watch",
-    "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit"
+    "dev": "vite build --watch --mode development",
+    "build": "npm run check && vite build",
+    "typecheck": "tsc --noEmit",
+    "i18n:check": "node scripts/validate-i18n.mjs",
+    "check": "npm run typecheck && npm run i18n:check"
+  },
+  "devDependencies": {
+    "@dfreds/foundry-types": "14.369.1",
+    "@types/node": "^24.0.0",
+    "sass": "^1.97.0",
+    "typescript": "~7.0.0",
+    "vite": "^8.0.0"
   }
 }
