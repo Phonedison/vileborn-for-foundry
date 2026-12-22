@@ -1,0 +1,248 @@
+import type { Approach, ApproachDie } from "../../config/approaches.ts";
+import { isApproach, isApproachDie } from "../../config/approaches.ts";
+import type { CharacterState } from "../character.ts";
+import { canAct, conditionModifier, isFeatureBlocked } from "../character.ts";
+
+export const DIFFICULTIES = [4, 5, 6, 7] as const;
+export const DARK_THRESHOLDS = [9, 6, 3] as const;
+
+export type RollKind = "test" | "reaction" | "dark";
+export type Edge = "advantage" | "disadvantage" | "neutral";
+export type DarkThreshold = (typeof DARK_THRESHOLDS)[number];
+
+export interface RollRequest {
+  kind: RollKind;
+  approach: Approach;
+  difficulty: number;
+  personality: boolean;
+  training: boolean;
+  modifier: number;
+  advantages: number;
+  disadvantages: number;
+  darkness: DarkThreshold;
+  objective: string;
+}
+
+export interface RollPlan extends RollRequest {
+  faces: ApproachDie;
+  count: number;
+  conditionPenalty: number;
+  totalModifier: number;
+  edge: Edge;
+}
+
+export interface DieResult {
+  index: number;
+  natural: number;
+  adjusted: number;
+}
+
+export interface Reroll {
+  index: number;
+  before: number;
+  after: number;
+}
+
+export interface Outcome {
+  dice: DieResult[];
+  kept: DieResult;
+  successes: number;
+  setbacks: number;
+  darknessSetbacks: number;
+  totalSetbacks: number;
+  reactionPassed: boolean | null;
+  darknessResult: number | null;
+  reroll: Reroll | null;
+}
+
+export const resolveEdge = (
+  advantages: number,
+  disadvantages: number,
+): Edge => {
+  if (
+    ![advantages, disadvantages].every((n) => Number.isSafeInteger(n) && n >= 0)
+  )
+    throw new Error("Invalid advantage sources");
+  return advantages > disadvantages
+    ? "advantage"
+    : advantages < disadvantages
+      ? "disadvantage"
+      : "neutral";
+};
+
+export const buildPlan = (
+  state: CharacterState,
+  request: RollRequest,
+): RollPlan => {
+  if (!canAct(state)) throw new Error("Out of play");
+
+  if (
+    !isApproach(request.approach) ||
+    !["test", "reaction", "dark"].includes(request.kind)
+  )
+    throw new Error("Invalid roll kind or approach");
+
+  if (
+    !Number.isSafeInteger(request.difficulty) ||
+    !Number.isSafeInteger(request.modifier)
+  )
+    throw new Error("Invalid difficulty or modifier");
+
+  if (!DARK_THRESHOLDS.includes(request.darkness))
+    throw new Error("Invalid darkness threshold");
+
+  const faces = state.approaches[request.approach];
+
+  if (!isApproachDie(faces)) throw new Error("Invalid approach die");
+
+  const edge = resolveEdge(request.advantages, request.disadvantages);
+
+  const reaction = request.kind === "reaction";
+
+  const personality =
+    !reaction &&
+    request.personality &&
+    state.personality.length > 0 &&
+    !isFeatureBlocked(state, "personality");
+
+  const training =
+    !reaction &&
+    request.training &&
+    state.training.length > 0 &&
+    !isFeatureBlocked(state, "training");
+
+  const conditionPenalty = reaction
+    ? 0
+    : conditionModifier(state, request.approach);
+
+  const totalModifier = request.modifier + conditionPenalty;
+
+  if (!Number.isSafeInteger(totalModifier))
+    throw new Error("Invalid total modifier");
+
+  return {
+    ...request,
+    personality,
+    training,
+    faces,
+    edge,
+    conditionPenalty,
+    totalModifier,
+    count: reaction
+      ? edge === "neutral"
+        ? 1
+        : 2
+      : 1 + Number(personality) + Number(training),
+  };
+};
+
+const validateDice = (plan: RollPlan, dice: readonly number[]): void => {
+  if (
+    dice.length !== plan.count ||
+    !dice.every((n) => Number.isInteger(n) && n >= 1 && n <= plan.faces)
+  )
+    throw new Error("Invalid dice results");
+};
+
+export const eligibleRerolls = (
+  plan: RollPlan,
+  dice: readonly number[],
+): number[] => {
+  validateDice(plan, dice);
+  if (plan.kind === "reaction" || plan.edge === "neutral") return [];
+  return dice.flatMap((n, i) =>
+    (
+      plan.edge === "advantage"
+        ? n + plan.totalModifier <= plan.difficulty
+        : n + plan.totalModifier >= plan.difficulty
+    )
+      ? [i]
+      : [],
+  );
+};
+
+export const resolveRoll = (
+  plan: RollPlan,
+  initial: readonly number[],
+  darkness: number | null = null,
+  reroll: Reroll | null = null,
+): Outcome => {
+  validateDice(plan, initial);
+
+  const eligible = eligibleRerolls(plan, initial);
+
+  if (plan.edge === "disadvantage" && eligible.length && !reroll)
+    throw new Error("Mandatory reroll missing");
+
+  const values = [...initial];
+
+  if (reroll) {
+    if (
+      !eligible.includes(reroll.index) ||
+      initial[reroll.index] !== reroll.before ||
+      !Number.isInteger(reroll.after) ||
+      reroll.after < 1 ||
+      reroll.after > plan.faces
+    )
+      throw new Error("Invalid reroll");
+
+    values[reroll.index] = reroll.after;
+  }
+
+  if (plan.kind === "dark") {
+    if (
+      darkness === null ||
+      !Number.isInteger(darkness) ||
+      darkness < 1 ||
+      darkness > 12
+    )
+      throw new Error("Invalid darkness die");
+  } else if (darkness !== null) throw new Error("Unexpected darkness die");
+
+  const dice = values.map((natural, index) => ({
+    index,
+    natural,
+    adjusted: natural + plan.totalModifier,
+  }));
+
+  const reaction = plan.kind === "reaction";
+
+  const kept = dice.reduce((best, die) =>
+    (
+      reaction && plan.edge === "disadvantage"
+        ? die.adjusted < best.adjusted
+        : die.adjusted > best.adjusted
+    )
+      ? die
+      : best,
+  );
+
+  const successes = reaction ? 0 : Number(kept.adjusted >= plan.difficulty);
+
+  const setbacks = reaction ? 0 : Number(kept.adjusted <= plan.difficulty);
+
+  const darknessSetbacks = Number(
+    darkness !== null && darkness >= plan.darkness,
+  );
+
+  return {
+    dice,
+    kept,
+    successes,
+    setbacks,
+    darknessSetbacks,
+    totalSetbacks: setbacks + darknessSetbacks,
+    reactionPassed: reaction ? kept.adjusted >= plan.difficulty : null,
+    darknessResult: darkness,
+    reroll,
+  };
+};
+
+export const compareHighs = (values: readonly number[]): number[] => {
+  if (!values.length || !values.every(Number.isSafeInteger))
+    throw new Error("Invalid opposition results");
+
+  const max = Math.max(...values);
+
+  return values.flatMap((value, index) => (value === max ? [index] : []));
+};
