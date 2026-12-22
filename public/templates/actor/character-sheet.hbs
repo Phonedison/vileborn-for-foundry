@@ -1,0 +1,34 @@
+<section class="vileborn-sheet-body">
+  <header class="vileborn-header">
+    <img
+      class="vileborn-portrait"
+      src="{{actor.img}}"
+      data-action="editImage"
+      data-edit="img"
+      alt="{{actor.name}}"
+    />
+    <input
+      type="text"
+      name="name"
+      value="{{actor.name}}"
+      aria-label="{{localize 'VILEBORN.Fields.Name'}}"
+      class="vileborn-name"
+    />
+  </header>
+
+  <div class="vileborn-resources">
+    <label>
+      {{localize "VILEBORN.Fields.HP"}}
+      <input type="number" name="system.hp.value" value="{{system.hp.value}}" />
+      <span>/</span>
+      <input type="number" name="system.hp.max" value="{{system.hp.max}}" />
+    </label>
+
+    <label>
+      {{localize "VILEBORN.Fields.Resolve"}}
+      <input type="number" name="system.resolve.value" value="{{system.resolve.value}}" />
+      <span>/</span>
+      <input type="number" name="system.resolve.max" value="{{system.resolve.max}}" />
+    </label>
+  </div>
+</section>
