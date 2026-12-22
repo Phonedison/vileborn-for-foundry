@@ -1,7 +1,13 @@
 {
-  "TYPES": { "Actor": { "character": "Vileborn" } },
+  "TYPES": {
+    "Actor": {
+      "character": "Vileborn"
+    }
+  },
   "VILEBORN": {
-    "Actor": { "character": "Vileborn character sheet" },
+    "Actor": {
+      "character": "Vileborn character sheet"
+    },
     "Fields": {
       "Name": "Name",
       "HP": "Health (prototype)",

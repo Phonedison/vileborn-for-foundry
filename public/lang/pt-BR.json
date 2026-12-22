@@ -1,7 +1,13 @@
 {
-  "TYPES": { "Actor": { "character": "Maculado" } },
+  "TYPES": {
+    "Actor": {
+      "character": "Maculado"
+    }
+  },
   "VILEBORN": {
-    "Actor": { "character": "Ficha de Maculado" },
+    "Actor": {
+      "character": "Ficha de Maculado"
+    },
     "Fields": {
       "Name": "Nome",
       "HP": "Vida (protótipo)",
