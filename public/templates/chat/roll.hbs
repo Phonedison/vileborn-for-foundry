@@ -1,0 +1,24 @@
+<section class="vileborn-roll-card">
+  <h3>{{actorName}} — {{localize kindLabel}}</h3>
+  {{#if objective}}<p>{{objective}}</p>{{/if}}
+  <p>{{localize approachLabel}} · {{count}}d{{faces}} · {{localize edgeLabel}}</p>
+  <p>{{localize "VILEBORN.Roll.Target"}}: {{difficulty}} · {{localize "VILEBORN.Roll.TotalModifier"}}: {{totalModifier}}
+  </p>
+  {{#if personality}}<span>{{localize "VILEBORN.Fields.Personality"}} +1</span>{{/if}}
+  {{#if training}}<span>{{localize "VILEBORN.Fields.Training"}} +1</span>{{/if}}
+  <ol class="vileborn-dice-list">{{#each dice}}<li class="{{#if kept}}kept{{/if}}">d{{../faces}} #{{number}}: {{#if
+      rerolled}}<s>{{original}}</s> → {{/if}}{{natural}} → <strong>{{adjusted}}</strong> {{#if kept}}({{localize
+      "VILEBORN.Roll.Kept"}}){{/if}}</li>{{/each}}</ol>
+  {{#if reaction}}
+  <p><strong>{{#if reactionPassed}}{{localize "VILEBORN.Roll.ReactionPassed"}}{{else}}{{localize
+      "VILEBORN.Roll.ReactionFailed"}}{{/if}}</strong></p>
+  {{else}}
+  <p>{{localize "VILEBORN.Roll.Successes"}}: <strong>{{successes}}</strong> · {{localize "VILEBORN.Roll.Setbacks"}}:
+    <strong>{{setbacks}}</strong>
+  </p>
+  {{#if dark}}<p>d12: <strong>{{darknessResult}}</strong> ({{darkness}}+) · {{localize "VILEBORN.Roll.DarkSetbacks"}}:
+    {{darknessSetbacks}}</p>{{/if}}
+  <p><strong>{{localize "VILEBORN.Roll.TotalSetbacks"}}: {{totalSetbacks}}</strong></p>
+  {{/if}}
+  <small>{{localize "VILEBORN.Roll.NarrativeNotice"}}</small>
+</section>

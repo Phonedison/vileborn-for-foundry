@@ -17,6 +17,11 @@
         </select>
       </label>
       <small>{{localize "VILEBORN.Fields.TestModifier"}}: {{modifier}}</small>
+      {{#if ../canRoll}}<div class="vileborn-roll-actions"><button type="button" data-action="rollApproach"
+          data-kind="test" data-approach="{{id}}">{{localize "VILEBORN.Roll.Test"}}</button><button type="button"
+          data-action="rollApproach" data-kind="reaction" data-approach="{{id}}">{{localize
+          "VILEBORN.Roll.Reaction"}}</button><button type="button" data-action="rollApproach" data-kind="dark"
+          data-approach="{{id}}">{{localize "VILEBORN.Roll.Dark"}}</button></div>{{/if}}
       {{#if ../editable}}<button type="button" data-action="characterCommand" data-command="setApproach"
         data-approach="{{id}}">{{localize "VILEBORN.Actions.Apply"}}</button>{{/if}}
     </div>
