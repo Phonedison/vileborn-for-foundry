@@ -2,7 +2,7 @@
   "id": "vileborn",
   "title": "Vileborn",
   "description": "Unofficial Vileborn game system for Foundry Virtual Tabletop. Private development project.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -19,7 +19,7 @@
     },
     {
       "lang": "pt-BR",
-      "name": "Português (Brasil)",
+      "name": "Portugu\u00eas (Brasil)",
       "path": "lang/pt-BR.json"
     }
   ],
