@@ -15,15 +15,14 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
   };
 
   static override PARTS = {
-    form: {
-      template: `${SYSTEM_PATH}/templates/actor/character-sheet.hbs`,
-    },
+    form: { template: `${SYSTEM_PATH}/templates/actor/character-sheet.hbs` },
   };
 
   protected override async _prepareContext(
     options: DocumentSheetRenderOptions,
   ) {
     const context = await super._prepareContext(options);
+
     return {
       ...context,
       actor: this.actor,
