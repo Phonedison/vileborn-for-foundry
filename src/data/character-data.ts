@@ -4,7 +4,7 @@ import { APPROACH_DICE, defaultApproaches } from "../config/approaches.ts";
 import { defaultConditions } from "../config/conditions.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
 
-function defineCharacterSchema() {
+const defineCharacterSchema = () => {
   const fields = foundry.data.fields;
 
   const approach = () =>
@@ -17,45 +17,18 @@ function defineCharacterSchema() {
     });
 
   const condition = () =>
-    new fields.BooleanField({
-      required: true,
-      nullable: false,
-      initial: false,
-    });
+    new fields.BooleanField({ required: true, initial: false });
 
   const traits = () =>
     new fields.ArrayField(
-      new fields.StringField({
-        required: true,
-        nullable: false,
-        blank: false,
-      }),
-      {
-        required: true,
-        nullable: false,
-        initial: [],
-      },
+      new fields.StringField({ required: true, nullable: false, blank: false }),
+      { initial: [] },
     );
 
   return {
-    biography: new fields.HTMLField({
-      required: true,
-      nullable: false,
-      initial: "",
-    }),
-
-    distinguishingMark: new fields.StringField({
-      required: true,
-      nullable: false,
-      initial: "",
-    }),
-
-    pastEvent: new fields.StringField({
-      required: true,
-      nullable: false,
-      initial: "",
-    }),
-
+    biography: new fields.HTMLField({ initial: "" }),
+    distinguishingMark: new fields.StringField({ initial: "" }),
+    pastEvent: new fields.StringField({ initial: "" }),
     approaches: new fields.SchemaField(
       {
         strength: approach(),
@@ -65,17 +38,10 @@ function defineCharacterSchema() {
         precision: approach(),
         subterfuge: approach(),
       },
-      {
-        required: true,
-        nullable: false,
-        initial: defaultApproaches,
-      },
+      { required: true, nullable: false, initial: defaultApproaches },
     ),
-
     personality: traits(),
-
     training: traits(),
-
     conditions: new fields.SchemaField(
       {
         anxiety: condition(),
@@ -85,13 +51,8 @@ function defineCharacterSchema() {
         confusion: condition(),
         anger: condition(),
       },
-      {
-        required: true,
-        nullable: false,
-        initial: defaultConditions,
-      },
+      { required: true, nullable: false, initial: defaultConditions },
     ),
-
     wounds: new fields.ArrayField(
       new fields.StringField({
         required: true,
@@ -99,24 +60,13 @@ function defineCharacterSchema() {
         blank: true,
         initial: "",
       }),
-      {
-        required: true,
-        nullable: false,
-        initial: [],
-        max: MAX_WOUNDS,
-      },
+      { initial: [], max: MAX_WOUNDS },
     ),
-
-    outOfPlay: new fields.BooleanField({
-      required: true,
-      nullable: false,
-      initial: false,
-    }),
+    outOfPlay: new fields.BooleanField({ required: true, initial: false }),
   };
-}
+};
 
 type CharacterSchema = ReturnType<typeof defineCharacterSchema>;
-
 export class VilebornCharacterData extends foundry.abstract.TypeDataModel<
   Actor,
   CharacterSchema
