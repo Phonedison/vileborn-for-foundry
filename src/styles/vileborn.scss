@@ -1,0 +1,42 @@
+.vileborn.sheet.actor {
+  .vileborn-sheet-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+
+  .vileborn-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .vileborn-portrait {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .vileborn-name {
+      flex: 1;
+      font-size: 1.5rem;
+    }
+  }
+
+  .vileborn-resources {
+    display: flex;
+    gap: 1.5rem;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    input[type="number"] {
+      width: 3.5rem;
+      text-align: center;
+    }
+  }
+}
