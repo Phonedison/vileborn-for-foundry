@@ -91,6 +91,13 @@ export const buildPlan = (
   if (!DARK_THRESHOLDS.includes(request.darkness))
     throw new Error("Invalid darkness threshold");
 
+  if (
+    typeof request.personality !== "boolean" ||
+    typeof request.training !== "boolean" ||
+    typeof request.objective !== "string"
+  )
+    throw new Error("Invalid roll traits or objective");
+
   const faces = state.approaches[request.approach];
 
   if (!isApproachDie(faces)) throw new Error("Invalid approach die");
@@ -117,7 +124,10 @@ export const buildPlan = (
 
   const totalModifier = request.modifier + conditionPenalty;
 
-  if (!Number.isSafeInteger(totalModifier))
+  if (
+    !Number.isSafeInteger(totalModifier) ||
+    !Number.isSafeInteger(totalModifier + faces)
+  )
     throw new Error("Invalid total modifier");
 
   return {
