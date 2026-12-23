@@ -63,6 +63,7 @@
 │   ├── 📁 data
 │   │   ├── 📁 fields
 │   │   ├── 📁 items
+│   │   │   ├── 📄 heritage-data.ts
 │   │   │   ├── 📄 item-data.ts
 │   │   │   └── 📄 origin-data.ts
 │   │   └── 📄 character-data.ts
@@ -78,6 +79,7 @@
 │   │   │   ├── 📄 engine.ts
 │   │   │   └── 📄 form.ts
 │   │   ├── 📁 heritage
+│   │   │   └── 📄 validation.ts
 │   │   ├── 📁 motivations
 │   │   ├── 📁 origins
 │   │   │   └── 📄 validation.ts
@@ -110,6 +112,7 @@
 │   ├── 📄 character-service.test.ts
 │   ├── 📄 character.test.ts
 │   ├── 📄 dice-engine.test.ts
+│   ├── 📄 heritage-data.test.ts
 │   ├── 📄 item-registration.test.ts
 │   ├── 📄 origin-data.test.ts
 │   ├── 📄 roll-form.test.ts
