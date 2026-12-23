@@ -8,10 +8,11 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
-    "verbatimModuleSyntax": false,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "verbatimModuleSyntax": false,
+    "allowImportingTsExtensions": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["node", "vite/client", "@dfreds/foundry-types"],
     "paths": {
@@ -20,6 +21,6 @@
       "@client/*": ["./node_modules/@dfreds/foundry-types/client/*"]
     }
   },
-  "include": ["src/**/*.ts", "vite.config.ts"],
+  "include": ["src/**/*.ts", "tests/**/*.ts", "vite.config.ts"],
   "exclude": ["dist", "node_modules"]
 }

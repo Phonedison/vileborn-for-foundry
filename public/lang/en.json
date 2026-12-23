@@ -8,12 +8,6 @@
     "Actor": {
       "character": "Vileborn character sheet"
     },
-    "Fields": {
-      "Name": "Name",
-      "HP": "Health (prototype)",
-      "Resolve": "Resolve (prototype)",
-      "Biography": "Biography"
-    },
     "Approach": {
       "Strength": "Strength",
       "Will": "Will",
@@ -29,6 +23,105 @@
       "Fear": "Fear",
       "Confusion": "Confusion",
       "Anger": "Anger"
+    },
+    "Effect": {
+      "Anxiety": "−1 to Reason, Precision and Subterfuge tests.",
+      "Exhaustion": "−1 to Strength, Will and Influence tests.",
+      "Shame": "Personality cannot be used.",
+      "Fear": "Training cannot be used.",
+      "Confusion": "Motivations cannot be used.",
+      "Anger": "Bonds cannot be used."
+    },
+    "Fields": {
+      "Name": "Name",
+      "Biography": "Biography",
+      "DistinguishingMark": "Distinguishing mark",
+      "PastEvent": "Past event",
+      "Approaches": "Approaches",
+      "Personality": "Personality",
+      "Training": "Training",
+      "Conditions": "Conditions",
+      "Wounds": "Wounds",
+      "Identity": "Identity",
+      "TestModifier": "Test modifier",
+      "NewTrait": "New trait",
+      "WoundDescription": "Wound description (optional)",
+      "UnnamedWound": "Wound"
+    },
+    "State": {
+      "OutOfPlay": "Out of play — cannot act or take tests",
+      "InPlay": "In play",
+      "Blocked": "Blocked by a condition",
+      "Marked": "Marked",
+      "Unmarked": "Unmarked"
+    },
+    "Actions": {
+      "Apply": "Apply",
+      "Add": "Add",
+      "Remove": "Remove",
+      "Suffer": "Suffer",
+      "SufferAgain": "Suffer again (+1 wound)",
+      "Heal": "Heal",
+      "Wound": "Suffer wound",
+      "Return": "Return to play",
+      "SaveIdentity": "Save identity"
+    },
+    "Help": {
+      "Return": "Confirm only when the scene is safe and ends, or an ally succeeds in a test to bring the character back.",
+      "SaveIdentity": "Save identity before using mechanical actions, which may refresh the sheet."
+    },
+    "Error": {
+      "InvalidRollInput": "Invalid roll parameters. Check the fields and try again.",
+      "Permission": "You cannot edit this character.",
+      "Update": "Character update failed. See console.",
+      "InvalidCommand": "Unable to execute the character command.",
+      "Roll": "Roll failed. See console."
+    },
+    "Roll": {
+      "Easy": "Easy",
+      "Normal": "Normal",
+      "Hard": "Hard",
+      "VeryHard": "Very hard",
+      "Weak": "Weak",
+      "Intense": "Intense",
+      "Test": "Test",
+      "Reaction": "Reaction",
+      "Dark": "Dark test",
+      "Neutral": "Neutral",
+      "Advantage": "Advantage",
+      "Disadvantage": "Disadvantage",
+      "Reroll": "Reroll",
+      "Keep": "Keep results",
+      "CancelRoll": "Cancel roll",
+      "Roll": "Roll",
+      "Objective": "Objective / effect to avoid",
+      "Target": "Target",
+      "Difficulty": "Difficulty",
+      "DifficultyAdjustment": "Difficulty adjustment",
+      "ConditionPenalty": "Condition penalty",
+      "Modifier": "Other cumulative modifiers",
+      "AdvantageSources": "Advantage sources",
+      "DisadvantageSources": "Disadvantage sources",
+      "Intensity": "Darkness intensity",
+      "MessageMode": "Visibility",
+      "ModePublic": "Public roll",
+      "ModeGM": "Private GM roll",
+      "ModeBlind": "Blind GM roll",
+      "ModeSelf": "Self roll",
+      "VisibilityNotice": "Visibility applies to chat. Blind tests with an interactive reroll must be made by the GM.",
+      "BlindRerollNotice": "Ask the GM to make this blind test because it may require a reroll.",
+      "Mandatory": "Choose one eligible die to reroll. Closing the dialog rerolls the first eligible die.",
+      "Optional": "You may reroll one eligible die or keep the original results.",
+      "TotalModifier": "Total modifier",
+      "Kept": "Kept",
+      "ReactionPassed": "Effect avoided",
+      "ReactionFailed": "Effect suffered",
+      "Successes": "Successes",
+      "Setbacks": "Setbacks",
+      "DarkSetbacks": "Darkness setbacks",
+      "TotalSetbacks": "Total setbacks",
+      "NarrativeNotice": "Resolve narrative consequences at the table.",
+      "FirstEligible": "Reroll first eligible die"
     }
   }
 }

@@ -1,9 +1,13 @@
 /// <reference types="@dfreds/foundry-types" />
 
-import type { CONFIG as FoundryConfig } from "@client/config.mjs";
+import type Game from "@client/game.mjs";
 
 declare global {
   var CONFIG: typeof FoundryConfig;
+  const game: Awaited<ReturnType<typeof Game.create>>;
+  const ui: {
+    notifications?: foundry.applications.ui.Notifications;
+  };
 }
 
 export {};

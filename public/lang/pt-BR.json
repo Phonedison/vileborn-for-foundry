@@ -8,12 +8,6 @@
     "Actor": {
       "character": "Ficha de Maculado"
     },
-    "Fields": {
-      "Name": "Nome",
-      "HP": "Vida (protótipo)",
-      "Resolve": "Determinação (protótipo)",
-      "Biography": "Biografia"
-    },
     "Approach": {
       "Strength": "Força",
       "Will": "Vontade",
@@ -29,6 +23,105 @@
       "Fear": "Medo",
       "Confusion": "Confusão",
       "Anger": "Raiva"
+    },
+    "Effect": {
+      "Anxiety": "−1 em testes de Razão, Precisão e Subterfúgio.",
+      "Exhaustion": "−1 em testes de Força, Vontade e Influência.",
+      "Shame": "Não pode usar Personalidade.",
+      "Fear": "Não pode usar Treinamento.",
+      "Confusion": "Não pode usar Motivações.",
+      "Anger": "Não pode usar Vínculos."
+    },
+    "Fields": {
+      "Name": "Nome",
+      "Biography": "Biografia",
+      "DistinguishingMark": "Marca distintiva",
+      "PastEvent": "Evento do passado",
+      "Approaches": "Abordagens",
+      "Personality": "Personalidade",
+      "Training": "Treinamento",
+      "Conditions": "Condições",
+      "Wounds": "Feridas",
+      "Identity": "Identidade",
+      "TestModifier": "Modificador de teste",
+      "NewTrait": "Novo traço",
+      "WoundDescription": "Descrição da ferida (opcional)",
+      "UnnamedWound": "Ferida"
+    },
+    "State": {
+      "OutOfPlay": "Fora de Jogo — não pode agir ou enfrentar testes",
+      "InPlay": "Em jogo",
+      "Blocked": "Bloqueado por uma condição",
+      "Marked": "Marcada",
+      "Unmarked": "Não marcada"
+    },
+    "Actions": {
+      "Apply": "Aplicar",
+      "Add": "Adicionar",
+      "Remove": "Remover",
+      "Suffer": "Sofrer",
+      "SufferAgain": "Sofrer novamente (+1 ferida)",
+      "Heal": "Curar",
+      "Wound": "Sofrer ferida",
+      "Return": "Voltar ao jogo",
+      "SaveIdentity": "Salvar identidade"
+    },
+    "Help": {
+      "Return": "Confirme apenas ao fim da cena sem ameaças ou após um teste bem-sucedido de um aliado para trazer o personagem de volta.",
+      "SaveIdentity": "Salve a identidade antes de usar ações mecânicas, que podem atualizar a ficha."
+    },
+    "Error": {
+      "InvalidRollInput": "Parâmetros de rolagem inválidos. Confira os campos e tente novamente.",
+      "Permission": "Você não pode editar este personagem.",
+      "Update": "Falha ao atualizar o personagem. Consulte o console.",
+      "InvalidCommand": "Não foi possível executar a ação do personagem.",
+      "Roll": "Falha na rolagem. Consulte o console."
+    },
+    "Roll": {
+      "Easy": "Fácil",
+      "Normal": "Normal",
+      "Hard": "Difícil",
+      "VeryHard": "Muito difícil",
+      "Weak": "Fraca",
+      "Intense": "Intensa",
+      "Test": "Teste",
+      "Reaction": "Reação",
+      "Dark": "Teste Sombrio",
+      "Neutral": "Neutro",
+      "Advantage": "Vantagem",
+      "Disadvantage": "Desvantagem",
+      "Reroll": "Rerrolar",
+      "Keep": "Manter resultados",
+      "CancelRoll": "Cancelar rolagem",
+      "Roll": "Rolar",
+      "Objective": "Objetivo / efeito a evitar",
+      "Target": "Limite",
+      "Difficulty": "Dificuldade",
+      "DifficultyAdjustment": "Ajuste de dificuldade",
+      "ConditionPenalty": "Penalidade de condição",
+      "Modifier": "Outros modificadores cumulativos",
+      "AdvantageSources": "Fontes de vantagem",
+      "DisadvantageSources": "Fontes de desvantagem",
+      "Intensity": "Intensidade da Escuridão",
+      "MessageMode": "Visibilidade",
+      "ModePublic": "Rolagem pública",
+      "ModeGM": "Rolagem privada do mestre",
+      "ModeBlind": "Rolagem cega do mestre",
+      "ModeSelf": "Rolagem pessoal",
+      "VisibilityNotice": "A visibilidade se aplica ao chat. Testes cegos com repetição interativa devem ser realizados pela Escuridão.",
+      "BlindRerollNotice": "Peça à Escuridão para realizar este teste cego, pois ele pode exigir uma repetição.",
+      "Mandatory": "Escolha um dado elegível para rerrolar. Fechar o diálogo rerrola o primeiro dado elegível.",
+      "Optional": "Você pode rerrolar um dado elegível ou manter os resultados.",
+      "TotalModifier": "Modificador total",
+      "Kept": "Mantido",
+      "ReactionPassed": "Efeito evitado",
+      "ReactionFailed": "Efeito sofrido",
+      "Successes": "Sucessos",
+      "Setbacks": "Reveses",
+      "DarkSetbacks": "Reveses da Escuridão",
+      "TotalSetbacks": "Total de reveses",
+      "NarrativeNotice": "Resolva as consequências narrativas na mesa.",
+      "FirstEligible": "Rerrolar primeiro dado elegível"
     }
   }
 }

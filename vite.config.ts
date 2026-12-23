@@ -7,11 +7,7 @@ const fromRoot = (path: string) =>
 export default defineConfig(({ mode }) => ({
   base: "./",
   publicDir: "public",
-  resolve: {
-    alias: {
-      "@": fromRoot("./src"),
-    },
-  },
+  resolve: { alias: { "@": fromRoot("./src") } },
   build: {
     target: "es2022",
     outDir: "dist",

@@ -1,0 +1,5 @@
+<section class="vileborn-roll-dialog">
+  <p>{{#if mandatory}}{{localize "VILEBORN.Roll.Mandatory"}}{{else}}{{localize "VILEBORN.Roll.Optional"}}{{/if}}</p>
+  {{#each dice}}<label><input type="radio" name="index" value="{{index}}" {{#if selected}}checked{{/if}} {{#unless
+      eligible}}disabled{{/unless}}> #{{number}}: {{natural}} → {{adjusted}}</label>{{/each}}
+</section>

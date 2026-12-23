@@ -1,42 +1,81 @@
 <section class="vileborn-sheet-body">
   <header class="vileborn-header">
-    <img
-      class="vileborn-portrait"
-      src="{{actor.img}}"
-      data-action="editImage"
-      data-edit="img"
-      alt="{{actor.name}}"
-    />
-    <input
-      type="text"
-      name="name"
-      value="{{actor.name}}"
-      aria-label="{{localize 'VILEBORN.Fields.Name'}}"
-      class="vileborn-name"
-    />
+    <img class="vileborn-portrait" src="{{actor.img}}" {{#if editable}}data-action="editImage" data-edit="img" {{/if}}
+      alt="{{actor.name}}">
+    <input type="text" name="name" value="{{actor.name}}" aria-label="{{localize 'VILEBORN.Fields.Name'}}" {{#unless
+      editable}}disabled{{/unless}}>
   </header>
-
-  <div class="vileborn-resources">
-    <label>
-      {{localize "VILEBORN.Fields.HP"}}
-      <input type="number" name="system.hp.value" value="{{system.hp.value}}" />
-      <span>/</span>
-      <input type="number" name="system.hp.max" value="{{system.hp.max}}" />
-    </label>
-
-    <label>
-      {{localize "VILEBORN.Fields.Resolve"}}
-      <input
-        type="number"
-        name="system.resolve.value"
-        value="{{system.resolve.value}}"
-      />
-      <span>/</span>
-      <input
-        type="number"
-        name="system.resolve.max"
-        value="{{system.resolve.max}}"
-      />
-    </label>
+  {{#if outOfPlay}}<p class="vileborn-out" role="status">{{localize "VILEBORN.State.OutOfPlay"}}</p>{{else}}<p
+    role="status">{{localize "VILEBORN.State.InPlay"}}</p>{{/if}}
+  <h2>{{localize "VILEBORN.Fields.Approaches"}}</h2>
+  <div class="vileborn-approaches">
+    {{#each approaches}}
+    <div class="vileborn-approach" data-command-group>
+      <label>{{localize label}}
+        <select data-die {{#unless ../editable}}disabled{{/unless}}>
+          {{#each dice}}<option value="{{value}}" {{#if selected}}selected{{/if}}>d{{value}}</option>{{/each}}
+        </select>
+      </label>
+      <small>{{localize "VILEBORN.Fields.TestModifier"}}: {{modifier}}</small>
+      {{#if ../canRoll}}<div class="vileborn-roll-actions"><button type="button" data-action="rollApproach"
+          data-kind="test" data-approach="{{id}}">{{localize "VILEBORN.Roll.Test"}}</button><button type="button"
+          data-action="rollApproach" data-kind="reaction" data-approach="{{id}}">{{localize
+          "VILEBORN.Roll.Reaction"}}</button><button type="button" data-action="rollApproach" data-kind="dark"
+          data-approach="{{id}}">{{localize "VILEBORN.Roll.Dark"}}</button></div>{{/if}}
+      {{#if ../editable}}<button type="button" data-action="characterCommand" data-command="setApproach"
+        data-approach="{{id}}">{{localize "VILEBORN.Actions.Apply"}}</button>{{/if}}
+    </div>
+    {{/each}}
   </div>
+  <div class="vileborn-traits">
+    {{#each traits}}
+    <section>
+      <h2>{{localize label}}</h2>
+      {{#if blocked}}<p>{{localize "VILEBORN.State.Blocked"}}</p>{{/if}}
+      <ul>{{#each values}}<li>{{text}} {{#if ../../editable}}<button type="button" data-action="characterCommand"
+            data-command="removeTrait" data-kind="{{../kind}}" data-index="{{index}}">{{localize
+            "VILEBORN.Actions.Remove"}}</button>{{/if}}</li>{{/each}}</ul>
+      {{#if ../editable}}<div class="vileborn-inline" data-command-group><input type="text" data-draft
+          aria-label="{{localize label}}" placeholder="{{localize 'VILEBORN.Fields.NewTrait'}}"><button type="button"
+          data-action="characterCommand" data-command="addTrait" data-kind="{{kind}}">{{localize
+          "VILEBORN.Actions.Add"}}</button></div>{{/if}}
+    </section>
+    {{/each}}
+  </div>
+  <h2>{{localize "VILEBORN.Fields.Conditions"}}</h2>
+  <div class="vileborn-conditions">
+    {{#each conditions}}
+    <div class="vileborn-condition {{#if marked}}marked{{/if}}">
+      <strong>{{localize label}}</strong> — {{#if marked}}{{localize "VILEBORN.State.Marked"}}{{else}}{{localize
+      "VILEBORN.State.Unmarked"}}{{/if}}
+      <p>{{localize effect}}</p>
+      {{#if ../editable}}<div class="vileborn-inline"><button type="button" data-action="characterCommand"
+          data-command="sufferCondition" data-condition="{{id}}">{{#if marked}}{{localize
+          "VILEBORN.Actions.SufferAgain"}}{{else}}{{localize "VILEBORN.Actions.Suffer"}}{{/if}}</button>{{#if
+        marked}}<button type="button" data-action="characterCommand" data-command="removeCondition"
+          data-condition="{{id}}">{{localize "VILEBORN.Actions.Remove"}}</button>{{/if}}</div>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+  <h2>{{localize "VILEBORN.Fields.Wounds"}} ({{woundCount}}/{{maxWounds}})</h2>
+  <ol>{{#each wounds}}<li>{{#if description}}{{description}}{{else}}{{localize "VILEBORN.Fields.UnnamedWound"}}{{/if}}
+      {{#if ../editable}}<button type="button" data-action="characterCommand" data-command="healWound"
+        data-index="{{index}}">{{localize "VILEBORN.Actions.Heal"}}</button>{{/if}}</li>{{/each}}</ol>
+  {{#if editable}}
+  {{#if outOfPlay}}<button type="button" data-action="characterCommand" data-command="returnToPlay">{{localize
+    "VILEBORN.Actions.Return"}}</button><small>{{localize "VILEBORN.Help.Return"}}</small>
+  {{else}}<div class="vileborn-inline" data-command-group><input type="text" data-draft
+      aria-label="{{localize 'VILEBORN.Fields.WoundDescription'}}"
+      placeholder="{{localize 'VILEBORN.Fields.WoundDescription'}}"><button type="button" data-action="characterCommand"
+      data-command="sufferWound">{{localize "VILEBORN.Actions.Wound"}}</button></div>{{/if}}
+  {{/if}}
+  <h2>{{localize "VILEBORN.Fields.Identity"}}</h2>
+  <label>{{localize "VILEBORN.Fields.DistinguishingMark"}}<input type="text" name="system.distinguishingMark"
+      value="{{system.distinguishingMark}}" {{#unless editable}}disabled{{/unless}}></label>
+  <label>{{localize "VILEBORN.Fields.PastEvent"}}<textarea name="system.pastEvent" {{#unless
+      editable}}disabled{{/unless}}>{{system.pastEvent}}</textarea></label>
+  <label>{{localize "VILEBORN.Fields.Biography"}}<textarea name="system.biography" {{#unless
+      editable}}disabled{{/unless}}>{{system.biography}}</textarea></label>
+  {{#if editable}}<button type="submit">{{localize "VILEBORN.Actions.SaveIdentity"}}</button><small>{{localize
+    "VILEBORN.Help.SaveIdentity"}}</small>{{/if}}
 </section>
