@@ -1,31 +1,33 @@
-# Vileborn — Phase 02 / Character Data Model (0.2.0)
+# Vileborn — Phase 03 / Dice & Roll Engine (0.3.0)
 
-Unofficial private Foundry VTT v14 system. Source code, not an installable compiled system.
+Unofficial private system for Foundry VTT v14. This is the development source tree, not a compiled Foundry package.
 
 ## Starting point
 
-The prior Phase 01 ZIP could not be recovered in this session. This source tree reconstructs the published Phase 01 files and incorporates the requested minimum/verified/maximum fields. Compare with your locally working tree before applying. Preserve your exact manifest compatibility values, dependency pins and any local fixes. No lockfile is included; preserve your working lockfile and regenerate its root metadata with `npm install`.
+This release extends the actual Phase 02 ZIP, with the corrections discussed during local testing: three compatibility fields in the manifest, explicit initial values for nested schemas, explicit NumberField generics, global Game/UI types, localization and notification helpers, the InvalidCommand translation, and `verbatimModuleSyntax: false`. The targeted Handlebars override is included as previously proposed; confirm your audit locally. Preserve any additional changes you made locally, exact verified build, deployment configuration, and working package-lock.json.
 
-## Setup and checks
+## Install and validate
 
-Use Node.js 24.14.1+ in the 24.x line. In a new branch, copy/merge the files into your existing project. Run:
+Use Node.js 24.14.1 or later in the 24.x line. Copy or merge this source into a separate branch of your working project (do not overwrite .git or your local lockfile).
 
-```bash
+```powershell
 npm install
+npm ls handlebars --all
+npm audit
 npm run typecheck
 npm run i18n:check
 npm test
 npm run build
 ```
 
-`npm run check` combines typecheck, localization and tests. Node 24 runs the pure TypeScript tests using built-in type stripping, not a separate compiler. TypeScript still checks tests via tsconfig. Do not delete your working package-lock.json unnecessarily. Commit the updated lockfile after validation.
+Copy `dist/` contents to Foundry's user data directory `Data/systems/vileborn/` or keep your existing dist junction. Restart Foundry after manifest changes. Use a backed-up development world. No new persisted character fields are required; no new data migration is planned.
 
-Copy contents of `dist/` to the Foundry user data directory `Data/systems/vileborn/`, not the application directory. Restart Foundry after manifest changes. Use a new development world first.
+## How to roll
 
-## Model and rules
+Open an owned Maculado sheet. Choose Test, Reaction or Dark test under an approach. Agree on the difficulty, relevant traits, manual modifiers and advantage/disadvantage sources with the GM. Press Roll. For test rerolls, select one eligible die. Advantage may be declined; closing a mandatory disadvantage prompt selects the first eligible die. Reactions with advantage/disadvantage keep the high/low die automatically. Results and the original rolls are recorded in ChatMessage, with structured flags for future automation. All rolls are explicitly public in Phase 03. Consequences are still resolved by the table.
 
-See `docs/phase02.md` for rules, architecture, migration and acceptance tests. The UI is intentionally functional. It allows manual editing of approach dice because the creation wizard and progression budget are not implemented yet. Save identity before clicking mechanical actions. Biography is edited as plain textarea content (HTML source, not a rich-text editor). Out-of-play is stored as a separate fourth mark from the ordinary wound list. Return is a deliberate action after the table confirms the narrative prerequisites. The character cannot take tests while out of play; future roll/turn services must enforce `canAct`. No automatic death, combat tracker, Active Effect synchronization, or campaign content is included.
+See `docs/phase03.md` for rules, architecture, integration limits and acceptance tests. See `docs/phase02.md` for the prior data model. The Phase 03 roll engine implements first-act test resolution. Later acts, Heritage exploration, abilities, gifts, opposition orchestration, GM-authoritative requests and challenge-specific effects will be implemented in later phases.
 
-## Validation performed here
+## Verification in this environment
 
-14 tests passed (12 rules, 2 mocked service). The pure domain also passed strict TypeScript 5.8.3 typecheck in the available environment. Localization: 52 keys, two languages, parity and literal key scan passed. Node 22.16.0 with `--experimental-strip-types` was used for the test run. npm registry access failed (`EAI_AGAIN`), so the full TypeScript 7 typecheck, Vite 8 build, Foundry v14 execution, real form submission, permissions and multiplayer remain to be verified locally. See `docs/test-results.txt`.
+40 automated tests passed (14 prior, 21 dice engine, 5 roll service), using Node.js 22.16.0 with experimental type stripping. Strict TypeScript 5.8.3 check of pure domain and roll service passed. Translation check: 92 keys per language. npm registry access failed with EAI_AGAIN; full TypeScript 7, Vite 8 build, actual Foundry rendering and multiplayer validation must be performed locally. Do not treat manifest verified as confirmation that this new release has been tested in Foundry.
