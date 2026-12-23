@@ -2,6 +2,12 @@
   "TYPES": {
     "Actor": {
       "character": "Maculado"
+    },
+    "Item": {
+      "origin": "Origem",
+      "heritage": "Herança Sombria",
+      "ability": "Habilidade",
+      "gift": "Dom"
     }
   },
   "VILEBORN": {

@@ -2,6 +2,12 @@
   "TYPES": {
     "Actor": {
       "character": "Vileborn"
+    },
+    "Item": {
+      "origin": "Origin",
+      "heritage": "Dark Heritage",
+      "ability": "Ability",
+      "gift": "Gift"
     }
   },
   "VILEBORN": {
