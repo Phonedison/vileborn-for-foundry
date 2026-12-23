@@ -1,0 +1,2138 @@
+{
+  "schemaVersion": 1,
+  "project": "Vileborn — Codex Crepuscular",
+  "revision": "1.1",
+  "scope": "Planning catalog; paths are intended destinations, not proof of existing files. Individual identifiers and counts provisional. Raster masters for individual illustrations to be added as produced. ART-002 raster assets exported and verified; remaining entries retain planning status.",
+  "palette": {
+    "obsidian": "#111016",
+    "charcoal": "#24212B",
+    "abyss": "#092C39",
+    "petrol": "#28585D",
+    "wine": "#651E2C",
+    "crimson": "#A52B3E",
+    "antique-gold": "#B69A65",
+    "light-gold": "#D6BA82",
+    "ivory": "#E9E0CE",
+    "parchment": "#D4C5AE",
+    "silver": "#A4ACB3",
+    "mist": "#727982"
+  },
+  "entries": [
+    {
+      "id": "category-origin-master",
+      "task": "ART-002",
+      "family": "origin",
+      "kind": "master",
+      "path": "artwork/masters/categories/origin.png",
+      "status": "exported",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2812549,
+      "sha256": "03d7a720bd5c1273666f460154f5b963a8c9c6679f4ceb0c0122ffd853d7c96d"
+    },
+    {
+      "id": "category-origin-emblem",
+      "task": "ART-002",
+      "family": "origin",
+      "kind": "emblem",
+      "path": "public/assets/items/categories/origin.webp",
+      "status": "exported",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 107512,
+      "sha256": "b2a59896bd1ace22824f6834985337a7e678fdb230dbd2655acad30800f59b43"
+    },
+    {
+      "id": "category-origin-thumbnail",
+      "task": "ART-002",
+      "family": "origin",
+      "kind": "thumbnail",
+      "path": "public/assets/items/categories/origin-thumb.webp",
+      "status": "exported",
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 11466,
+      "sha256": "e51f3ca9f4f6f4a56e0eef555a0edb1958156aee3fd429e259e3baffee9426c5"
+    },
+    {
+      "id": "category-origin-glyph",
+      "task": "ART-003",
+      "family": "origin",
+      "kind": "glyph",
+      "path": "public/assets/icons/categories/category-origin.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "category-heritage-master",
+      "task": "ART-002",
+      "family": "heritage",
+      "kind": "master",
+      "path": "artwork/masters/categories/heritage.png",
+      "status": "exported",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 3059269,
+      "sha256": "b04e09b5219d9de34ffcaafee037df2120a4eb61e71592f297192a6760182e69"
+    },
+    {
+      "id": "category-heritage-emblem",
+      "task": "ART-002",
+      "family": "heritage",
+      "kind": "emblem",
+      "path": "public/assets/items/categories/heritage.webp",
+      "status": "exported",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 117542,
+      "sha256": "63eb8897d6b46aa5656c269b792480236ce6a39a012da2923666a4d1e6ad231f"
+    },
+    {
+      "id": "category-heritage-thumbnail",
+      "task": "ART-002",
+      "family": "heritage",
+      "kind": "thumbnail",
+      "path": "public/assets/items/categories/heritage-thumb.webp",
+      "status": "exported",
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 12226,
+      "sha256": "d944b23de5e0c30bbca08ec3fcf067df38a5d9d6f6a61f97e3e3dda03f95396d"
+    },
+    {
+      "id": "category-heritage-glyph",
+      "task": "ART-003",
+      "family": "heritage",
+      "kind": "glyph",
+      "path": "public/assets/icons/categories/category-heritage.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "category-ability-master",
+      "task": "ART-002",
+      "family": "ability",
+      "kind": "master",
+      "path": "artwork/masters/categories/ability.png",
+      "status": "exported",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 3250555,
+      "sha256": "f588f44b7e8d6cdccb617a55763530cecfa5bc9422a827ee6ecfcccefb8042de"
+    },
+    {
+      "id": "category-ability-emblem",
+      "task": "ART-002",
+      "family": "ability",
+      "kind": "emblem",
+      "path": "public/assets/items/categories/ability.webp",
+      "status": "exported",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 123362,
+      "sha256": "4b12cc770ac1700539d9beff6a3220d21fb33d3d68643340ea0bf63356cea48b"
+    },
+    {
+      "id": "category-ability-thumbnail",
+      "task": "ART-002",
+      "family": "ability",
+      "kind": "thumbnail",
+      "path": "public/assets/items/categories/ability-thumb.webp",
+      "status": "exported",
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 12366,
+      "sha256": "1b25ff7d12b7edab7909a58be870c3e9a6933d19f6642b0df1253cd250a27b21"
+    },
+    {
+      "id": "category-ability-glyph",
+      "task": "ART-003",
+      "family": "ability",
+      "kind": "glyph",
+      "path": "public/assets/icons/categories/category-ability.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "category-gift-master",
+      "task": "ART-002",
+      "family": "gift",
+      "kind": "master",
+      "path": "artwork/masters/categories/gift.png",
+      "status": "exported",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2645214,
+      "sha256": "363ddc50095c391153f7a963045c894c5e8e26ce5d527976d0eab516f5a346af"
+    },
+    {
+      "id": "category-gift-emblem",
+      "task": "ART-002",
+      "family": "gift",
+      "kind": "emblem",
+      "path": "public/assets/items/categories/gift.webp",
+      "status": "exported",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 106184,
+      "sha256": "2ffdb8d53bc4ec5ae1fe038133385b57d2fbdf15504702c044969dc06beaccb1"
+    },
+    {
+      "id": "category-gift-thumbnail",
+      "task": "ART-002",
+      "family": "gift",
+      "kind": "thumbnail",
+      "path": "public/assets/items/categories/gift-thumb.webp",
+      "status": "exported",
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 11314,
+      "sha256": "4402ca8b56516ac3dcc5c9af25bf050a8ccd3084894a6480e1dd6880d39bdeb3"
+    },
+    {
+      "id": "category-gift-glyph",
+      "task": "ART-003",
+      "family": "gift",
+      "kind": "glyph",
+      "path": "public/assets/icons/categories/category-gift.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "origin-burgher-card",
+      "task": "ART-005",
+      "family": "origins",
+      "kind": "card",
+      "path": "public/assets/cards/origins/origin-burgher-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-burgher-icon",
+      "task": "ART-006",
+      "family": "origins",
+      "kind": "icon",
+      "path": "public/assets/items/origins/origin-burgher-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-devout-card",
+      "task": "ART-005",
+      "family": "origins",
+      "kind": "card",
+      "path": "public/assets/cards/origins/origin-devout-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-devout-icon",
+      "task": "ART-006",
+      "family": "origins",
+      "kind": "icon",
+      "path": "public/assets/items/origins/origin-devout-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-outlaw-card",
+      "task": "ART-005",
+      "family": "origins",
+      "kind": "card",
+      "path": "public/assets/cards/origins/origin-outlaw-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-outlaw-icon",
+      "task": "ART-006",
+      "family": "origins",
+      "kind": "icon",
+      "path": "public/assets/items/origins/origin-outlaw-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-noble-card",
+      "task": "ART-005",
+      "family": "origins",
+      "kind": "card",
+      "path": "public/assets/cards/origins/origin-noble-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-noble-icon",
+      "task": "ART-006",
+      "family": "origins",
+      "kind": "icon",
+      "path": "public/assets/items/origins/origin-noble-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-nomad-card",
+      "task": "ART-005",
+      "family": "origins",
+      "kind": "card",
+      "path": "public/assets/cards/origins/origin-nomad-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-nomad-icon",
+      "task": "ART-006",
+      "family": "origins",
+      "kind": "icon",
+      "path": "public/assets/items/origins/origin-nomad-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-orphan-card",
+      "task": "ART-005",
+      "family": "origins",
+      "kind": "card",
+      "path": "public/assets/cards/origins/origin-orphan-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-orphan-icon",
+      "task": "ART-006",
+      "family": "origins",
+      "kind": "icon",
+      "path": "public/assets/items/origins/origin-orphan-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-commoner-card",
+      "task": "ART-005",
+      "family": "origins",
+      "kind": "card",
+      "path": "public/assets/cards/origins/origin-commoner-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "origin-commoner-icon",
+      "task": "ART-006",
+      "family": "origins",
+      "kind": "icon",
+      "path": "public/assets/items/origins/origin-commoner-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-ill-omened-card",
+      "task": "ART-007",
+      "family": "heritages",
+      "kind": "card",
+      "path": "public/assets/cards/heritages/heritage-ill-omened-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-ill-omened-icon",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "icon",
+      "path": "public/assets/items/heritages/heritage-ill-omened-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-ill-omened-glyph",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "glyph",
+      "path": "public/assets/icons/heritages/heritage-ill-omened.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-haunted-card",
+      "task": "ART-007",
+      "family": "heritages",
+      "kind": "card",
+      "path": "public/assets/cards/heritages/heritage-haunted-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-haunted-icon",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "icon",
+      "path": "public/assets/items/heritages/heritage-haunted-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-haunted-glyph",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "glyph",
+      "path": "public/assets/icons/heritages/heritage-haunted.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-predator-card",
+      "task": "ART-007",
+      "family": "heritages",
+      "kind": "card",
+      "path": "public/assets/cards/heritages/heritage-predator-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-predator-icon",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "icon",
+      "path": "public/assets/items/heritages/heritage-predator-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-predator-glyph",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "glyph",
+      "path": "public/assets/icons/heritages/heritage-predator.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-sanguine-card",
+      "task": "ART-007",
+      "family": "heritages",
+      "kind": "card",
+      "path": "public/assets/cards/heritages/heritage-sanguine-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-sanguine-icon",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "icon",
+      "path": "public/assets/items/heritages/heritage-sanguine-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-sanguine-glyph",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "glyph",
+      "path": "public/assets/icons/heritages/heritage-sanguine.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-wild-card",
+      "task": "ART-007",
+      "family": "heritages",
+      "kind": "card",
+      "path": "public/assets/cards/heritages/heritage-wild-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-wild-icon",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "icon",
+      "path": "public/assets/items/heritages/heritage-wild-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-wild-glyph",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "glyph",
+      "path": "public/assets/icons/heritages/heritage-wild.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-shadow-card",
+      "task": "ART-007",
+      "family": "heritages",
+      "kind": "card",
+      "path": "public/assets/cards/heritages/heritage-shadow-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-shadow-icon",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "icon",
+      "path": "public/assets/items/heritages/heritage-shadow-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-shadow-glyph",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "glyph",
+      "path": "public/assets/icons/heritages/heritage-shadow.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-fortunate-card",
+      "task": "ART-007",
+      "family": "heritages",
+      "kind": "card",
+      "path": "public/assets/cards/heritages/heritage-fortunate-card.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-fortunate-icon",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "icon",
+      "path": "public/assets/items/heritages/heritage-fortunate-icon.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "heritage-fortunate-glyph",
+      "task": "ART-008",
+      "family": "heritages",
+      "kind": "glyph",
+      "path": "public/assets/icons/heritages/heritage-fortunate.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-burgher-01",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-burgher-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-burgher-02",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-burgher-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-burgher-03",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-burgher-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-burgher-04",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-burgher-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-devout-01",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-devout-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-devout-02",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-devout-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-devout-03",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-devout-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-devout-04",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-devout-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-outlaw-01",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-outlaw-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-outlaw-02",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-outlaw-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-outlaw-03",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-outlaw-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-outlaw-04",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-outlaw-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-noble-01",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-noble-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-noble-02",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-noble-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-noble-03",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-noble-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-noble-04",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-noble-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-nomad-01",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-nomad-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-nomad-02",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-nomad-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-nomad-03",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-nomad-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-nomad-04",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-nomad-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-orphan-01",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-orphan-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-orphan-02",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-orphan-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-orphan-03",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-orphan-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-orphan-04",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-orphan-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-commoner-01",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-commoner-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-commoner-02",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-commoner-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-commoner-03",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-commoner-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ability-commoner-04",
+      "task": "ART-009",
+      "family": "abilities",
+      "kind": "icon",
+      "path": "public/assets/items/abilities/ability-commoner-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-01",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-02",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-03",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-04",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-05",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-05.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-06",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-06.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-07",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-07.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-08",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-08.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-ill-omened-09",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-ill-omened-09.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-01",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-02",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-03",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-04",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-05",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-05.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-06",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-06.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-07",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-07.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-08",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-08.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-haunted-09",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-haunted-09.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-01",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-02",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-03",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-04",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-05",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-05.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-06",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-06.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-07",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-07.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-08",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-08.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-predator-09",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-predator-09.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-01",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-02",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-03",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-04",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-05",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-05.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-06",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-06.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-07",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-07.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-08",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-08.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-sanguine-09",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-sanguine-09.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-01",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-02",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-03",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-04",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-05",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-05.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-06",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-06.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-07",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-07.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-08",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-08.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-wild-09",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-wild-09.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-01",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-02",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-03",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-04",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-05",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-05.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-06",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-06.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-07",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-07.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-08",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-08.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-shadow-09",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-shadow-09.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-01",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-01.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-02",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-02.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-03",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-03.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-04",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-04.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-05",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-05.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-06",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-06.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-07",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-07.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-08",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-08.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "gift-fortunate-09",
+      "task": "ART-010",
+      "family": "gifts",
+      "kind": "icon",
+      "path": "public/assets/items/gifts/gift-fortunate-09.webp",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "frame-origin",
+      "task": "ART-004",
+      "family": "ui",
+      "kind": "frame",
+      "path": "public/assets/ui/frames/frame-origin.svg",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ]
+    },
+    {
+      "id": "frame-heritage",
+      "task": "ART-004",
+      "family": "ui",
+      "kind": "frame",
+      "path": "public/assets/ui/frames/frame-heritage.svg",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ]
+    },
+    {
+      "id": "frame-ability",
+      "task": "ART-004",
+      "family": "ui",
+      "kind": "frame",
+      "path": "public/assets/ui/frames/frame-ability.svg",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "frame-gift",
+      "task": "ART-004",
+      "family": "ui",
+      "kind": "frame",
+      "path": "public/assets/ui/frames/frame-gift.svg",
+      "status": "planned",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "back-origin",
+      "task": "ART-004",
+      "family": "ui",
+      "kind": "back",
+      "path": "public/assets/cards/backs/back-origin.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ]
+    },
+    {
+      "id": "back-heritage",
+      "task": "ART-004",
+      "family": "ui",
+      "kind": "back",
+      "path": "public/assets/cards/backs/back-heritage.webp",
+      "status": "planned",
+      "dimensions": [
+        800,
+        1200
+      ]
+    },
+    {
+      "id": "approach-strength",
+      "task": "ART-012",
+      "family": "approaches",
+      "kind": "glyph",
+      "path": "public/assets/icons/approaches/approach-strength.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "approach-will",
+      "task": "ART-012",
+      "family": "approaches",
+      "kind": "glyph",
+      "path": "public/assets/icons/approaches/approach-will.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "approach-influence",
+      "task": "ART-012",
+      "family": "approaches",
+      "kind": "glyph",
+      "path": "public/assets/icons/approaches/approach-influence.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "approach-reason",
+      "task": "ART-012",
+      "family": "approaches",
+      "kind": "glyph",
+      "path": "public/assets/icons/approaches/approach-reason.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "approach-precision",
+      "task": "ART-012",
+      "family": "approaches",
+      "kind": "glyph",
+      "path": "public/assets/icons/approaches/approach-precision.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "approach-subterfuge",
+      "task": "ART-012",
+      "family": "approaches",
+      "kind": "glyph",
+      "path": "public/assets/icons/approaches/approach-subterfuge.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ],
+      "provisionalId": true
+    },
+    {
+      "id": "ui-header",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "ornaments",
+      "path": "public/assets/ui/ornaments/header.svg",
+      "status": "planned"
+    },
+    {
+      "id": "ui-divider",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "ornaments",
+      "path": "public/assets/ui/ornaments/divider.svg",
+      "status": "planned"
+    },
+    {
+      "id": "ui-corner",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "ornaments",
+      "path": "public/assets/ui/ornaments/corner.svg",
+      "status": "planned"
+    },
+    {
+      "id": "ui-order-seal",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "ornaments",
+      "path": "public/assets/ui/ornaments/order-seal.svg",
+      "status": "planned"
+    },
+    {
+      "id": "ui-selection",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "ornaments",
+      "path": "public/assets/ui/ornaments/selection.svg",
+      "status": "planned"
+    },
+    {
+      "id": "ui-parchment",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "textures",
+      "path": "public/assets/ui/textures/parchment.webp",
+      "status": "planned"
+    },
+    {
+      "id": "ui-obsidian",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "textures",
+      "path": "public/assets/ui/textures/obsidian.webp",
+      "status": "planned"
+    },
+    {
+      "id": "ui-fabric",
+      "task": "ART-011",
+      "family": "ui",
+      "kind": "textures",
+      "path": "public/assets/ui/textures/fabric.webp",
+      "status": "planned"
+    },
+    {
+      "id": "state-marked",
+      "task": "ART-013",
+      "family": "states",
+      "kind": "glyph",
+      "path": "public/assets/icons/states/state-marked.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "state-disabled",
+      "task": "ART-013",
+      "family": "states",
+      "kind": "glyph",
+      "path": "public/assets/icons/states/state-disabled.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "state-empty-slot",
+      "task": "ART-013",
+      "family": "states",
+      "kind": "glyph",
+      "path": "public/assets/icons/states/state-empty-slot.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "state-linked",
+      "task": "ART-013",
+      "family": "states",
+      "kind": "glyph",
+      "path": "public/assets/icons/states/state-linked.svg",
+      "status": "planned",
+      "dimensions": [
+        64,
+        64
+      ]
+    }
+  ]
+}
