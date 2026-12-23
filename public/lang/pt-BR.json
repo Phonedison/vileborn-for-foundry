@@ -71,6 +71,7 @@
       "SaveIdentity": "Salve a identidade antes de usar ações mecânicas, que podem atualizar a ficha."
     },
     "Error": {
+      "InvalidRollInput": "Parâmetros de rolagem inválidos. Confira os campos e tente novamente.",
       "Permission": "Você não pode editar este personagem.",
       "Update": "Falha ao atualizar o personagem. Consulte o console.",
       "InvalidCommand": "Não foi possível executar a ação do personagem.",

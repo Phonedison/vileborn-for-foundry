@@ -71,6 +71,7 @@
       "SaveIdentity": "Save identity before using mechanical actions, which may refresh the sheet."
     },
     "Error": {
+      "InvalidRollInput": "Invalid roll parameters. Check the fields and try again.",
       "Permission": "You cannot edit this character.",
       "Update": "Character update failed. See console.",
       "InvalidCommand": "Unable to execute the character command.",
