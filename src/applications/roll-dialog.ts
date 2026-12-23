@@ -3,13 +3,9 @@ import type { Approach } from "../config/approaches.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_PATH } from "../config/system.ts";
 import type { VilebornActor } from "../documents/actor.ts";
-import type {
-  DarkThreshold,
-  RollKind,
-  RollPlan,
-  RollRequest,
-} from "../rules/dice/engine.ts";
+import type { RollKind, RollPlan, RollRequest } from "../rules/dice/engine.ts";
 import { DARK_THRESHOLDS, DIFFICULTIES } from "../rules/dice/engine.ts";
+import { parseRollForm } from "../rules/dice/form.ts";
 import { executeRoll } from "../services/roll-service.ts";
 import { localize } from "../utils/i18n.ts";
 import { notify } from "../utils/notifications.ts";
@@ -196,20 +192,13 @@ export const openRollDialog = async (
 
     const data = result as Record<string, unknown>;
 
-    const request: RollRequest = {
-      kind,
-      approach,
-      difficulty:
-        Number(data.difficulty) +
-        (reaction ? 0 : Number(data.difficultyAdjustment)),
-      modifier: Number(data.modifier),
-      advantages: Number(data.advantages),
-      disadvantages: Number(data.disadvantages),
-      darkness: (dark ? Number(data.darkness) : 6) as DarkThreshold,
-      personality: data.personality === "on",
-      training: data.training === "on",
-      objective: String(data.objective ?? ""),
-    };
+    let request: RollRequest;
+    try {
+      request = parseRollForm(approach, kind, data);
+    } catch {
+      notify.error("VILEBORN.Error.InvalidRollInput");
+      return;
+    }
 
     if (!actor.isOwner) {
       notify.error("VILEBORN.Error.Permission");
