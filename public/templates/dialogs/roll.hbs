@@ -1,27 +1,50 @@
 <section class="vileborn-roll-dialog">
-  <p><strong>{{localize approachLabel}} — d{{faces}}</strong></p>
-  <label>{{localize "VILEBORN.Roll.Objective"}}<input type="text" name="objective"></label>
+  <p>
+    <strong>{{localize approachLabel}} — d{{faces}}</strong>
+  </p>
+  <label>{{localize "VILEBORN.Roll.Objective"}}<input type="text" name="objective" /></label>
   {{#if reaction}}
-  <label>{{localize "VILEBORN.Roll.Target"}}<input type="number" name="difficulty" value="5" step="1" required></label>
+  <label>{{localize "VILEBORN.Roll.Target"}}
+    <input type="number" name="difficulty" value="5" step="1" required />
+  </label>
   {{else}}
-  <label>{{localize "VILEBORN.Roll.Difficulty"}}<select name="difficulty">{{#each difficulties}}<option
-        value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}} ({{value}})</option>
-      {{/each}}</select></label>
+  <label>
+    {{localize "VILEBORN.Roll.Difficulty"}}
+    <select name="difficulty">
+      {{#each difficulties}}
+      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}} ({{value}})</option>
+      {{/each}}
+    </select>
+  </label>
   <label>{{localize "VILEBORN.Roll.DifficultyAdjustment"}}<input type="number" name="difficultyAdjustment" value="0"
-      step="1" required></label>
-  <label><input type="checkbox" name="personality" {{#unless canPersonality}}disabled{{/unless}}> {{localize
-    "VILEBORN.Fields.Personality"}} (+1d{{faces}}) — {{personality}}</label>
-  <label><input type="checkbox" name="training" {{#unless canTraining}}disabled{{/unless}}> {{localize
-    "VILEBORN.Fields.Training"}} (+1d{{faces}}) — {{training}}</label>
+      step="1" required /></label>
+  <label>
+    <input type="checkbox" name="personality" {{#unless canPersonality}}disabled{{/unless}} />
+    {{localize "VILEBORN.Fields.Personality"}} (+1d{{faces}}) — {{personality}}
+  </label>
+  <label>
+    <input type="checkbox" name="training" {{#unless canTraining}}disabled{{/unless}} />
+    {{localize "VILEBORN.Fields.Training"}} (+1d{{faces}}) — {{training}}
+  </label>
   {{/if}}
   <p>{{localize "VILEBORN.Roll.ConditionPenalty"}}: {{conditionPenalty}}</p>
-  <label>{{localize "VILEBORN.Roll.Modifier"}}<input type="number" name="modifier" value="0" step="1" required></label>
+  <label>{{localize "VILEBORN.Roll.Modifier"}}<input type="number" name="modifier" value="0" step="1"
+      required /></label>
   <label>{{localize "VILEBORN.Roll.AdvantageSources"}}<input type="number" name="advantages" value="0" min="0" step="1"
-      required></label>
+      required /></label>
   <label>{{localize "VILEBORN.Roll.DisadvantageSources"}}<input type="number" name="disadvantages" value="0" min="0"
-      step="1" required></label>
-  {{#if dark}}<label>{{localize "VILEBORN.Roll.Intensity"}}<select name="darkness">{{#each thresholds}}<option
-        value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}} ({{value}}+)</option>
-      {{/each}}</select></label>{{/if}}
-  <small>{{localize "VILEBORN.Roll.PublicNotice"}}</small>
+      step="1" required /></label>
+  {{#if dark}}
+  <label>{{localize "VILEBORN.Roll.Intensity"}}<select name="darkness">
+      {{#each thresholds}}
+      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}} ({{value}}+)</option>
+      {{/each}}
+    </select></label>
+  {{/if}}
+  <label>{{localize "VILEBORN.Roll.MessageMode"}}<select name="messageMode" required>
+      {{#each modes}}
+      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>
+      {{/each}}
+    </select></label>
+  <small>{{localize "VILEBORN.Roll.VisibilityNotice"}}</small>
 </section>
