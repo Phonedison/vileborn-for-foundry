@@ -1,3 +1,4 @@
+import { defaultMessageMode, MESSAGE_MODES, parseMessageMode, requiresGMReroll, type MessageMode } from "../chat/visibility.ts";
 import { KIND_LABELS, publishRoll } from "../chat/roll-card.ts";
 import type { Approach } from "../config/approaches.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
@@ -127,9 +128,20 @@ export const openRollDialog = async (
     const reaction = kind === "reaction";
     const dark = kind === "dark";
 
+    const preferredMode = defaultMessageMode(game.settings.get("core", "messageMode"));
+    const modeLabels = {
+      public: "VILEBORN.Roll.ModePublic",
+      gm: "VILEBORN.Roll.ModeGM",
+      blind: "VILEBORN.Roll.ModeBlind",
+      self: "VILEBORN.Roll.ModeSelf",
+    } as const;
+
     const content = await renderTemplate(
       `${SYSTEM_PATH}/templates/dialogs/roll.hbs`,
       {
+        modes: MESSAGE_MODES.map((value) => ({
+          value, label: modeLabels[value], selected: value === preferredMode,
+        })),
         approachLabel: APPROACH_LABELS[approach],
         faces: state.approaches[approach],
         reaction,
@@ -193,8 +205,10 @@ export const openRollDialog = async (
     const data = result as Record<string, unknown>;
 
     let request: RollRequest;
+    let mode: MessageMode;
     try {
       request = parseRollForm(approach, kind, data);
+      mode = parseMessageMode(data.messageMode);
     } catch {
       notify.error("VILEBORN.Error.InvalidRollInput");
       return;
@@ -207,6 +221,11 @@ export const openRollDialog = async (
 
     if (!actor.canAct) {
       notify.warn("VILEBORN.State.OutOfPlay");
+      return;
+    }
+
+    if (requiresGMReroll(mode, game.user?.isGM === true, request)) {
+      notify.warn("VILEBORN.Roll.BlindRerollNotice");
       return;
     }
 
@@ -231,7 +250,7 @@ export const openRollDialog = async (
       return;
     }
 
-    await publishRoll(actor, execution);
+    await publishRoll(actor, execution, mode);
   } catch (error: unknown) {
     console.error("vileborn | Roll failed", error);
     notify.error("VILEBORN.Error.Roll");
