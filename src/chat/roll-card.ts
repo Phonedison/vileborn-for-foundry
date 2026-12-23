@@ -1,3 +1,4 @@
+import { parseMessageMode, type MessageMode } from "./visibility.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_ID, SYSTEM_PATH } from "../config/system.ts";
 import type { VilebornActor } from "../documents/actor.ts";
@@ -56,7 +57,9 @@ const renderCard = (data: RollCardData): Promise<string> => {
 export const publishRoll = async (
   actor: VilebornActor,
   execution: RollExecution<SerializedRoll>,
+  mode: MessageMode,
 ): Promise<void> => {
+  const messageMode = parseMessageMode(mode);
   const data: RollCardData = {
     version: 1,
     actorUuid: actor.uuid,
@@ -72,12 +75,10 @@ export const publishRoll = async (
     {
       speaker: foundry.documents.ChatMessage.getSpeaker({ actor }),
       content,
-      whisper: [],
-      blind: false,
       rolls: execution.records.map((roll) => JSON.stringify(roll.toJSON())),
       flags: { [SYSTEM_ID]: { roll: data } },
     },
-    { messageMode: "public" },
+    { messageMode },
   );
 
   if (!message) throw new Error("Chat message not created");
