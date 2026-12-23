@@ -202,3 +202,9 @@ test("opposition reports all equal highest results, not an arbitrary winner", ()
   assert.deepEqual(compareHighs([3, 7, 5, 7]), [1, 3]);
   assert.deepEqual(compareHighs([3, 8]), [1]);
 });
+
+test("engine rejects malformed traits and unsafe adjusted dice", () => {
+  assert.throws(() => plan({ personality: "false" as unknown as boolean }));
+  assert.throws(() => plan({ objective: 4 as unknown as string }));
+  assert.throws(() => plan({ modifier: Number.MAX_SAFE_INTEGER }));
+});
