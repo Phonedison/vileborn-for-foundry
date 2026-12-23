@@ -63,7 +63,8 @@
 │   ├── 📁 data
 │   │   ├── 📁 fields
 │   │   ├── 📁 items
-│   │   │   └── 📄 item-data.ts
+│   │   │   ├── 📄 item-data.ts
+│   │   │   └── 📄 origin-data.ts
 │   │   └── 📄 character-data.ts
 │   ├── 📁 documents
 │   │   └── 📄 actor.ts
@@ -78,6 +79,8 @@
 │   │   │   └── 📄 form.ts
 │   │   ├── 📁 heritage
 │   │   ├── 📁 motivations
+│   │   ├── 📁 origins
+│   │   │   └── 📄 validation.ts
 │   │   ├── 📁 progression
 │   │   ├── 📁 resources
 │   │   ├── 📁 wounds
@@ -108,6 +111,7 @@
 │   ├── 📄 character.test.ts
 │   ├── 📄 dice-engine.test.ts
 │   ├── 📄 item-registration.test.ts
+│   ├── 📄 origin-data.test.ts
 │   ├── 📄 roll-form.test.ts
 │   ├── 📄 roll-service.test.ts
 │   └── 📄 roll-visibility.test.ts
