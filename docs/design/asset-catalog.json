@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "Vileborn — Codex Crepuscular",
-  "revision": "1.1",
-  "scope": "Planning catalog; paths are intended destinations, not proof of existing files. Individual identifiers and counts provisional. Raster masters for individual illustrations to be added as produced. ART-002 raster assets exported and verified; remaining entries retain planning status.",
+  "revision": "1.2",
+  "scope": "Planning catalog; paths are intended destinations, not proof of existing files. Individual identifiers and counts provisional. Raster masters for individual illustrations to be added as produced. ART-002 raster assets exported and verified; remaining entries retain planning status. ART-003 vector glyphs exported and rendered at 24, 32, 48, 64 and 96 px; Foundry integration pending.",
   "palette": {
     "obsidian": "#111016",
     "charcoal": "#24212B",
@@ -25,10 +25,7 @@
       "kind": "master",
       "path": "artwork/masters/categories/origin.png",
       "status": "exported",
-      "dimensions": [
-        1254,
-        1254
-      ],
+      "dimensions": [1254, 1254],
       "bytes": 2812549,
       "sha256": "03d7a720bd5c1273666f460154f5b963a8c9c6679f4ceb0c0122ffd853d7c96d"
     },
@@ -39,10 +36,7 @@
       "kind": "emblem",
       "path": "public/assets/items/categories/origin.webp",
       "status": "exported",
-      "dimensions": [
-        512,
-        512
-      ],
+      "dimensions": [512, 512],
       "bytes": 107512,
       "sha256": "b2a59896bd1ace22824f6834985337a7e678fdb230dbd2655acad30800f59b43"
     },
@@ -53,10 +47,7 @@
       "kind": "thumbnail",
       "path": "public/assets/items/categories/origin-thumb.webp",
       "status": "exported",
-      "dimensions": [
-        128,
-        128
-      ],
+      "dimensions": [128, 128],
       "bytes": 11466,
       "sha256": "e51f3ca9f4f6f4a56e0eef555a0edb1958156aee3fd429e259e3baffee9426c5"
     },
@@ -66,11 +57,11 @@
       "family": "origin",
       "kind": "glyph",
       "path": "public/assets/icons/categories/category-origin.svg",
-      "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "status": "exported",
+      "dimensions": [64, 64],
+      "bytes": 412,
+      "sha256": "27aa7fbbbe8e5324b6ed82b723ebb7e8f958162694d8101a4573017d9353ee8d",
+      "viewBox": [0, 0, 64, 64]
     },
     {
       "id": "category-heritage-master",
@@ -79,10 +70,7 @@
       "kind": "master",
       "path": "artwork/masters/categories/heritage.png",
       "status": "exported",
-      "dimensions": [
-        1254,
-        1254
-      ],
+      "dimensions": [1254, 1254],
       "bytes": 3059269,
       "sha256": "b04e09b5219d9de34ffcaafee037df2120a4eb61e71592f297192a6760182e69"
     },
@@ -93,10 +81,7 @@
       "kind": "emblem",
       "path": "public/assets/items/categories/heritage.webp",
       "status": "exported",
-      "dimensions": [
-        512,
-        512
-      ],
+      "dimensions": [512, 512],
       "bytes": 117542,
       "sha256": "63eb8897d6b46aa5656c269b792480236ce6a39a012da2923666a4d1e6ad231f"
     },
@@ -107,10 +92,7 @@
       "kind": "thumbnail",
       "path": "public/assets/items/categories/heritage-thumb.webp",
       "status": "exported",
-      "dimensions": [
-        128,
-        128
-      ],
+      "dimensions": [128, 128],
       "bytes": 12226,
       "sha256": "d944b23de5e0c30bbca08ec3fcf067df38a5d9d6f6a61f97e3e3dda03f95396d"
     },
@@ -120,11 +102,11 @@
       "family": "heritage",
       "kind": "glyph",
       "path": "public/assets/icons/categories/category-heritage.svg",
-      "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "status": "exported",
+      "dimensions": [64, 64],
+      "bytes": 376,
+      "sha256": "246fcea5ce4af8217aca9f6996bf7861c49469a065dff92b603d9c596cf8ce54",
+      "viewBox": [0, 0, 64, 64]
     },
     {
       "id": "category-ability-master",
@@ -133,10 +115,7 @@
       "kind": "master",
       "path": "artwork/masters/categories/ability.png",
       "status": "exported",
-      "dimensions": [
-        1254,
-        1254
-      ],
+      "dimensions": [1254, 1254],
       "bytes": 3250555,
       "sha256": "f588f44b7e8d6cdccb617a55763530cecfa5bc9422a827ee6ecfcccefb8042de"
     },
@@ -147,10 +126,7 @@
       "kind": "emblem",
       "path": "public/assets/items/categories/ability.webp",
       "status": "exported",
-      "dimensions": [
-        512,
-        512
-      ],
+      "dimensions": [512, 512],
       "bytes": 123362,
       "sha256": "4b12cc770ac1700539d9beff6a3220d21fb33d3d68643340ea0bf63356cea48b"
     },
@@ -161,10 +137,7 @@
       "kind": "thumbnail",
       "path": "public/assets/items/categories/ability-thumb.webp",
       "status": "exported",
-      "dimensions": [
-        128,
-        128
-      ],
+      "dimensions": [128, 128],
       "bytes": 12366,
       "sha256": "1b25ff7d12b7edab7909a58be870c3e9a6933d19f6642b0df1253cd250a27b21"
     },
@@ -174,11 +147,11 @@
       "family": "ability",
       "kind": "glyph",
       "path": "public/assets/icons/categories/category-ability.svg",
-      "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "status": "exported",
+      "dimensions": [64, 64],
+      "bytes": 430,
+      "sha256": "0efcc5cd911e14009830ea0b2ca6460f3200f190d0efddcff402de310beb0cc9",
+      "viewBox": [0, 0, 64, 64]
     },
     {
       "id": "category-gift-master",
@@ -187,10 +160,7 @@
       "kind": "master",
       "path": "artwork/masters/categories/gift.png",
       "status": "exported",
-      "dimensions": [
-        1254,
-        1254
-      ],
+      "dimensions": [1254, 1254],
       "bytes": 2645214,
       "sha256": "363ddc50095c391153f7a963045c894c5e8e26ce5d527976d0eab516f5a346af"
     },
@@ -201,10 +171,7 @@
       "kind": "emblem",
       "path": "public/assets/items/categories/gift.webp",
       "status": "exported",
-      "dimensions": [
-        512,
-        512
-      ],
+      "dimensions": [512, 512],
       "bytes": 106184,
       "sha256": "2ffdb8d53bc4ec5ae1fe038133385b57d2fbdf15504702c044969dc06beaccb1"
     },
@@ -215,10 +182,7 @@
       "kind": "thumbnail",
       "path": "public/assets/items/categories/gift-thumb.webp",
       "status": "exported",
-      "dimensions": [
-        128,
-        128
-      ],
+      "dimensions": [128, 128],
       "bytes": 11314,
       "sha256": "4402ca8b56516ac3dcc5c9af25bf050a8ccd3084894a6480e1dd6880d39bdeb3"
     },
@@ -228,11 +192,11 @@
       "family": "gift",
       "kind": "glyph",
       "path": "public/assets/icons/categories/category-gift.svg",
-      "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "status": "exported",
+      "dimensions": [64, 64],
+      "bytes": 412,
+      "sha256": "992925e82940babd13cc6629ce63ef2349fb2ae3e055219a77aa56ae5d95083c",
+      "viewBox": [0, 0, 64, 64]
     },
     {
       "id": "origin-burgher-card",
@@ -241,10 +205,7 @@
       "kind": "card",
       "path": "public/assets/cards/origins/origin-burgher-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -254,10 +215,7 @@
       "kind": "icon",
       "path": "public/assets/items/origins/origin-burgher-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -267,10 +225,7 @@
       "kind": "card",
       "path": "public/assets/cards/origins/origin-devout-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -280,10 +235,7 @@
       "kind": "icon",
       "path": "public/assets/items/origins/origin-devout-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -293,10 +245,7 @@
       "kind": "card",
       "path": "public/assets/cards/origins/origin-outlaw-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -306,10 +255,7 @@
       "kind": "icon",
       "path": "public/assets/items/origins/origin-outlaw-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -319,10 +265,7 @@
       "kind": "card",
       "path": "public/assets/cards/origins/origin-noble-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -332,10 +275,7 @@
       "kind": "icon",
       "path": "public/assets/items/origins/origin-noble-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -345,10 +285,7 @@
       "kind": "card",
       "path": "public/assets/cards/origins/origin-nomad-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -358,10 +295,7 @@
       "kind": "icon",
       "path": "public/assets/items/origins/origin-nomad-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -371,10 +305,7 @@
       "kind": "card",
       "path": "public/assets/cards/origins/origin-orphan-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -384,10 +315,7 @@
       "kind": "icon",
       "path": "public/assets/items/origins/origin-orphan-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -397,10 +325,7 @@
       "kind": "card",
       "path": "public/assets/cards/origins/origin-commoner-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -410,10 +335,7 @@
       "kind": "icon",
       "path": "public/assets/items/origins/origin-commoner-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -423,10 +345,7 @@
       "kind": "card",
       "path": "public/assets/cards/heritages/heritage-ill-omened-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -436,10 +355,7 @@
       "kind": "icon",
       "path": "public/assets/items/heritages/heritage-ill-omened-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -449,10 +365,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/heritages/heritage-ill-omened.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -462,10 +375,7 @@
       "kind": "card",
       "path": "public/assets/cards/heritages/heritage-haunted-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -475,10 +385,7 @@
       "kind": "icon",
       "path": "public/assets/items/heritages/heritage-haunted-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -488,10 +395,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/heritages/heritage-haunted.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -501,10 +405,7 @@
       "kind": "card",
       "path": "public/assets/cards/heritages/heritage-predator-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -514,10 +415,7 @@
       "kind": "icon",
       "path": "public/assets/items/heritages/heritage-predator-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -527,10 +425,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/heritages/heritage-predator.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -540,10 +435,7 @@
       "kind": "card",
       "path": "public/assets/cards/heritages/heritage-sanguine-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -553,10 +445,7 @@
       "kind": "icon",
       "path": "public/assets/items/heritages/heritage-sanguine-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -566,10 +455,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/heritages/heritage-sanguine.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -579,10 +465,7 @@
       "kind": "card",
       "path": "public/assets/cards/heritages/heritage-wild-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -592,10 +475,7 @@
       "kind": "icon",
       "path": "public/assets/items/heritages/heritage-wild-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -605,10 +485,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/heritages/heritage-wild.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -618,10 +495,7 @@
       "kind": "card",
       "path": "public/assets/cards/heritages/heritage-shadow-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -631,10 +505,7 @@
       "kind": "icon",
       "path": "public/assets/items/heritages/heritage-shadow-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -644,10 +515,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/heritages/heritage-shadow.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -657,10 +525,7 @@
       "kind": "card",
       "path": "public/assets/cards/heritages/heritage-fortunate-card.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ],
+      "dimensions": [800, 1200],
       "provisionalId": true
     },
     {
@@ -670,10 +535,7 @@
       "kind": "icon",
       "path": "public/assets/items/heritages/heritage-fortunate-icon.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -683,10 +545,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/heritages/heritage-fortunate.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -696,10 +555,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-burgher-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -709,10 +565,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-burgher-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -722,10 +575,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-burgher-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -735,10 +585,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-burgher-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -748,10 +595,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-devout-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -761,10 +605,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-devout-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -774,10 +615,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-devout-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -787,10 +625,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-devout-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -800,10 +635,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-outlaw-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -813,10 +645,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-outlaw-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -826,10 +655,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-outlaw-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -839,10 +665,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-outlaw-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -852,10 +675,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-noble-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -865,10 +685,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-noble-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -878,10 +695,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-noble-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -891,10 +705,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-noble-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -904,10 +715,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-nomad-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -917,10 +725,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-nomad-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -930,10 +735,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-nomad-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -943,10 +745,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-nomad-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -956,10 +755,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-orphan-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -969,10 +765,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-orphan-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -982,10 +775,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-orphan-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -995,10 +785,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-orphan-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1008,10 +795,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-commoner-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1021,10 +805,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-commoner-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1034,10 +815,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-commoner-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1047,10 +825,7 @@
       "kind": "icon",
       "path": "public/assets/items/abilities/ability-commoner-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1060,10 +835,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1073,10 +845,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1086,10 +855,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1099,10 +865,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1112,10 +875,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-05.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1125,10 +885,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-06.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1138,10 +895,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-07.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1151,10 +905,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-08.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1164,10 +915,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-ill-omened-09.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1177,10 +925,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1190,10 +935,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1203,10 +945,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1216,10 +955,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1229,10 +965,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-05.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1242,10 +975,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-06.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1255,10 +985,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-07.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1268,10 +995,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-08.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1281,10 +1005,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-haunted-09.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1294,10 +1015,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1307,10 +1025,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1320,10 +1035,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1333,10 +1045,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1346,10 +1055,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-05.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1359,10 +1065,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-06.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1372,10 +1075,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-07.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1385,10 +1085,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-08.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1398,10 +1095,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-predator-09.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1411,10 +1105,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1424,10 +1115,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1437,10 +1125,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1450,10 +1135,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1463,10 +1145,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-05.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1476,10 +1155,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-06.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1489,10 +1165,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-07.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1502,10 +1175,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-08.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1515,10 +1185,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-sanguine-09.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1528,10 +1195,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1541,10 +1205,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1554,10 +1215,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1567,10 +1225,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1580,10 +1235,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-05.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1593,10 +1245,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-06.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1606,10 +1255,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-07.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1619,10 +1265,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-08.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1632,10 +1275,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-wild-09.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1645,10 +1285,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1658,10 +1295,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1671,10 +1305,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1684,10 +1315,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1697,10 +1325,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-05.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1710,10 +1335,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-06.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1723,10 +1345,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-07.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1736,10 +1355,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-08.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1749,10 +1365,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-shadow-09.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1762,10 +1375,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-01.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1775,10 +1385,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-02.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1788,10 +1395,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-03.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1801,10 +1405,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-04.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1814,10 +1415,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-05.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1827,10 +1425,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-06.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1840,10 +1435,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-07.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1853,10 +1445,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-08.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1866,10 +1455,7 @@
       "kind": "icon",
       "path": "public/assets/items/gifts/gift-fortunate-09.webp",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ],
+      "dimensions": [256, 256],
       "provisionalId": true
     },
     {
@@ -1879,10 +1465,7 @@
       "kind": "frame",
       "path": "public/assets/ui/frames/frame-origin.svg",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ]
+      "dimensions": [800, 1200]
     },
     {
       "id": "frame-heritage",
@@ -1891,10 +1474,7 @@
       "kind": "frame",
       "path": "public/assets/ui/frames/frame-heritage.svg",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ]
+      "dimensions": [800, 1200]
     },
     {
       "id": "frame-ability",
@@ -1903,10 +1483,7 @@
       "kind": "frame",
       "path": "public/assets/ui/frames/frame-ability.svg",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ]
+      "dimensions": [256, 256]
     },
     {
       "id": "frame-gift",
@@ -1915,10 +1492,7 @@
       "kind": "frame",
       "path": "public/assets/ui/frames/frame-gift.svg",
       "status": "planned",
-      "dimensions": [
-        256,
-        256
-      ]
+      "dimensions": [256, 256]
     },
     {
       "id": "back-origin",
@@ -1927,10 +1501,7 @@
       "kind": "back",
       "path": "public/assets/cards/backs/back-origin.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ]
+      "dimensions": [800, 1200]
     },
     {
       "id": "back-heritage",
@@ -1939,10 +1510,7 @@
       "kind": "back",
       "path": "public/assets/cards/backs/back-heritage.webp",
       "status": "planned",
-      "dimensions": [
-        800,
-        1200
-      ]
+      "dimensions": [800, 1200]
     },
     {
       "id": "approach-strength",
@@ -1951,10 +1519,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/approaches/approach-strength.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -1964,10 +1529,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/approaches/approach-will.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -1977,10 +1539,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/approaches/approach-influence.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -1990,10 +1549,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/approaches/approach-reason.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -2003,10 +1559,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/approaches/approach-precision.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -2016,10 +1569,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/approaches/approach-subterfuge.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ],
+      "dimensions": [64, 64],
       "provisionalId": true
     },
     {
@@ -2093,10 +1643,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/states/state-marked.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "dimensions": [64, 64]
     },
     {
       "id": "state-disabled",
@@ -2105,10 +1652,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/states/state-disabled.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "dimensions": [64, 64]
     },
     {
       "id": "state-empty-slot",
@@ -2117,10 +1661,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/states/state-empty-slot.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "dimensions": [64, 64]
     },
     {
       "id": "state-linked",
@@ -2129,10 +1670,7 @@
       "kind": "glyph",
       "path": "public/assets/icons/states/state-linked.svg",
       "status": "planned",
-      "dimensions": [
-        64,
-        64
-      ]
+      "dimensions": [64, 64]
     }
   ]
 }
