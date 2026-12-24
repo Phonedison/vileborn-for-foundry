@@ -1,6 +1,7 @@
 import { VilebornItem } from "@/documents/item.ts";
 import type { DocumentSheetRenderOptions } from "@client/applications/api/document-sheet.mjs";
 import type Actor from "@client/documents/actor.mjs";
+import { openCreationDialog } from "../applications/creation-dialog.ts";
 import { openRollDialog } from "../applications/roll-dialog.ts";
 import { APPROACHES, APPROACH_DICE, APPROACH_LABELS, isApproach, isApproachDie } from "../config/approaches.ts";
 import { CONDITIONS, CONDITION_DEFINITIONS, isCondition, isTraitKind } from "../config/conditions.ts";
@@ -17,6 +18,7 @@ import {
 } from "../rules/backgrounds.ts";
 import type { CharacterCommand } from "../rules/character.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
+import { canCreateCharacter } from "../rules/creation.ts";
 import { applyBackground, copyCharacterItem, removeCharacterItem } from "../services/background-service.ts";
 import { updateCharacter } from "../services/character-service.ts";
 import { notify } from "../utils/notifications.ts";
@@ -101,6 +103,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       actor,
       system: actor.system,
       editable,
+      canCreate: editable && canCreateCharacter(state, embedded.length),
       worldItems,
       characterItemGroups,
       backgroundCards,
@@ -155,7 +158,9 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
 
     if (target instanceof HTMLButtonElement) target.disabled = true;
     try {
-      if (operation === "copy") {
+      if (operation === "create") {
+        await openCreationDialog(actor);
+      } else if (operation === "copy") {
         const id = target.closest("[data-world-items]")?.querySelector<HTMLSelectElement>("select")?.value;
         const source = id ? game.items?.get(id) : undefined;
 
@@ -196,7 +201,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       await this.render();
     } catch (error) {
       const key = error instanceof Error ? error.message : "";
-      if (key.startsWith("VILEBORN.Background.")) notify.warn(key);
+      if (key.startsWith("VILEBORN.Background.") || key.startsWith("VILEBORN.Creation.")) notify.warn(key);
       else {
         console.error("vileborn | Character item operation failed", error);
         notify.error("VILEBORN.Error.Update");
