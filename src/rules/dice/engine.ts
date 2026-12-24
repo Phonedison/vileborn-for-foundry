@@ -2,6 +2,7 @@ import type { Approach, ApproachDie } from "../../config/approaches.ts";
 import { isApproach, isApproachDie } from "../../config/approaches.ts";
 import type { CharacterState } from "../character.ts";
 import { canAct, conditionModifier, isFeatureBlocked } from "../character.ts";
+import { hasHeritage, heritageThreshold, validateImpulseResistance } from "../powers.ts";
 
 export const DIFFICULTIES = [4, 5, 6, 7] as const;
 export const DARK_THRESHOLDS = [9, 6, 3] as const;
@@ -21,6 +22,8 @@ export interface RollRequest {
   disadvantages: number;
   darkness: DarkThreshold;
   objective: string;
+  heritage?: boolean;
+  impulse?: boolean;
 }
 
 export interface RollPlan extends RollRequest {
@@ -55,41 +58,42 @@ export interface Outcome {
   reroll: Reroll | null;
 }
 
-export const resolveEdge = (
-  advantages: number,
-  disadvantages: number,
-): Edge => {
-  if (
-    ![advantages, disadvantages].every((n) => Number.isSafeInteger(n) && n >= 0)
-  )
+export const resolveEdge = (advantages: number, disadvantages: number): Edge => {
+  if (![advantages, disadvantages].every((n) => Number.isSafeInteger(n) && n >= 0))
     throw new Error("Invalid advantage sources");
-  return advantages > disadvantages
-    ? "advantage"
-    : advantages < disadvantages
-      ? "disadvantage"
-      : "neutral";
+  return advantages > disadvantages ? "advantage" : advantages < disadvantages ? "disadvantage" : "neutral";
 };
 
-export const buildPlan = (
-  state: CharacterState,
-  request: RollRequest,
-): RollPlan => {
+export const buildPlan = (state: CharacterState, request: RollRequest): RollPlan => {
   if (!canAct(state)) throw new Error("Out of play");
 
-  if (
-    !isApproach(request.approach) ||
-    !["test", "reaction", "dark"].includes(request.kind)
-  )
+  if (!isApproach(request.approach) || !["test", "reaction", "dark"].includes(request.kind))
     throw new Error("Invalid roll kind or approach");
 
-  if (
-    !Number.isSafeInteger(request.difficulty) ||
-    !Number.isSafeInteger(request.modifier)
-  )
+  if (!Number.isSafeInteger(request.difficulty) || !Number.isSafeInteger(request.modifier))
     throw new Error("Invalid difficulty or modifier");
 
-  if (!DARK_THRESHOLDS.includes(request.darkness))
-    throw new Error("Invalid darkness threshold");
+  if (
+    (request.heritage !== undefined && typeof request.heritage !== "boolean") ||
+    (request.impulse !== undefined && typeof request.impulse !== "boolean")
+  )
+    throw new Error("Invalid power roll flags");
+  if (
+    request.heritage &&
+    (request.kind !== "dark" ||
+      !hasHeritage(state) ||
+      request.darkness !== heritageThreshold(state.powers.heritageMarks))
+  )
+    throw new Error("Invalid heritage exploration");
+  if (
+    request.impulse &&
+    (request.kind !== "reaction" ||
+      request.approach !== "will" ||
+      request.difficulty !== validateImpulseResistance(state))
+  )
+    throw new Error("Invalid impulse resistance");
+
+  if (!DARK_THRESHOLDS.includes(request.darkness)) throw new Error("Invalid darkness threshold");
 
   if (
     typeof request.personality !== "boolean" ||
@@ -107,27 +111,15 @@ export const buildPlan = (
   const reaction = request.kind === "reaction";
 
   const personality =
-    !reaction &&
-    request.personality &&
-    state.personality.length > 0 &&
-    !isFeatureBlocked(state, "personality");
+    !reaction && request.personality && state.personality.length > 0 && !isFeatureBlocked(state, "personality");
 
-  const training =
-    !reaction &&
-    request.training &&
-    state.training.length > 0 &&
-    !isFeatureBlocked(state, "training");
+  const training = !reaction && request.training && state.training.length > 0 && !isFeatureBlocked(state, "training");
 
-  const conditionPenalty = reaction
-    ? 0
-    : conditionModifier(state, request.approach);
+  const conditionPenalty = reaction ? 0 : conditionModifier(state, request.approach);
 
   const totalModifier = request.modifier + conditionPenalty;
 
-  if (
-    !Number.isSafeInteger(totalModifier) ||
-    !Number.isSafeInteger(totalModifier + faces)
-  )
+  if (!Number.isSafeInteger(totalModifier) || !Number.isSafeInteger(totalModifier + (request.heritage ? 12 : faces)))
     throw new Error("Invalid total modifier");
 
   return {
@@ -138,36 +130,22 @@ export const buildPlan = (
     edge,
     conditionPenalty,
     totalModifier,
-    count: reaction
-      ? edge === "neutral"
-        ? 1
-        : 2
-      : 1 + Number(personality) + Number(training),
+    count: reaction ? (edge === "neutral" ? 1 : 2) : 1 + Number(personality) + Number(training),
   };
 };
 
 const validateDice = (plan: RollPlan, dice: readonly number[]): void => {
-  if (
-    dice.length !== plan.count ||
-    !dice.every((n) => Number.isInteger(n) && n >= 1 && n <= plan.faces)
-  )
+  if (dice.length !== plan.count || !dice.every((n) => Number.isInteger(n) && n >= 1 && n <= plan.faces))
     throw new Error("Invalid dice results");
 };
 
-export const eligibleRerolls = (
-  plan: RollPlan,
-  dice: readonly number[],
-): number[] => {
+export const eligibleRerolls = (plan: RollPlan, dice: readonly number[]): number[] => {
   validateDice(plan, dice);
   if (plan.kind === "reaction" || plan.edge === "neutral") return [];
   return dice.flatMap((n, i) =>
-    (
-      plan.edge === "advantage"
-        ? n + plan.totalModifier <= plan.difficulty
-        : n + plan.totalModifier >= plan.difficulty
-    )
+    (plan.edge === "advantage" ? n + plan.totalModifier <= plan.difficulty : n + plan.totalModifier >= plan.difficulty)
       ? [i]
-      : [],
+      : []
   );
 };
 
@@ -175,14 +153,13 @@ export const resolveRoll = (
   plan: RollPlan,
   initial: readonly number[],
   darkness: number | null = null,
-  reroll: Reroll | null = null,
+  reroll: Reroll | null = null
 ): Outcome => {
   validateDice(plan, initial);
 
   const eligible = eligibleRerolls(plan, initial);
 
-  if (plan.edge === "disadvantage" && eligible.length && !reroll)
-    throw new Error("Mandatory reroll missing");
+  if (plan.edge === "disadvantage" && eligible.length && !reroll) throw new Error("Mandatory reroll missing");
 
   const values = [...initial];
 
@@ -200,12 +177,7 @@ export const resolveRoll = (
   }
 
   if (plan.kind === "dark") {
-    if (
-      darkness === null ||
-      !Number.isInteger(darkness) ||
-      darkness < 1 ||
-      darkness > 12
-    )
+    if (darkness === null || !Number.isInteger(darkness) || darkness < 1 || darkness > 12)
       throw new Error("Invalid darkness die");
   } else if (darkness !== null) throw new Error("Unexpected darkness die");
 
@@ -217,23 +189,22 @@ export const resolveRoll = (
 
   const reaction = plan.kind === "reaction";
 
-  const kept = dice.reduce((best, die) =>
-    (
-      reaction && plan.edge === "disadvantage"
-        ? die.adjusted < best.adjusted
-        : die.adjusted > best.adjusted
-    )
+  const candidates =
+    plan.heritage && darkness !== null
+      ? [...dice, { index: dice.length, natural: darkness, adjusted: darkness + plan.totalModifier }]
+      : dice;
+
+  const kept = candidates.reduce((best, die) =>
+    (reaction && plan.edge === "disadvantage" ? die.adjusted < best.adjusted : die.adjusted > best.adjusted)
       ? die
-      : best,
+      : best
   );
 
   const successes = reaction ? 0 : Number(kept.adjusted >= plan.difficulty);
 
   const setbacks = reaction ? 0 : Number(kept.adjusted <= plan.difficulty);
 
-  const darknessSetbacks = Number(
-    darkness !== null && darkness >= plan.darkness,
-  );
+  const darknessSetbacks = Number(darkness !== null && darkness >= plan.darkness);
 
   return {
     dice,
@@ -249,8 +220,7 @@ export const resolveRoll = (
 };
 
 export const compareHighs = (values: readonly number[]): number[] => {
-  if (!values.length || !values.every(Number.isSafeInteger))
-    throw new Error("Invalid opposition results");
+  if (!values.length || !values.every(Number.isSafeInteger)) throw new Error("Invalid opposition results");
 
   const max = Math.max(...values);
 
