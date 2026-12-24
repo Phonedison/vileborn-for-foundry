@@ -167,4 +167,69 @@
     gap: .5rem;
     flex-wrap: wrap;
   }
+
+  .vileborn-item-header h2 {
+    margin: .25rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vileborn-item-header>div {
+    min-width: 0;
+  }
+
+  .vileborn-item-image {
+    flex: 0 0 64px;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: .5rem;
+  }
+
+  fieldset p,
+  fieldset ul {
+    margin: .25rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vileborn-item-text {
+    white-space: pre-wrap;
+  }
+
+  .vileborn-item-row {
+    display: flex;
+    gap: .35rem;
+    margin-bottom: .35rem;
+    align-items: center;
+  }
+
+  .vileborn-item-row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vileborn-item-row button {
+    flex: 0 0 auto;
+  }
+
+  .vileborn-item-approaches label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .vileborn-description {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  prose-mirror {
+    min-height: 180px;
+  }
+
+  :is(button, input, select, textarea):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
 }
