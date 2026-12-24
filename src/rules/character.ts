@@ -1,3 +1,4 @@
+import { defaultBackgrounds, type Backgrounds } from "./backgrounds.ts";
 import type {
   Approach,
   ApproachDie,
@@ -23,6 +24,7 @@ import {
 export const MAX_WOUNDS = 3;
 export interface CharacterState {
   approaches: Approaches;
+  backgrounds: Backgrounds;
   personality: string[];
   training: string[];
   conditions: Conditions;
@@ -43,6 +45,7 @@ export type CharacterCommand =
 export const createCharacterState = (): CharacterState => {
   return {
     approaches: defaultApproaches(),
+    backgrounds: defaultBackgrounds(),
     personality: [],
     training: [],
     conditions: defaultConditions(),
