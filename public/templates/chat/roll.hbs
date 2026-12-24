@@ -12,12 +12,13 @@
   {{#if reaction}}
   <p><strong>{{#if reactionPassed}}{{localize "VILEBORN.Roll.ReactionPassed"}}{{else}}{{localize
       "VILEBORN.Roll.ReactionFailed"}}{{/if}}</strong></p>
+  {{#if impulse}}<p>{{#if reactionPassed}}{{localize "VILEBORN.Power.Resisted"}}{{else}}{{localize "VILEBORN.Power.MustYield"}}{{/if}}</p>{{/if}}
   {{else}}
   <p>{{localize "VILEBORN.Roll.Successes"}}: <strong>{{successes}}</strong> · {{localize "VILEBORN.Roll.Setbacks"}}:
     <strong>{{setbacks}}</strong>
   </p>
   {{#if dark}}<p>d12: <strong>{{darknessResult}}</strong> ({{darkness}}+) · {{localize "VILEBORN.Roll.DarkSetbacks"}}:
-    {{darknessSetbacks}}</p>{{/if}}
+    {{darknessSetbacks}}</p>{{#if heritage}}<p>{{localize "VILEBORN.Power.DarkDieForCharacter"}}: <strong>{{heritageAdjusted}}</strong> {{#if heritageKept}}({{localize "VILEBORN.Roll.Kept"}}){{/if}}</p>{{/if}}{{/if}}
   <p><strong>{{localize "VILEBORN.Roll.TotalSetbacks"}}: {{totalSetbacks}}</strong></p>
   {{/if}}
   <small>{{localize "VILEBORN.Roll.NarrativeNotice"}}</small>

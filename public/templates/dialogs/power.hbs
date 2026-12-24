@@ -1,0 +1,17 @@
+<section class="vileborn-creation vileborn-power-dialog">
+  {{#if power}}
+  <h3>{{power.name}}</h3>
+  {{#if description}}<div class="vileborn-description">{{{description}}}</div>{{/if}}
+  {{#if power.requirements}}<p><strong>{{localize "VILEBORN.ItemSheet.Requirements"}}:</strong> {{power.requirements}}</p>{{/if}}
+  {{#if power.activation}}<p><strong>{{localize "VILEBORN.ItemSheet.Activation"}}:</strong> {{power.activation}}</p>{{/if}}
+  <p><strong>{{localize "VILEBORN.ItemSheet.Frequency"}}:</strong> {{localize frequencyLabel}} {{power.frequencyDetails}}</p>
+  {{#if power.sideEffect}}<p class="vileborn-power-effect"><strong>{{localize "VILEBORN.ItemSheet.SideEffect"}}:</strong> {{power.sideEffect}}</p>{{/if}}
+  {{/if}}
+  {{#if yieldImpulse}}<p><strong>{{localize "VILEBORN.ItemSheet.Impulse"}}:</strong> {{impulse}}</p>{{/if}}
+  <p>{{localize "VILEBORN.Power.ImpulseTarget"}}: {{beforeTarget}} → {{afterTarget}}</p>
+  <p>{{localize confirmLabel}}</p>
+  <label>{{localize "VILEBORN.Roll.MessageMode"}}<select name="messageMode" required>
+    {{#each modes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+  </select></label>
+  <small>{{localize "VILEBORN.Roll.VisibilityNotice"}}</small>
+</section>

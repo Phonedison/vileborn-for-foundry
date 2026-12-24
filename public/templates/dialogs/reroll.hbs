@@ -1,5 +1,6 @@
 <section class="vileborn-roll-dialog">
   <p>{{#if mandatory}}{{localize "VILEBORN.Roll.Mandatory"}}{{else}}{{localize "VILEBORN.Roll.Optional"}}{{/if}}</p>
+  {{#if heritageDie}}<p>d12: {{heritageDie.natural}} → <strong>{{heritageDie.adjusted}}</strong> — {{localize "VILEBORN.Power.DarkDieFixed"}}</p>{{/if}}
   {{#each dice}}<label><input type="radio" name="index" value="{{index}}" {{#if selected}}checked{{/if}} {{#unless
       eligible}}disabled{{/unless}}> #{{number}}: {{natural}} → {{adjusted}}</label>{{/each}}
 </section>

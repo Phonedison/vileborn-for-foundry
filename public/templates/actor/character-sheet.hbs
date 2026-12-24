@@ -23,12 +23,41 @@
           data-kind="test" data-approach="{{id}}">{{localize "VILEBORN.Roll.Test"}}</button><button type="button"
           data-action="rollApproach" data-kind="reaction" data-approach="{{id}}">{{localize
           "VILEBORN.Roll.Reaction"}}</button><button type="button" data-action="rollApproach" data-kind="dark"
-          data-approach="{{id}}">{{localize "VILEBORN.Roll.Dark"}}</button></div>{{/if}}
+          data-approach="{{id}}">{{localize "VILEBORN.Roll.Dark"}}</button>
+        {{#if ../canExplore}}<button type="button" data-action="rollApproach" data-kind="heritage" data-approach="{{id}}">{{localize "VILEBORN.Power.Explore"}}</button>{{/if}}
+      </div>{{/if}}
       {{#if ../editable}}<button type="button" data-action="characterCommand" data-command="setApproach"
         data-approach="{{id}}">{{localize "VILEBORN.Actions.Apply"}}</button>{{/if}}
     </div>
     {{/each}}
   </div>
+  <section class="vileborn-powers">
+    <h2>{{localize "VILEBORN.Power.Title"}}</h2>
+    <div class="vileborn-background-card">
+      <p>{{localize "VILEBORN.Power.HeritageMarks"}}: <strong>{{heritageMarks}}/{{maxHeritageMarks}}</strong> · {{localize "VILEBORN.Power.GiftMarks"}}: <strong>{{giftMarks}}</strong></p>
+      {{#if heritageApplied}}
+      <p><strong>{{localize "VILEBORN.ItemSheet.Impulse"}}:</strong> {{impulseText}}</p>
+      <p>{{localize "VILEBORN.Power.ImpulseTarget"}}: <strong>{{impulseTarget}}</strong></p>
+      {{#unless canExplore}}{{#if canRoll}}<small>{{localize "VILEBORN.Power.HeritageFull"}}</small>{{/if}}{{/unless}}
+      {{#if canRoll}}<div class="vileborn-inline">
+        <button type="button" data-action="rollApproach" data-kind="impulse" data-approach="will">{{localize "VILEBORN.Power.Resist"}}</button>
+        <button type="button" data-action="powerAction" data-operation="yield">{{localize "VILEBORN.Power.Yield"}}</button>
+      </div>{{/if}}
+      <small>{{localize "VILEBORN.Power.ResistHint"}}</small>
+      {{else}}<p>{{localize "VILEBORN.Power.NoHeritage"}}</p>{{/if}}
+    </div>
+    {{#each powerEntries}}
+    <div class="vileborn-background-card">
+      <div class="vileborn-embedded-item">
+        <button type="button" data-action="backgroundAction" data-operation="open" data-item-id="{{id}}">{{name}}</button>
+        <small>{{localize typeLabel}} — {{#if marked}}{{localize "VILEBORN.Power.Spent"}}{{else if available}}{{localize "VILEBORN.Power.Available"}}{{else}}{{localize "VILEBORN.Power.Unavailable"}}{{/if}}</small>
+        {{#if canUse}}<button type="button" data-action="powerAction" data-operation="use" data-item-id="{{id}}">{{localize "VILEBORN.Power.Use"}}</button>{{/if}}
+      </div>
+      {{#if marked}}{{#if sideEffect}}<p class="vileborn-power-effect"><strong>{{localize "VILEBORN.ItemSheet.SideEffect"}}:</strong> {{sideEffect}}</p>{{/if}}{{/if}}
+    </div>
+    {{else}}<p>{{localize "VILEBORN.Power.NoLearnedPowers"}}</p>{{/each}}
+    {{#if canResetPowerSession}}<button type="button" data-action="powerAction" data-operation="sessionReset">{{localize "VILEBORN.Power.ResetSession"}}</button>{{/if}}
+  </section>
   <div class="vileborn-traits">
     {{#each traits}}
     <section>
