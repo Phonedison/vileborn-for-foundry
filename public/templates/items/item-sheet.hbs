@@ -1,0 +1,44 @@
+<section class="vileborn-item-body" data-item-details>
+  <header class="vileborn-item-header">
+    <img class="vileborn-item-image" src="{{item.img}}" alt="{{item.name}}">
+    <div>
+      <small>{{localize typeLabel}}</small>
+      <h2>{{item.name}}</h2>
+    </div>
+  </header>
+  {{#if editing}}
+  <label>{{localize "VILEBORN.Fields.Name"}}
+    <input type="text" data-field="name" value="{{item.name}}" required>
+  </label>
+  <label>{{localize "VILEBORN.ItemSheet.Description"}}
+    <textarea data-field="description" rows="8">{{system.description}}</textarea>
+  </label>
+  <small>{{localize "VILEBORN.ItemSheet.HtmlNotice"}}</small>
+  <fieldset>
+    <legend>{{localize "VILEBORN.ItemSheet.Source"}}</legend>
+    <label>{{localize "VILEBORN.ItemSheet.Book"}}<input type="text" data-field="book"
+        value="{{system.source.book}}"></label>
+    <label>{{localize "VILEBORN.ItemSheet.Page"}}<input type="text" inputmode="numeric" data-field="page"
+        value="{{system.source.page}}"></label>
+    <label>{{localize "VILEBORN.ItemSheet.Version"}}<input type="text" data-field="version"
+        value="{{system.source.version}}"></label>
+  </fieldset>
+  <div class="vileborn-item-actions">
+    <button type="button" data-action="saveItemDetails">{{localize "VILEBORN.ItemSheet.Save"}}</button>
+    <button type="button" data-action="toggleItemEdit">{{localize "VILEBORN.ItemSheet.Cancel"}}</button>
+  </div>
+  {{else}}
+  <h3>{{localize "VILEBORN.ItemSheet.Description"}}</h3>
+  <textarea rows="8" readonly
+    aria-label="{{localize 'VILEBORN.ItemSheet.Description'}}">{{system.description}}</textarea>
+  <fieldset>
+    <legend>{{localize "VILEBORN.ItemSheet.Source"}}</legend>
+    <p>{{localize "VILEBORN.ItemSheet.Book"}}: {{system.source.book}}</p>
+    <p>{{localize "VILEBORN.ItemSheet.Page"}}: {{system.source.page}}</p>
+    <p>{{localize "VILEBORN.ItemSheet.Version"}}: {{system.source.version}}</p>
+  </fieldset>
+  {{#if canEdit}}
+  <button type="button" data-action="toggleItemEdit">{{localize "VILEBORN.ItemSheet.Edit"}}</button>
+  {{/if}}
+  {{/if}}
+</section>
