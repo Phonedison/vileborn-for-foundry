@@ -4,6 +4,32 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
+## [0.4.0] — Origins & Dark Heritages (pending local homologation)
+
+### Added
+
+- Four specialized item models: origin, dark heritage, ability and gift, with stable slugs, bibliographic references and category artwork.
+- Functional item sheets with rich text, image selection, specific field editing and English/Brazilian Portuguese labels.
+- Character item library: independent embedded copies, opening and removing unapplied copies.
+- Explicit application of origin and heritage starting benefits: two distinct die steps, one personality, one training, a matching embedded power, and the heritage impulse.
+- Persisted application records to prevent accidental reapplication and protect subsequent advancement from source edits.
+- Shared client-local mutation queue for background operations and ordinary character commands.
+- Localized character integration controls and validation messages.
+
+### Validation
+
+- The previous 84 tests were reproduced on the received source tree; the expanded suite has 98 passing tests in Node.js 22 with type stripping.
+- 167 localization keys per language. Pure background and character domain rules pass strict TypeScript 5.8.3 checking.
+- Full TypeScript 7/Vite build and Foundry 14.371 acceptance tests are required before tagging the release.
+
+### Known limitations
+
+- Apply starting benefits only when they have not already been assigned manually. Existing actors get blank application records; there is no automatic reconciliation or reversal.
+- Source copying through the character sheet requires ownership of the world Item and Actor. The GM can copy definitions for players. Native document operations outside this interface are not intercepted.
+- Application records are snapshots; removing an applied document externally does not remove its benefits. Queues are client-local, not distributed transaction locks.
+- Powers remain descriptive and their activation, marks, progression and automated effects belong to later phases. Authored Item text is stored as entered; the UI is bilingual, but translated compendium content is not bundled in this release.
+- The full Codex Crepuscular identity is deferred until the system is functionally complete.
+
 ## [0.3.1] — Stabilization
 
 ### Added
