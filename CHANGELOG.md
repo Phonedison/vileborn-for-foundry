@@ -4,7 +4,15 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
-## [0.6.0] — Powers, marks and impulse (candidate)
+## [0.7.0] — Bonds, motivations and resources (candidate)
+
+- Persistent per-character social state with empty defaults for existing actors; directional bonds begin at 4, are bounded to 4–10, and are restored by the GM at the start of an act.
+- GM-adjudicated bond support on a visible roll card: replace an ordinary adjusted die result only with a higher bond value, preserve the natural roll and darkness die, recompute the outcome, and record the supporter and replacement in the existing chat message. The supporting character's mark is saved first. If the separate chat write fails, reconcile manually rather than retrying automatically.
+- Aspiration marks and heals one ordinary wound; duty marks and removes one condition. Confusion blocks motivation use and anger blocks bond support. Meaningful progress restores motivations with GM approval. Duty assignment, bond growth and exceptional weakening are GM controls.
+- GM-granted durable and consumable resources appear in test dialogs; the GM adjudicates difficulty using existing controls and removes consumables after use. No fixed resource modifier or individual scripted effects are introduced.
+- 130 automated tests, 242 localization keys, no new dependencies. Full target build and live Foundry validation remain required before tagging. Existing roll visibility is preserved; supporting a synthetic token or automating individual power exceptions is deferred. Local mutation queues do not provide distributed transactions.
+
+## [0.6.0] — Powers, marks and impulse (homologated locally)
 
 - Persistent Actor power state: up to three dark heritage marks, marked learned gifts, and used once-per-session abilities. Existing actors receive empty defaults; starting benefits and other actor state are preserved.
 - Separate heritage exploration roll: reserve one mark before rolling, choose natural d12 setback threshold 9/6/3 from the new mark count, and include the adjusted d12 in the character's highest result. The d12 is rolled once; ordinary dark tests are unchanged.
