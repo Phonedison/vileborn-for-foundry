@@ -4,13 +4,22 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
-## [0.5.0] — Character creation assistant (candidate)
+## [0.6.0] — Powers, marks and impulse (candidate)
+
+- Persistent Actor power state: up to three dark heritage marks, marked learned gifts, and used once-per-session abilities. Existing actors receive empty defaults; starting benefits and other actor state are preserved.
+- Separate heritage exploration roll: reserve one mark before rolling, choose natural d12 setback threshold 9/6/3 from the new mark count, and include the adjusted d12 in the character's highest result. The d12 is rolled once; ordinary dark tests are unchanged.
+- Learned starting gift/ability activation with explicit confirmation, authored descriptions and side effects, per-character usage tracking, stale-preview checks and shared client-local mutation queue. Copied but unchosen powers are not learned.
+- Fixed Will reaction difficulty for resisting an impulse (heritage plus gift marks). Failure instructs the table to yield; explicit yielding clears heritage and gift marks without clearing conditions, wounds or ability uses. GM-only per-character session reset clears once-per-session ability uses.
+- Localized confirmation dialogs, character controls and native-visibility chat cards. Arbitrary narrative effects, custom limits, trigger timing and consequences remain table-adjudicated; use the existing condition and roll controls to resolve them.
+- 118 automated tests and 213 localization keys; no new dependencies. Full target TypeScript 7 build and live Foundry acceptance are required before tagging. The mark remains spent if dice or chat fails after reservation; the mutation queue is local, not distributed. Additional learned powers and scripted individual effects are deferred to subsequent progression/content work.
+
+## [0.5.0] — Character creation assistant (homologated locally)
 
 - Three-step assistant for unused characters: identity and backgrounds, matching powers and traits, then review and confirmation.
 - Reuses the background domain rules and client-local mutation queue; copies four owned world Items and records their actual embedded IDs.
 - Validates both backgrounds before mutation, rejects stale previews and repeat creation, and attempts compensating deletion of newly created copies if the actor write fails.
 - English and Brazilian Portuguese interface; no new dependencies or artwork.
-- 104 automated tests and 179 localization keys; local TypeScript 7 build and Foundry V14 acceptance remain required. Copy and Actor update are separate server operations, not a distributed transaction. On a recovery warning inspect the Actor before retrying.
+- 104 automated tests and 179 localization keys; local TypeScript 7 build and Foundry V14 acceptance were reported as passed. Copy and Actor update are separate server operations, not a distributed transaction. On a recovery warning inspect the Actor before retrying.
 
 ## [0.4.0] — Origins & Dark Heritages (pending local homologation)
 
