@@ -233,3 +233,46 @@
     outline-offset: 2px;
   }
 }
+
+.vileborn.sheet.actor {
+  .vileborn-backgrounds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: .5rem;
+  }
+
+  .vileborn-background-card {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+    padding: .5rem;
+    border: 1px solid var(--color-border-light-primary, #888);
+    overflow-wrap: anywhere;
+  }
+
+  [data-background-choice] {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+  }
+
+  .vileborn-embedded-item {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-wrap: wrap;
+
+    img {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+    }
+
+    button:first-of-type {
+      flex: 1;
+      min-width: 5rem;
+    }
+  }
+}
