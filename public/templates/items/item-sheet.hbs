@@ -10,10 +10,51 @@
   <label>{{localize "VILEBORN.Fields.Name"}}
     <input type="text" data-field="name" value="{{item.name}}" required>
   </label>
-  <label>{{localize "VILEBORN.ItemSheet.Description"}}
-    <textarea data-field="description" rows="8">{{system.description}}</textarea>
+  <label>{{localize "VILEBORN.ItemSheet.Image"}}
+    <file-picker type="image" data-field="img" name="draftImage" value="{{item.img}}"></file-picker>
   </label>
-  <small>{{localize "VILEBORN.ItemSheet.HtmlNotice"}}</small>
+
+  <div class="vileborn-description">
+    <h3>{{localize "VILEBORN.ItemSheet.Description"}}</h3>
+    <prose-mirror name="draftDescription" data-field="description" value="{{system.description}}"
+      aria-label="{{localize 'VILEBORN.ItemSheet.Description'}}"></prose-mirror>
+  </div>
+  {{#each fields}}
+  <fieldset>
+    <legend>{{localize label}}</legend>
+    {{#if list}}
+    <div data-list="{{key}}">
+      <div data-rows>
+        {{#each values}}
+        <div class="vileborn-item-row" data-row>
+          <input type="text" value="{{this}}" aria-label="{{localize ../label}}">
+          <button type="button" data-action="removeItemRow">{{localize "VILEBORN.Actions.Remove"}}</button>
+        </div>
+        {{/each}}
+      </div>
+      <template>
+        <div class="vileborn-item-row" data-row><input type="text" aria-label="{{localize label}}"><button type="button"
+            data-action="removeItemRow">{{localize "VILEBORN.Actions.Remove"}}</button></div>
+      </template>
+      <button type="button" data-action="addItemRow">{{localize "VILEBORN.Actions.Add"}}</button>
+    </div>
+    {{else if approaches}}
+    <div data-approaches="{{key}}" class="vileborn-item-approaches">
+      <small>{{localize "VILEBORN.ItemSheet.ImprovementHint"}}</small>
+      {{#each choices}}<label><input type="checkbox" value="{{value}}" {{#if selected}}checked{{/if}}> {{localize
+        label}}</label>{{/each}}
+    </div>
+    {{else if select}}
+    <select data-field="{{key}}" aria-label="{{localize label}}">{{#each choices}}<option value="{{value}}" {{#if
+        selected}}selected{{/if}}>{{localize label}}</option>{{/each}}</select>
+    {{else if textarea}}
+    <textarea rows="3" data-field="{{key}}" aria-label="{{localize label}}">{{value}}</textarea>
+    {{else}}
+    <input type="text" data-field="{{key}}" value="{{value}}" aria-label="{{localize label}}">
+    {{/if}}
+  </fieldset>
+  {{/each}}
+
   <fieldset>
     <legend>{{localize "VILEBORN.ItemSheet.Source"}}</legend>
     <label>{{localize "VILEBORN.ItemSheet.Book"}}<input type="text" data-field="book"
@@ -29,13 +70,21 @@
   </div>
   {{else}}
   <h3>{{localize "VILEBORN.ItemSheet.Description"}}</h3>
-  <textarea rows="8" readonly
-    aria-label="{{localize 'VILEBORN.ItemSheet.Description'}}">{{system.description}}</textarea>
+  <div class="vileborn-description">{{#if enrichedDescription}}{{{enrichedDescription}}}{{else}}<p>—</p>{{/if}}</div>
+  {{#each fields}}
   <fieldset>
-    <legend>{{localize "VILEBORN.ItemSheet.Source"}}</legend>
-    <p>{{localize "VILEBORN.ItemSheet.Book"}}: {{system.source.book}}</p>
-    <p>{{localize "VILEBORN.ItemSheet.Page"}}: {{system.source.page}}</p>
-    <p>{{localize "VILEBORN.ItemSheet.Version"}}: {{system.source.version}}</p>
+    <legend>{{localize label}}</legend>
+    {{#if list}}
+    {{#if values}}<ul>{{#each values}}<li>{{this}}</li>{{/each}}</ul>{{else}}<p>—</p>{{/if}}
+    {{else if approaches}}
+    {{#if displayChoices}}<ul>{{#each displayChoices}}<li>{{localize label}}</li>{{/each}}</ul>{{else}}<p>—</p>{{/if}}
+    {{else if select}}
+    {{#each displayChoices}}<p>{{localize label}}</p>{{/each}}
+    {{else}}
+    <p class="vileborn-item-text">{{#if value}}{{value}}{{else}}—{{/if}}</p>
+    {{/if}}
+  </fieldset>
+  {{/each}}
   </fieldset>
   {{#if canEdit}}
   <button type="button" data-action="toggleItemEdit">{{localize "VILEBORN.ItemSheet.Edit"}}</button>
