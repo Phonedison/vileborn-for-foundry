@@ -100,6 +100,52 @@
       placeholder="{{localize 'VILEBORN.Fields.WoundDescription'}}"><button type="button" data-action="characterCommand"
       data-command="sufferWound">{{localize "VILEBORN.Actions.Wound"}}</button></div>{{/if}}
   {{/if}}
+  <section class="vileborn-social">
+    <h2>{{localize "VILEBORN.Social.Title"}}</h2>
+    <h3>{{localize "VILEBORN.Social.Bonds"}}</h3>
+    <small>{{localize "VILEBORN.Social.BondHint"}}</small>
+    {{#if bondsBlocked}}<p role="status">{{localize "VILEBORN.Social.Blocked"}}</p>{{/if}}
+    {{#each socialBonds}}
+    <div class="vileborn-background-card">
+      <strong>{{name}} — {{strength}}</strong> · {{#if marked}}{{localize "VILEBORN.Social.Marked"}}{{else}}{{localize "VILEBORN.Power.Available"}}{{/if}}
+      {{#if ../socialGM}}<div class="vileborn-inline">
+        <button type="button" data-action="socialAction" data-operation="strengthen" data-target-uuid="{{targetUuid}}" {{#unless canStrengthen}}disabled{{/unless}}>{{localize "VILEBORN.Social.Strengthen"}}</button>
+        <button type="button" data-action="socialAction" data-operation="weaken" data-target-uuid="{{targetUuid}}" {{#unless canWeaken}}disabled{{/unless}}>{{localize "VILEBORN.Social.Weaken"}}</button>
+        <button type="button" data-action="socialAction" data-operation="removeBond" data-target-uuid="{{targetUuid}}">{{localize "VILEBORN.Actions.Remove"}}</button>
+      </div>{{/if}}
+    </div>
+    {{/each}}
+    {{#if editable}}{{#if socialTargets.length}}<div class="vileborn-inline" data-social-group>
+      <label>{{localize "VILEBORN.Social.Target"}}<select data-social-target><option value="">{{localize "VILEBORN.Background.Choose"}}</option>{{#each socialTargets}}<option value="{{uuid}}">{{name}}</option>{{/each}}</select></label>
+      <button type="button" data-action="socialAction" data-operation="addBond">{{localize "VILEBORN.Social.AddBond"}}</button>
+    </div>{{/if}}{{/if}}
+    {{#if socialGM}}<button type="button" data-action="socialAction" data-operation="resetBonds">{{localize "VILEBORN.Social.ResetBonds"}}</button>{{/if}}
+    <h3>{{localize "VILEBORN.Social.Motivations"}}</h3>
+    {{#if motivationsBlocked}}<p role="status">{{localize "VILEBORN.Social.Blocked"}}</p>{{/if}}
+    {{#each motivations}}<fieldset data-social-group>
+      <legend>{{localize label}} — {{#if marked}}{{localize "VILEBORN.Social.Marked"}}{{else}}{{localize "VILEBORN.Power.Available"}}{{/if}}</legend>
+      {{#if canEdit}}<label>{{localize label}}<input type="text" data-social-text value="{{text}}"></label>
+      <button type="button" data-action="socialAction" data-operation="setMotivation" data-kind="{{kind}}">{{localize "VILEBORN.Actions.Apply"}}</button>
+      {{else}}<p>{{text}}</p>{{/if}}
+      {{#if ../socialGM}}{{#if marked}}<button type="button" data-action="socialAction" data-operation="restoreMotivation" data-kind="{{kind}}">{{localize "VILEBORN.Social.Restore"}}</button>{{/if}}{{/if}}
+    </fieldset>{{/each}}
+    {{#each aspirationWounds}}<button type="button" data-action="socialAction" data-operation="useAspiration" data-index="{{index}}">{{localize "VILEBORN.Social.UseAspiration"}} — #{{number}} {{description}}</button>{{/each}}
+    {{#each dutyConditions}}<button type="button" data-action="socialAction" data-operation="useDuty" data-condition="{{id}}">{{localize "VILEBORN.Social.UseDuty"}} — {{localize label}}</button>{{/each}}
+    <h3>{{localize "VILEBORN.Social.Resources"}}</h3>
+    <small>{{localize "VILEBORN.Social.ResourceHint"}}</small>
+    {{#each socialResources}}<div class="vileborn-background-card">
+      <strong>{{name}}</strong>{{#if consumable}} · {{localize "VILEBORN.Social.Consumable"}}{{/if}}
+      <p>{{details}}</p>
+      {{#if ../socialGM}}<div class="vileborn-inline">{{#if consumable}}<button type="button" data-action="socialAction" data-operation="useResource" data-index="{{index}}">{{localize "VILEBORN.Social.Consume"}}</button>{{/if}}<button type="button" data-action="socialAction" data-operation="removeResource" data-index="{{index}}">{{localize "VILEBORN.Actions.Remove"}}</button></div>{{/if}}
+    </div>{{/each}}
+    {{#if socialGM}}<fieldset data-social-group>
+      <legend>{{localize "VILEBORN.Social.AddResource"}}</legend>
+      <label>{{localize "VILEBORN.Fields.Name"}}<input type="text" data-social-text></label>
+      <label>{{localize "VILEBORN.Social.Details"}}<textarea data-social-details></textarea></label>
+      <label><input type="checkbox" data-social-consumable> {{localize "VILEBORN.Social.Consumable"}}</label>
+      <button type="button" data-action="socialAction" data-operation="addResource">{{localize "VILEBORN.Social.AddResource"}}</button>
+    </fieldset>{{/if}}
+  </section>
   <h2>{{localize "VILEBORN.Fields.Identity"}}</h2>
   <label>{{localize "VILEBORN.Fields.DistinguishingMark"}}<input type="text" name="system.distinguishingMark"
       value="{{system.distinguishingMark}}" {{#unless editable}}disabled{{/unless}}></label>

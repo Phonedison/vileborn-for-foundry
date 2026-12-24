@@ -20,6 +20,8 @@
       {{/each}}
     </select>
   </label>
+  {{#if resourceNotes.length}}<p><strong>{{localize "VILEBORN.Social.Resources"}}</strong></p>
+  <ul>{{#each resourceNotes}}<li>{{name}} — {{details}}</li>{{/each}}</ul><small>{{localize "VILEBORN.Social.ResourceHint"}}</small>{{/if}}
   <label>{{localize "VILEBORN.Roll.DifficultyAdjustment"}}<input type="number" name="difficultyAdjustment" value="0"
       step="1" required /></label>
   <label>

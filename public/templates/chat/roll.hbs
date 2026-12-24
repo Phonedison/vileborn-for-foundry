@@ -21,5 +21,6 @@
     {{darknessSetbacks}}</p>{{#if heritage}}<p>{{localize "VILEBORN.Power.DarkDieForCharacter"}}: <strong>{{heritageAdjusted}}</strong> {{#if heritageKept}}({{localize "VILEBORN.Roll.Kept"}}){{/if}}</p>{{/if}}{{/if}}
   <p><strong>{{localize "VILEBORN.Roll.TotalSetbacks"}}: {{totalSetbacks}}</strong></p>
   {{/if}}
+  {{#each bondHistory}}<p>{{localize "VILEBORN.Social.Support"}}: {{supporter}} — #{{index}}: {{before}} → <strong>{{after}}</strong></p>{{/each}}
   <small>{{localize "VILEBORN.Roll.NarrativeNotice"}}</small>
 </section>
