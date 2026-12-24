@@ -30,6 +30,9 @@ test("all item subtypes have localized document labels", () => {
   }
 });
 
-test("manifest version matches package version", () => {
+test("manifest version matches package and lockfile versions", () => {
   assert.equal(manifest.version, readJson("../package.json").version);
+  const lock = readJson("../package-lock.json");
+  assert.equal(manifest.version, lock.version);
+  assert.equal(manifest.version, lock.packages[""].version);
 });
