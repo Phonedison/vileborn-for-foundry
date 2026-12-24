@@ -1,4 +1,4 @@
-# Vileborn — Phase 04 / Origins & Dark Heritages (0.4.0 candidate)
+# Vileborn — Phase 05 / Character Creation (0.5.0 candidate)
 
 Unofficial private system for Foundry VTT v14. This is the development source tree, not a compiled Foundry package.
 
@@ -37,8 +37,12 @@ Only apply to actors whose starting benefits have not already been granted manua
 
 UI labels and errors are localized in English and Brazilian Portuguese. Authored Item text is kept as entered, not automatically translated. Use the same stable slug across separately authored localized definitions and keep reciprocal references language independent. Localized compendium population and power execution are future work.
 
+## Character creation assistant
+
+Open a fresh, owned Maculado with all approaches at d6, no traits, conditions, wounds or embedded Items. Click **Create Vileborn**. Choose owned world Origin and Dark Heritage definitions, enter identity, select matching powers and one personality and training per background. Review the resulting dice and impulse, then confirm. Cancel before confirmation to leave the Actor unchanged. The assistant copies the four definitions and writes the starting benefits using the actual embedded IDs. For compendium content, import it into the world first; ask the GM if you lack ownership. Do not use on existing characters. If a write fails after copying, the service attempts to remove only the copies it created. Inspect the Actor before retrying if recovery is reported. This is not a distributed transaction; avoid simultaneous editing from multiple clients.
+
 ## Verification
 
-The consolidated source candidate has 98 automated tests and 167 localization keys per language. The tests were run with Node.js 22.16.0 type stripping; strict TypeScript 5.8.3 checking of the pure background/character domain also passed. The target Node.js 24/TypeScript 7/Vite build and live Foundry 14.371 acceptance tests remain required before tagging `v0.4.0`.
+The consolidated source candidate has 104 automated tests and 179 localization keys per language. The tests were run with Node.js 22.16.0 type stripping; the previous phase also passed strict TypeScript checking of its pure domain. The target Node.js 24/TypeScript 7/Vite build and live Foundry 14.371 acceptance tests remain required before tagging `v0.5.0`.
 
 Acceptance checklist: verify a new and existing actor, world copy permissions, correct and incorrect power links, overlapping improvements to d10, custom traits, rejected invalid inputs without partial updates, one-time application, persistence after refresh, embedded Item sheets, removal restrictions, EN/PT-BR, GM/owner/observer behavior, and a roll with an upgraded approach. For previous actors with manually granted benefits, do not reapply the new workflow. Power activation, gift marks, later acts and compendia remain subsequent phases.

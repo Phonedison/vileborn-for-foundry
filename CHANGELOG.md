@@ -4,6 +4,14 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
+## [0.5.0] — Character creation assistant (candidate)
+
+- Three-step assistant for unused characters: identity and backgrounds, matching powers and traits, then review and confirmation.
+- Reuses the background domain rules and client-local mutation queue; copies four owned world Items and records their actual embedded IDs.
+- Validates both backgrounds before mutation, rejects stale previews and repeat creation, and attempts compensating deletion of newly created copies if the actor write fails.
+- English and Brazilian Portuguese interface; no new dependencies or artwork.
+- 104 automated tests and 179 localization keys; local TypeScript 7 build and Foundry V14 acceptance remain required. Copy and Actor update are separate server operations, not a distributed transaction. On a recovery warning inspect the Actor before retrying.
+
 ## [0.4.0] — Origins & Dark Heritages (pending local homologation)
 
 ### Added
