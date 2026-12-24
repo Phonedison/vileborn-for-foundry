@@ -1,9 +1,16 @@
 # File Tree: vileborn-foundry
 
-**Generated:** 23/12/2026, 16:19:25
+**Generated:** 24/12/2026, 10:59:12
 **Root Path:** `e:\foundry-vtt\vileborn-foundry`
 
 ```
+├── 📁 artwork
+│   └── 📁 masters
+│       └── 📁 categories
+│           ├── 🖼️ ability.png
+│           ├── 🖼️ gift.png
+│           ├── 🖼️ heritage.png
+│           └── 🖼️ origin.png
 ├── 📁 content
 │   ├── 📁 core
 │   │   ├── 📁 abilities
@@ -16,17 +23,40 @@
 ├── 📁 docs
 │   ├── 📁 decisions
 │   │   └── 📝 ADR-001-typescript-module-syntax.md
+│   ├── 📁 design
+│   │   ├── 📝 art-002-export.md
+│   │   ├── 📝 art-003-glyphs.md
+│   │   ├── 📝 art-direction.md
+│   │   ├── ⚙️ asset-catalog.json
+│   │   ├── 📝 asset-roadmap.md
+│   │   ├── 📝 asset-specification.md
+│   │   └── 📝 color-palette.md
 │   └── 📝 filetree.md
 ├── 📁 public
 │   ├── 📁 assets
 │   │   ├── 📁 fonts
 │   │   ├── 📁 icons
 │   │   │   ├── 📁 approaches
+│   │   │   ├── 📁 categories
+│   │   │   │   ├── 🖼️ category-ability.svg
+│   │   │   │   ├── 🖼️ category-gift.svg
+│   │   │   │   ├── 🖼️ category-heritage.svg
+│   │   │   │   └── 🖼️ category-origin.svg
 │   │   │   ├── 📁 conditions
 │   │   │   ├── 📁 heritages
 │   │   │   ├── 📁 origins
 │   │   │   └── 📁 resources
 │   │   ├── 📁 illustrations
+│   │   ├── 📁 items
+│   │   │   └── 📁 categories
+│   │   │       ├── 🖼️ ability-thumb.webp
+│   │   │       ├── 🖼️ ability.webp
+│   │   │       ├── 🖼️ gift-thumb.webp
+│   │   │       ├── 🖼️ gift.webp
+│   │   │       ├── 🖼️ heritage-thumb.webp
+│   │   │       ├── 🖼️ heritage.webp
+│   │   │       ├── 🖼️ origin-thumb.webp
+│   │   │       └── 🖼️ origin.webp
 │   │   ├── 📁 textures
 │   │   └── 📁 ui
 │   ├── 📁 lang
@@ -62,16 +92,21 @@
 │   │   └── 📄 system.ts
 │   ├── 📁 data
 │   │   ├── 📁 fields
+│   │   │   └── 📄 source-field.ts
 │   │   ├── 📁 items
+│   │   │   ├── 📄 ability-data.ts
 │   │   │   ├── 📄 heritage-data.ts
 │   │   │   ├── 📄 item-data.ts
 │   │   │   └── 📄 origin-data.ts
 │   │   └── 📄 character-data.ts
 │   ├── 📁 documents
-│   │   └── 📄 actor.ts
+│   │   ├── 📄 actor.ts
+│   │   └── 📄 item.ts
 │   ├── 📁 hooks
 │   ├── 📁 migrations
 │   ├── 📁 rules
+│   │   ├── 📁 abilities
+│   │   │   └── 📄 validation.ts
 │   │   ├── 📁 bonds
 │   │   ├── 📁 challenges
 │   │   ├── 📁 conditions
@@ -79,6 +114,8 @@
 │   │   │   ├── 📄 engine.ts
 │   │   │   └── 📄 form.ts
 │   │   ├── 📁 heritage
+│   │   │   └── 📄 validation.ts
+│   │   ├── 📁 items
 │   │   │   └── 📄 validation.ts
 │   │   ├── 📁 motivations
 │   │   ├── 📁 origins
@@ -109,11 +146,14 @@
 │   ├── 📁 fixtures
 │   ├── 📁 integration
 │   ├── 📁 unit
+│   ├── 📄 ability-data.test.ts
 │   ├── 📄 character-service.test.ts
 │   ├── 📄 character.test.ts
 │   ├── 📄 dice-engine.test.ts
 │   ├── 📄 heritage-data.test.ts
+│   ├── 📄 item-assets.test.ts
 │   ├── 📄 item-registration.test.ts
+│   ├── 📄 item-source.test.ts
 │   ├── 📄 origin-data.test.ts
 │   ├── 📄 roll-form.test.ts
 │   ├── 📄 roll-service.test.ts
