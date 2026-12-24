@@ -4,6 +4,7 @@ import { APPROACH_DICE, defaultApproaches } from "../config/approaches.ts";
 import { defaultConditions } from "../config/conditions.ts";
 import { defaultBackgrounds, emptyBackground } from "../rules/backgrounds.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
+import { defaultPowerState, validHeritageMarks, validPowerIds } from "../rules/powers.ts";
 
 const defineCharacterSchema = () => {
   const fields = foundry.data.fields;
@@ -34,7 +35,26 @@ const defineCharacterSchema = () => {
       { required: true, nullable: false, initial: emptyBackground }
     );
 
+  const powerIds = () =>
+    new fields.ArrayField(new fields.StringField({ required: true, nullable: false, blank: false }), {
+      initial: [],
+      validate: validPowerIds,
+    });
+
   return {
+    powers: new fields.SchemaField(
+      {
+        heritageMarks: new fields.NumberField({
+          required: true,
+          nullable: false,
+          initial: 0,
+          validate: validHeritageMarks,
+        }),
+        markedGifts: powerIds(),
+        usedAbilities: powerIds(),
+      },
+      { required: true, nullable: false, initial: defaultPowerState }
+    ),
     backgrounds: new fields.SchemaField(
       {
         origin: appliedBackground(),
