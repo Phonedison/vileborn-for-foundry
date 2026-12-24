@@ -1,5 +1,11 @@
-import { defaultMessageMode, MESSAGE_MODES, parseMessageMode, requiresGMReroll, type MessageMode } from "../chat/visibility.ts";
 import { KIND_LABELS, publishRoll } from "../chat/roll-card.ts";
+import {
+  defaultMessageMode,
+  MESSAGE_MODES,
+  parseMessageMode,
+  requiresGMReroll,
+  type MessageMode,
+} from "../chat/visibility.ts";
 import type { Approach } from "../config/approaches.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_PATH } from "../config/system.ts";
@@ -7,6 +13,8 @@ import type { VilebornActor } from "../documents/actor.ts";
 import type { RollKind, RollPlan, RollRequest } from "../rules/dice/engine.ts";
 import { DARK_THRESHOLDS, DIFFICULTIES } from "../rules/dice/engine.ts";
 import { parseRollForm } from "../rules/dice/form.ts";
+import { planHeritageExploration, validateImpulseResistance } from "../rules/powers.ts";
+import { reserveHeritageRoll, snapshotImpulseRoll } from "../services/power-service.ts";
 import { executeRoll } from "../services/roll-service.ts";
 import { localize } from "../utils/i18n.ts";
 import { notify } from "../utils/notifications.ts";
@@ -22,11 +30,7 @@ const DIFFICULTY_LABELS = [
   "VILEBORN.Roll.VeryHard",
 ] as const;
 
-const DARK_LABELS = [
-  "VILEBORN.Roll.Weak",
-  "VILEBORN.Roll.Normal",
-  "VILEBORN.Roll.Intense",
-] as const;
+const DARK_LABELS = ["VILEBORN.Roll.Weak", "VILEBORN.Roll.Normal", "VILEBORN.Roll.Intense"] as const;
 
 const busy = new Set<string>();
 
@@ -34,21 +38,23 @@ const chooseReroll = async (
   plan: RollPlan,
   values: readonly number[],
   eligible: readonly number[],
+  heritageDie?: number | null
 ): Promise<number | null> => {
-  const content = await renderTemplate(
-    `${SYSTEM_PATH}/templates/dialogs/reroll.hbs`,
-    {
-      mandatory: plan.edge === "disadvantage",
-      dice: values.map((natural, index) => ({
-        number: index + 1,
-        index,
-        natural,
-        adjusted: natural + plan.totalModifier,
-        eligible: eligible.includes(index),
-        selected: index === eligible[0],
-      })),
-    },
-  );
+  const content = await renderTemplate(`${SYSTEM_PATH}/templates/dialogs/reroll.hbs`, {
+    mandatory: plan.edge === "disadvantage",
+    heritageDie:
+      plan.heritage && typeof heritageDie === "number"
+        ? { natural: heritageDie, adjusted: heritageDie + plan.totalModifier }
+        : null,
+    dice: values.map((natural, index) => ({
+      number: index + 1,
+      index,
+      natural,
+      adjusted: natural + plan.totalModifier,
+      eligible: eligible.includes(index),
+      selected: index === eligible[0],
+    })),
+  });
 
   const result: unknown = await DialogV2.wait({
     window: {
@@ -62,10 +68,7 @@ const chooseReroll = async (
         action: "reroll",
         label: localize("VILEBORN.Roll.Reroll"),
         default: true,
-        callback: async (
-          _event: PointerEvent | SubmitEvent,
-          button: HTMLButtonElement,
-        ): Promise<number> => {
+        callback: async (_event: PointerEvent | SubmitEvent, button: HTMLButtonElement): Promise<number> => {
           if (!button.form) {
             throw new Error("Missing reroll form");
           }
@@ -78,11 +81,7 @@ const chooseReroll = async (
 
           const index = Number(value);
 
-          if (
-            !Number.isSafeInteger(index) ||
-            index < 0 ||
-            !eligible.includes(index)
-          ) {
+          if (!Number.isSafeInteger(index) || index < 0 || !eligible.includes(index)) {
             throw new Error("Invalid reroll selection");
           }
 
@@ -91,11 +90,7 @@ const chooseReroll = async (
       },
       {
         action: "cancel",
-        label: localize(
-          plan.edge === "advantage"
-            ? "VILEBORN.Roll.Keep"
-            : "VILEBORN.Roll.FirstEligible",
-        ),
+        label: localize(plan.edge === "advantage" ? "VILEBORN.Roll.Keep" : "VILEBORN.Roll.FirstEligible"),
         callback: async (): Promise<null> => null,
       },
     ],
@@ -108,6 +103,7 @@ export const openRollDialog = async (
   actor: VilebornActor,
   approach: Approach,
   kind: RollKind,
+  purpose?: "heritage" | "impulse"
 ): Promise<void> => {
   if (!actor.isOwner) {
     notify.error("VILEBORN.Error.Permission");
@@ -122,11 +118,20 @@ export const openRollDialog = async (
   if (busy.has(actor.uuid)) return;
 
   busy.add(actor.uuid);
+  let markSpent = false;
 
   try {
     const state = actor.characterState;
     const reaction = kind === "reaction";
     const dark = kind === "dark";
+    const heritage = purpose === "heritage";
+    const impulse = purpose === "impulse";
+    if ((heritage && !dark) || (impulse && (!reaction || approach !== "will")))
+      throw new Error("VILEBORN.Power.Changed");
+    const exploration = heritage ? planHeritageExploration(state) : null;
+    const impulseTarget = impulse ? validateImpulseResistance(state) : null;
+    const expectedPowers = JSON.stringify(state.powers);
+    const title = heritage ? "VILEBORN.Power.Explore" : impulse ? "VILEBORN.Power.Resist" : KIND_LABELS[kind];
 
     const preferredMode = defaultMessageMode(game.settings.get("core", "messageMode"));
     const modeLabels = {
@@ -136,43 +141,42 @@ export const openRollDialog = async (
       self: "VILEBORN.Roll.ModeSelf",
     } as const;
 
-    const content = await renderTemplate(
-      `${SYSTEM_PATH}/templates/dialogs/roll.hbs`,
-      {
-        modes: MESSAGE_MODES.map((value) => ({
-          value, label: modeLabels[value], selected: value === preferredMode,
-        })),
-        approachLabel: APPROACH_LABELS[approach],
-        faces: state.approaches[approach],
-        reaction,
-        dark,
-        personality: state.personality.join(", "),
-        training: state.training.join(", "),
-        canPersonality:
-          !reaction &&
-          state.personality.length > 0 &&
-          !actor.isFeatureBlocked("personality"),
-        canTraining:
-          !reaction &&
-          state.training.length > 0 &&
-          !actor.isFeatureBlocked("training"),
-        conditionPenalty: reaction ? 0 : actor.getConditionModifier(approach),
-        difficulties: DIFFICULTIES.map((value, i) => ({
-          value,
-          label: DIFFICULTY_LABELS[i],
-          selected: value === 5,
-        })),
-        thresholds: DARK_THRESHOLDS.map((value, i) => ({
-          value,
-          label: DARK_LABELS[i],
-          selected: value === 6,
-        })),
-      },
-    );
+    const content = await renderTemplate(`${SYSTEM_PATH}/templates/dialogs/roll.hbs`, {
+      modes: MESSAGE_MODES.map((value) => ({
+        value,
+        label: modeLabels[value],
+        selected: value === preferredMode,
+      })),
+      approachLabel: APPROACH_LABELS[approach],
+      faces: state.approaches[approach],
+      reaction,
+      dark,
+      heritage,
+      impulse,
+      heritageThreshold: exploration?.threshold,
+      nextHeritageMarks: exploration?.powers.heritageMarks,
+      impulseTarget,
+      impulseText: impulse ? state.backgrounds.heritage.impulse : "",
+      personality: state.personality.join(", "),
+      training: state.training.join(", "),
+      canPersonality: !reaction && state.personality.length > 0 && !actor.isFeatureBlocked("personality"),
+      canTraining: !reaction && state.training.length > 0 && !actor.isFeatureBlocked("training"),
+      conditionPenalty: reaction ? 0 : actor.getConditionModifier(approach),
+      difficulties: DIFFICULTIES.map((value, i) => ({
+        value,
+        label: DIFFICULTY_LABELS[i],
+        selected: value === 5,
+      })),
+      thresholds: DARK_THRESHOLDS.map((value, i) => ({
+        value,
+        label: DARK_LABELS[i],
+        selected: value === 6,
+      })),
+    });
 
     const result: unknown = await DialogV2.wait({
       window: {
-        title: localize(KIND_LABELS[kind]),
+        title: localize(title),
       },
       content,
       modal: true,
@@ -184,7 +188,7 @@ export const openRollDialog = async (
           default: true,
           callback: async (
             _event: PointerEvent | SubmitEvent,
-            button: HTMLButtonElement,
+            button: HTMLButtonElement
           ): Promise<Record<string, FormDataEntryValue>> => {
             if (!button.form) throw new Error("Missing roll form");
 
@@ -207,7 +211,14 @@ export const openRollDialog = async (
     let request: RollRequest;
     let mode: MessageMode;
     try {
-      request = parseRollForm(approach, kind, data);
+      // Never accept a user-supplied intensity or target for these two actions.
+      if (exploration) data.darkness = String(exploration.threshold);
+      if (impulseTarget !== null) data.difficulty = String(impulseTarget);
+      request = {
+        ...parseRollForm(approach, kind, data),
+        ...(heritage ? { heritage: true } : {}),
+        ...(impulse ? { impulse: true } : {}),
+      };
       mode = parseMessageMode(data.messageMode);
     } catch {
       notify.error("VILEBORN.Error.InvalidRollInput");
@@ -229,16 +240,20 @@ export const openRollDialog = async (
       return;
     }
 
-    const execution = await executeRoll(actor.characterState, request, {
+    let rollState = actor.characterState;
+    if (heritage) {
+      rollState = await reserveHeritageRoll(actor, request, state.powers.heritageMarks);
+      markSpent = true;
+    } else if (impulse) {
+      rollState = await snapshotImpulseRoll(actor, request, expectedPowers);
+    }
+
+    const execution = await executeRoll(rollState, request, {
       roll: async (faces, count) => {
-        const roll = await new foundry.dice.Roll(
-          `${count}d${faces}`,
-        ).evaluate();
+        const roll = await new foundry.dice.Roll(`${count}d${faces}`).evaluate();
 
         return {
-          values: roll.dice.flatMap((die) =>
-            die.results.filter((r) => r.active !== false).map((r) => r.result),
-          ),
+          values: roll.dice.flatMap((die) => die.results.filter((r) => r.active !== false).map((r) => r.result)),
           record: roll,
         };
       },
@@ -246,14 +261,27 @@ export const openRollDialog = async (
     });
 
     if (!actor.isOwner) {
-      notify.error("VILEBORN.Error.Permission");
+      if (markSpent) notify.warn("VILEBORN.Power.ExplorationSpent");
+      else notify.error("VILEBORN.Error.Permission");
       return;
     }
 
     await publishRoll(actor, execution, mode);
   } catch (error: unknown) {
-    console.error("vileborn | Roll failed", error);
-    notify.error("VILEBORN.Error.Roll");
+    const key = error instanceof Error ? error.message : "";
+    if (markSpent) {
+      console.error("vileborn | Heritage roll failed after reserving mark", error);
+      notify.warn("VILEBORN.Power.ExplorationSpent");
+    } else if (
+      key.startsWith("VILEBORN.Power.") ||
+      key === "VILEBORN.State.OutOfPlay" ||
+      key === "VILEBORN.Error.Permission"
+    ) {
+      notify.warn(key);
+    } else {
+      console.error("vileborn | Roll failed", error);
+      notify.error("VILEBORN.Error.Roll");
+    }
   } finally {
     busy.delete(actor.uuid);
   }
