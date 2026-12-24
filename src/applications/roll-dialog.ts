@@ -150,6 +150,7 @@ export const openRollDialog = async (
       approachLabel: APPROACH_LABELS[approach],
       faces: state.approaches[approach],
       reaction,
+      resourceNotes: reaction ? [] : state.social.resources,
       dark,
       heritage,
       impulse,
