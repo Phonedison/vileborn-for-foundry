@@ -6,6 +6,8 @@ import { defaultBackgrounds, emptyBackground } from "../rules/backgrounds.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
 import { defaultPowerState, validHeritageMarks, validPowerIds } from "../rules/powers.ts";
 
+import { defaultSocialState, validBondStrength } from "../rules/social.ts";
+
 const defineCharacterSchema = () => {
   const fields = foundry.data.fields;
 
@@ -41,7 +43,26 @@ const defineCharacterSchema = () => {
       validate: validPowerIds,
     });
 
+  const motivation = () => new fields.SchemaField({
+    text: new fields.StringField({ initial: "", nullable: false }),
+    marked: condition(),
+  });
   return {
+    social: new fields.SchemaField({
+      bonds: new fields.ArrayField(new fields.SchemaField({
+        targetUuid: new fields.StringField({ required: true, nullable: false, blank: false }),
+        name: new fields.StringField({ required: true, nullable: false, blank: false }),
+        strength: new fields.NumberField({ initial: 4, nullable: false, validate: validBondStrength }),
+        marked: condition(),
+      }), { initial: [] }),
+      aspiration: motivation(),
+      duty: motivation(),
+      resources: new fields.ArrayField(new fields.SchemaField({
+        name: new fields.StringField({ required: true, nullable: false, blank: false }),
+        details: new fields.StringField({ initial: "", nullable: false }),
+        consumable: condition(),
+      }), { initial: [] }),
+    }, { required: true, nullable: false, initial: defaultSocialState }),
     powers: new fields.SchemaField(
       {
         heritageMarks: new fields.NumberField({
