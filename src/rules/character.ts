@@ -5,12 +5,15 @@ import { CONDITIONS, CONDITION_DEFINITIONS, defaultConditions } from "../config/
 import { defaultBackgrounds, type Backgrounds } from "./backgrounds.ts";
 import { defaultPowerState, type PowerState } from "./powers.ts";
 
+import { defaultSocialState, type SocialState } from "./social.ts";
+
 export const MAX_WOUNDS = 3;
 
 export interface CharacterState {
   approaches: Approaches;
   backgrounds: Backgrounds;
   powers: PowerState;
+  social: SocialState;
   personality: string[];
   training: string[];
   conditions: Conditions;
@@ -33,6 +36,7 @@ export const createCharacterState = (): CharacterState => {
     approaches: defaultApproaches(),
     backgrounds: defaultBackgrounds(),
     powers: defaultPowerState(),
+    social: defaultSocialState(),
     personality: [],
     training: [],
     conditions: defaultConditions(),
