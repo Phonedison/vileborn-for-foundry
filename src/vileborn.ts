@@ -5,6 +5,7 @@ import { VilebornHeritageData } from "./data/items/heritage-data.ts";
 import { VilebornItemData } from "./data/items/item-data.ts";
 import { VilebornOriginData } from "./data/items/origin-data.ts";
 import { VilebornActor } from "./documents/actor.ts";
+import { VilebornItem } from "./documents/item.ts";
 import { VilebornCharacterSheet } from "./sheets/character-sheet.ts";
 import "./styles/vileborn.scss";
 
@@ -14,6 +15,7 @@ Hooks.once("init", () => {
   CONFIG.Actor.documentClass = VilebornActor;
   CONFIG.Actor.dataModels[ACTOR_TYPES.character] = VilebornCharacterData;
 
+  CONFIG.Item.documentClass = VilebornItem;
   for (const type of Object.values(ITEM_TYPES)) CONFIG.Item.dataModels[type] = VilebornItemData;
 
   CONFIG.Item.dataModels[ITEM_TYPES.origin] = VilebornOriginData;
