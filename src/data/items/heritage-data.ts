@@ -1,6 +1,7 @@
 import type Item from "@client/documents/item.mjs";
 import { APPROACHES } from "../../config/approaches.ts";
 import { validContentSlug, validGiftReferences, validHeritageImprovements } from "../../rules/heritage/validation.ts";
+import { defineSourceField } from "../fields/source-field.ts";
 import { VilebornItemData } from "./item-data.ts";
 
 const defineHeritageSchema = () => {
@@ -26,11 +27,7 @@ const defineHeritageSchema = () => {
       { initial: [], validate: validGiftReferences }
     ),
     impulse: new fields.StringField({ initial: "", nullable: false }),
-    source: new fields.SchemaField({
-      book: new fields.StringField({ initial: "" }),
-      page: new fields.NumberField({ initial: null, nullable: true, integer: true, min: 1 }),
-      version: new fields.StringField({ initial: "" }),
-    }),
+    source: defineSourceField(),
   };
 };
 
