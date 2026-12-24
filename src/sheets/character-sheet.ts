@@ -1,33 +1,30 @@
+import { VilebornItem } from "@/documents/item.ts";
 import type { DocumentSheetRenderOptions } from "@client/applications/api/document-sheet.mjs";
 import type Actor from "@client/documents/actor.mjs";
-import {
-  APPROACHES,
-  APPROACH_DICE,
-  APPROACH_LABELS,
-  isApproach,
-  isApproachDie,
-} from "../config/approaches.ts";
-import {
-  CONDITIONS,
-  CONDITION_DEFINITIONS,
-  isCondition,
-  isTraitKind,
-} from "../config/conditions.ts";
-import { SYSTEM_PATH } from "../config/system.ts";
+import { openRollDialog } from "../applications/roll-dialog.ts";
+import { APPROACHES, APPROACH_DICE, APPROACH_LABELS, isApproach, isApproachDie } from "../config/approaches.ts";
+import { CONDITIONS, CONDITION_DEFINITIONS, isCondition, isTraitKind } from "../config/conditions.ts";
+import { ITEM_TYPES, SYSTEM_PATH, getItemDefaultImage } from "../config/system.ts";
 import { VilebornActor } from "../documents/actor.ts";
+import {
+  BACKGROUND_TYPES,
+  backgroundApproaches,
+  duplicateItem,
+  isAppliedItem,
+  itemSlug,
+  matchesPower,
+  traitOptions,
+} from "../rules/backgrounds.ts";
 import type { CharacterCommand } from "../rules/character.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
+import { applyBackground, copyCharacterItem, removeCharacterItem } from "../services/background-service.ts";
 import { updateCharacter } from "../services/character-service.ts";
-
-import { openRollDialog } from "../applications/roll-dialog.ts";
 import { notify } from "../utils/notifications.ts";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
-export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
-  ActorSheetV2<Actor>,
-) {
+export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2<Actor>) {
   static override DEFAULT_OPTIONS = {
     classes: ["vileborn", "sheet", "actor", "character"],
     position: { width: 680, height: 720 },
@@ -35,6 +32,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
     actions: {
       characterCommand: VilebornCharacterSheet.onCommand,
       rollApproach: VilebornCharacterSheet.onRoll,
+      backgroundAction: VilebornCharacterSheet.onBackgroundAction,
     },
   };
 
@@ -42,22 +40,70 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
     form: { template: `${SYSTEM_PATH}/templates/actor/character-sheet.hbs` },
   };
 
-  protected override async _prepareContext(
-    options: DocumentSheetRenderOptions,
-  ) {
+  #backgroundBusy = false;
+
+  protected override async _prepareContext(options: DocumentSheetRenderOptions) {
     const context = await super._prepareContext(options);
 
     const actor = this.actor;
 
-    if (!(actor instanceof VilebornActor))
-      throw new Error("Vileborn actor required");
+    if (!(actor instanceof VilebornActor)) throw new Error("Vileborn actor required");
     const state = actor.characterState;
+    const editable = this.isEditable && actor.isOwner;
+    const embedded = actor.items.contents;
+    const worldItems = editable
+      ? (game.items?.contents ?? [])
+          .filter(
+            (item) => !!item.id && !!getItemDefaultImage(item.type) && item.isOwner && !duplicateItem(embedded, item)
+          )
+          .map((item) => ({ id: item.id, name: item.name, slug: itemSlug(item), typeLabel: `TYPES.Item.${item.type}` }))
+      : [];
+    const characterItemGroups = Object.values(ITEM_TYPES).map((type) => ({
+      label: `TYPES.Item.${type}`,
+      entries: embedded
+        .filter((item) => item.type === type)
+        .map((item) => ({
+          id: item.id,
+          name: item.name,
+          img: item.img,
+          slug: itemSlug(item),
+          locked: !!item.id && isAppliedItem(state.backgrounds, item.id),
+        })),
+    }));
+    const backgroundCards = BACKGROUND_TYPES.map((type) => {
+      const applied = state.backgrounds[type];
+      return {
+        label: `TYPES.Item.${type}`,
+        applied: !!applied.itemId,
+        ...applied,
+        missing: !!applied.itemId && (!actor.items.get(applied.itemId) || !actor.items.get(applied.powerId)),
+        candidates:
+          editable && !applied.itemId
+            ? embedded
+                .filter((item) => item.type === type)
+                .map((item) => ({
+                  id: item.id,
+                  name: item.name,
+                  slug: itemSlug(item),
+                  improvements: backgroundApproaches(item).map((id) => APPROACH_LABELS[id]),
+                  personalities: traitOptions(item, "personality").join(", "),
+                  trainings: traitOptions(item, "training").join(", "),
+                  powers: embedded
+                    .filter((power) => matchesPower(item, power))
+                    .map((power) => ({ id: power.id, name: power.name, slug: itemSlug(power) })),
+                }))
+            : [],
+      };
+    });
 
     return {
       ...context,
       actor,
       system: actor.system,
-      editable: this.isEditable,
+      editable,
+      worldItems,
+      characterItemGroups,
+      backgroundCards,
       canRoll: this.isEditable && actor.isOwner && actor.canAct,
       approaches: APPROACHES.map((id) => ({
         id,
@@ -75,10 +121,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
       })),
       traits: (["personality", "training"] as const).map((kind) => ({
         kind,
-        label:
-          kind === "personality"
-            ? "VILEBORN.Fields.Personality"
-            : "VILEBORN.Fields.Training",
+        label: kind === "personality" ? "VILEBORN.Fields.Personality" : "VILEBORN.Fields.Training",
         blocked: actor.isFeatureBlocked(kind),
         values: state[kind].map((text, index) => ({ text, index })),
       })),
@@ -92,36 +135,93 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
       outOfPlay: state.outOfPlay,
     };
   }
-  static async onRoll(
-    this: unknown,
-    _event: Event,
-    target: HTMLElement,
-  ): Promise<void> {
-    if (
-      !(this instanceof VilebornCharacterSheet) ||
-      !this.isEditable ||
-      !(this.actor instanceof VilebornActor)
-    )
+  static async onBackgroundAction(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
+    if (!(this instanceof VilebornCharacterSheet) || !(this.actor instanceof VilebornActor)) return;
+
+    const actor = this.actor;
+    const { operation, itemId } = target.dataset;
+
+    if (operation === "open") {
+      const item = itemId ? actor.items.get(itemId) : undefined;
+
+      if (item instanceof VilebornItem) await item.sheet?.render(true);
+
       return;
+    }
+
+    if (!this.isEditable || !actor.isOwner || this.#backgroundBusy) return;
+
+    this.#backgroundBusy = true;
+
+    if (target instanceof HTMLButtonElement) target.disabled = true;
+    try {
+      if (operation === "copy") {
+        const id = target.closest("[data-world-items]")?.querySelector<HTMLSelectElement>("select")?.value;
+        const source = id ? game.items?.get(id) : undefined;
+
+        if (!source) throw new Error("VILEBORN.Background.InvalidSelection");
+        await copyCharacterItem(actor, source);
+      } else if (operation === "remove" && itemId) {
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("VILEBORN.Actions.Remove") },
+          content: game.i18n.localize("VILEBORN.Background.ConfirmRemove"),
+          rejectClose: false,
+          modal: true,
+        });
+
+        if (confirmed !== true) return;
+        await removeCharacterItem(actor, itemId);
+      } else if (operation === "apply" && itemId) {
+        const group = target.closest<HTMLElement>("[data-background-choice]");
+
+        if (!group) return;
+
+        const choice = {
+          itemId,
+          powerId: group.querySelector<HTMLSelectElement>("select[data-power]")?.value ?? "",
+          personality: group.querySelector<HTMLInputElement>("input[data-personality]")?.value ?? "",
+          training: group.querySelector<HTMLInputElement>("input[data-training]")?.value ?? "",
+        };
+
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("VILEBORN.Background.Apply") },
+          content: game.i18n.localize("VILEBORN.Background.ConfirmApply"),
+          rejectClose: false,
+          modal: true,
+        });
+
+        if (confirmed !== true) return;
+        await applyBackground(actor, choice);
+      } else return;
+      await this.render();
+    } catch (error) {
+      const key = error instanceof Error ? error.message : "";
+      if (key.startsWith("VILEBORN.Background.")) notify.warn(key);
+      else {
+        console.error("vileborn | Character item operation failed", error);
+        notify.error("VILEBORN.Error.Update");
+      }
+    } finally {
+      this.#backgroundBusy = false;
+      if (target instanceof HTMLButtonElement) target.disabled = false;
+    }
+  }
+
+  static async onRoll(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
+    if (!(this instanceof VilebornCharacterSheet) || !this.isEditable || !(this.actor instanceof VilebornActor)) return;
+
     const { approach, kind } = target.dataset;
-    if (
-      !isApproach(approach) ||
-      (kind !== "test" && kind !== "reaction" && kind !== "dark")
-    )
-      return;
+
+    if (!isApproach(approach) || (kind !== "test" && kind !== "reaction" && kind !== "dark")) return;
+
     await openRollDialog(this.actor, approach, kind);
   }
-  static async onCommand(
-    this: unknown,
-    _event: Event,
-    target: HTMLElement,
-  ): Promise<void> {
+  static async onCommand(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
     if (!(this instanceof VilebornCharacterSheet)) return;
 
     const actor = this.actor;
 
-    if (!(actor instanceof VilebornActor) || !this.isEditable || !actor.isOwner)
-      return;
+    if (!(actor instanceof VilebornActor) || !this.isEditable || !actor.isOwner) return;
 
     const { command, condition, kind, index, approach } = target.dataset;
     const group = target.closest<HTMLElement>("[data-command-group]");
@@ -130,9 +230,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
 
     switch (command) {
       case "setApproach": {
-        const die = Number(
-          group?.querySelector<HTMLSelectElement>("select[data-die]")?.value,
-        );
+        const die = Number(group?.querySelector<HTMLSelectElement>("select[data-die]")?.value);
         if (!isApproach(approach) || !isApproachDie(die)) return;
         action = { type: command, approach, die };
         break;
@@ -173,8 +271,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(
     if (target instanceof HTMLButtonElement) target.disabled = true;
     try {
       await updateCharacter(actor, action);
-      if (input && (command === "addTrait" || command === "sufferWound"))
-        input.value = "";
+      if (input && (command === "addTrait" || command === "sufferWound")) input.value = "";
       await this.render();
     } catch (error) {
       console.error("vileborn | Character command failed", error);
