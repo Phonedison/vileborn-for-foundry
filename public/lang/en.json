@@ -11,6 +11,20 @@
     }
   },
   "VILEBORN": {
+    "Creation": {
+      "Title": "Create Vileborn",
+      "Hint": "Use a new character with no starting benefits or embedded items. Select world items you own; ask the GM if they are unavailable. Nothing is saved until confirmation.",
+      "Next": "Next",
+      "Cancel": "Cancel",
+      "Review": "Review character",
+      "Impulse": "Impulse",
+      "Confirm": "Confirm to copy the four items and apply both backgrounds. There is no automatic undo.",
+      "NotFresh": "Creation requires an unused character with all approaches at d6, no traits, injuries, conditions or embedded items.",
+      "NameRequired": "Enter a character name.",
+      "MissingSources": "Create or import an owned origin and dark heritage with matching powers before starting.",
+      "Changed": "The character or selection changed. Reopen the assistant and review the choices.",
+      "Recovery": "Creation could not finish safely. Inspect the character and its items before retrying; contact the GM."
+    },
     "Background": {
       "Title": "Origin and dark heritage",
       "CopyHint": "Copy world items you own (or ask the GM to copy them). Import compendium documents into the world first. Applying benefits is a separate step.",

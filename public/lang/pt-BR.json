@@ -11,6 +11,20 @@
     }
   },
   "VILEBORN": {
+    "Creation": {
+      "Title": "Criar Maculado",
+      "Hint": "Use um personagem novo, sem benefícios iniciais ou itens incorporados. Selecione itens do mundo dos quais você é proprietário; solicite ajuda ao mestre se necessário. Nada é salvo até a confirmação.",
+      "Next": "Avançar",
+      "Cancel": "Cancelar",
+      "Review": "Revisar personagem",
+      "Impulse": "Impulso",
+      "Confirm": "Confirme para copiar os quatro itens e aplicar as duas origens de benefícios. Não há reversão automática.",
+      "NotFresh": "A criação exige um personagem não utilizado, com todas as abordagens em d6, sem traços, ferimentos, condições ou itens incorporados.",
+      "NameRequired": "Informe o nome do personagem.",
+      "MissingSources": "Crie ou importe uma Origem e uma Herança Sombria de sua propriedade com poderes correspondentes antes de começar.",
+      "Changed": "O personagem ou as escolhas mudaram. Reabra o assistente e revise as escolhas.",
+      "Recovery": "Não foi possível concluir a criação com segurança. Confira o personagem e seus itens antes de tentar novamente; consulte o mestre."
+    },
     "Background": {
       "Title": "Origem e herança sombria",
       "CopyHint": "Copie itens do mundo dos quais você é proprietário (ou peça ao GM). Importe documentos de compêndios para o mundo primeiro. A aplicação de benefícios é uma etapa separada.",
