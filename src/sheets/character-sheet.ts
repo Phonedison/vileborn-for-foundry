@@ -2,6 +2,7 @@ import { VilebornItem } from "@/documents/item.ts";
 import type { DocumentSheetRenderOptions } from "@client/applications/api/document-sheet.mjs";
 import type Actor from "@client/documents/actor.mjs";
 import { openCreationDialog } from "../applications/creation-dialog.ts";
+import { openPowerDialog } from "../applications/power-dialog.ts";
 import { openRollDialog } from "../applications/roll-dialog.ts";
 import { APPROACHES, APPROACH_DICE, APPROACH_LABELS, isApproach, isApproachDie } from "../config/approaches.ts";
 import { CONDITIONS, CONDITION_DEFINITIONS, isCondition, isTraitKind } from "../config/conditions.ts";
@@ -19,8 +20,10 @@ import {
 import type { CharacterCommand } from "../rules/character.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
 import { canCreateCharacter } from "../rules/creation.ts";
+import { MAX_HERITAGE_MARKS, hasHeritage, impulseDifficulty, learnedPowers } from "../rules/powers.ts";
 import { applyBackground, copyCharacterItem, removeCharacterItem } from "../services/background-service.ts";
 import { updateCharacter } from "../services/character-service.ts";
+import type { PowerAction } from "../services/power-service.ts";
 import { notify } from "../utils/notifications.ts";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -35,6 +38,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       characterCommand: VilebornCharacterSheet.onCommand,
       rollApproach: VilebornCharacterSheet.onRoll,
       backgroundAction: VilebornCharacterSheet.onBackgroundAction,
+      powerAction: VilebornCharacterSheet.onPowerAction,
     },
   };
 
@@ -53,6 +57,17 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const state = actor.characterState;
     const editable = this.isEditable && actor.isOwner;
     const embedded = actor.items.contents;
+    const heritageApplied = hasHeritage(state);
+    const canRoll = editable && actor.canAct;
+    const powerEntries = learnedPowers(state, embedded).map((power) => ({
+      id: power.id,
+      name: power.name,
+      typeLabel: `TYPES.Item.${power.type}`,
+      marked: power.marked,
+      available: power.available,
+      canUse: editable && power.available,
+      sideEffect: power.sideEffect,
+    }));
     const worldItems = editable
       ? (game.items?.contents ?? [])
           .filter(
@@ -107,7 +122,16 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       worldItems,
       characterItemGroups,
       backgroundCards,
-      canRoll: this.isEditable && actor.isOwner && actor.canAct,
+      canRoll,
+      heritageApplied,
+      canExplore: canRoll && heritageApplied && state.powers.heritageMarks < MAX_HERITAGE_MARKS,
+      heritageMarks: state.powers.heritageMarks,
+      maxHeritageMarks: MAX_HERITAGE_MARKS,
+      giftMarks: state.powers.markedGifts.length,
+      impulseTarget: impulseDifficulty(state.powers),
+      impulseText: state.backgrounds.heritage.impulse,
+      powerEntries,
+      canResetPowerSession: editable && game.user?.isGM === true && state.powers.usedAbilities.length > 0,
       approaches: APPROACHES.map((id) => ({
         id,
         label: APPROACH_LABELS[id],
@@ -212,14 +236,56 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     }
   }
 
+  static async onPowerAction(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
+    if (
+      !(this instanceof VilebornCharacterSheet) ||
+      !this.isEditable ||
+      !(this.actor instanceof VilebornActor) ||
+      !this.actor.isOwner
+    )
+      return;
+    if (this.#backgroundBusy) return;
+    const { operation, itemId } = target.dataset;
+    let action: PowerAction;
+    if (operation === "use" && itemId) action = { type: "use", itemId };
+    else if (operation === "yield") action = { type: "yield" };
+    else if (operation === "sessionReset" && game.user?.isGM === true) action = { type: "sessionReset" };
+    else return;
+    this.#backgroundBusy = true;
+    if (target instanceof HTMLButtonElement) target.disabled = true;
+    try {
+      await openPowerDialog(this.actor, action);
+      await this.render();
+    } catch (error) {
+      const key = error instanceof Error ? error.message : "";
+      if (
+        key.startsWith("VILEBORN.Power.") ||
+        key === "VILEBORN.Error.Permission" ||
+        key === "VILEBORN.State.OutOfPlay"
+      )
+        notify.warn(key);
+      else {
+        console.error("vileborn | Power action failed", error);
+        notify.error("VILEBORN.Error.Update");
+      }
+    } finally {
+      this.#backgroundBusy = false;
+      if (target instanceof HTMLButtonElement) target.disabled = false;
+    }
+  }
+
   static async onRoll(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
     if (!(this instanceof VilebornCharacterSheet) || !this.isEditable || !(this.actor instanceof VilebornActor)) return;
 
     const { approach, kind } = target.dataset;
 
-    if (!isApproach(approach) || (kind !== "test" && kind !== "reaction" && kind !== "dark")) return;
-
-    await openRollDialog(this.actor, approach, kind);
+    if (!isApproach(approach)) return;
+    if (kind === "heritage") await openRollDialog(this.actor, approach, "dark", "heritage");
+    else if (kind === "impulse" && approach === "will")
+      await openRollDialog(this.actor, approach, "reaction", "impulse");
+    else if (kind === "test" || kind === "reaction" || kind === "dark")
+      await openRollDialog(this.actor, approach, kind);
+    else return;
   }
   static async onCommand(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
     if (!(this instanceof VilebornCharacterSheet)) return;
