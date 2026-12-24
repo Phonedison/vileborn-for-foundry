@@ -21,9 +21,11 @@ import type { CharacterCommand } from "../rules/character.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
 import { canCreateCharacter } from "../rules/creation.ts";
 import { MAX_HERITAGE_MARKS, hasHeritage, impulseDifficulty, learnedPowers } from "../rules/powers.ts";
+import type { SocialAction } from "../rules/social.ts";
 import { applyBackground, copyCharacterItem, removeCharacterItem } from "../services/background-service.ts";
 import { updateCharacter } from "../services/character-service.ts";
 import type { PowerAction } from "../services/power-service.ts";
+import { commitSocialAction } from "../services/social-service.ts";
 import { notify } from "../utils/notifications.ts";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -39,6 +41,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       rollApproach: VilebornCharacterSheet.onRoll,
       backgroundAction: VilebornCharacterSheet.onBackgroundAction,
       powerAction: VilebornCharacterSheet.onPowerAction,
+      socialAction: VilebornCharacterSheet.onSocialAction,
     },
   };
 
@@ -68,6 +71,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       canUse: editable && power.available,
       sideEffect: power.sideEffect,
     }));
+
     const worldItems = editable
       ? (game.items?.contents ?? [])
           .filter(
@@ -75,6 +79,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
           )
           .map((item) => ({ id: item.id, name: item.name, slug: itemSlug(item), typeLabel: `TYPES.Item.${item.type}` }))
       : [];
+
     const characterItemGroups = Object.values(ITEM_TYPES).map((type) => ({
       label: `TYPES.Item.${type}`,
       entries: embedded
@@ -87,6 +92,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
           locked: !!item.id && isAppliedItem(state.backgrounds, item.id),
         })),
     }));
+
     const backgroundCards = BACKGROUND_TYPES.map((type) => {
       const applied = state.backgrounds[type];
       return {
@@ -118,6 +124,47 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       actor,
       system: actor.system,
       editable,
+      socialGM: editable && game.user?.isGM === true,
+      socialBonds: state.social.bonds.map((b) => ({ ...b, canStrengthen: b.strength < 10, canWeaken: b.strength > 4 })),
+      socialTargets: (game.actors?.contents ?? [])
+        .filter(
+          (other) =>
+            other instanceof VilebornActor &&
+            other.type === "character" &&
+            other.uuid !== actor.uuid &&
+            !!game.user &&
+            other.testUserPermission(game.user, "OBSERVER") &&
+            !state.social.bonds.some((b) => b.targetUuid === other.uuid)
+        )
+        .map((other) => ({ uuid: other.uuid, name: other.name })),
+      bondsBlocked: actor.isFeatureBlocked("bonds"),
+      motivationsBlocked: actor.isFeatureBlocked("motivations"),
+      motivations: (["aspiration", "duty"] as const).map((kind) => ({
+        kind,
+        label: kind === "aspiration" ? "VILEBORN.Social.Aspiration" : "VILEBORN.Social.Duty",
+        ...state.social[kind],
+        canEdit: editable && (game.user?.isGM === true || (kind === "aspiration" && !state.social[kind].text)),
+      })),
+      aspirationWounds:
+        editable &&
+        !state.outOfPlay &&
+        !actor.isFeatureBlocked("motivations") &&
+        !!state.social.aspiration.text &&
+        !state.social.aspiration.marked
+          ? state.wounds.map((description, index) => ({ description, index, number: index + 1 }))
+          : [],
+      dutyConditions:
+        editable &&
+        !state.outOfPlay &&
+        !actor.isFeatureBlocked("motivations") &&
+        !!state.social.duty.text &&
+        !state.social.duty.marked
+          ? CONDITIONS.filter((id) => state.conditions[id]).map((id) => ({
+              id,
+              label: CONDITION_DEFINITIONS[id].label,
+            }))
+          : [],
+      socialResources: state.social.resources.map((resource, index) => ({ ...resource, index })),
       canCreate: editable && canCreateCharacter(state, embedded.length),
       worldItems,
       characterItemGroups,
@@ -162,6 +209,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       outOfPlay: state.outOfPlay,
     };
   }
+
   static async onBackgroundAction(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
     if (!(this instanceof VilebornCharacterSheet) || !(this.actor instanceof VilebornActor)) return;
 
@@ -170,9 +218,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
 
     if (operation === "open") {
       const item = itemId ? actor.items.get(itemId) : undefined;
-
       if (item instanceof VilebornItem) await item.sheet?.render(true);
-
       return;
     }
 
@@ -228,6 +274,98 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       if (key.startsWith("VILEBORN.Background.") || key.startsWith("VILEBORN.Creation.")) notify.warn(key);
       else {
         console.error("vileborn | Character item operation failed", error);
+        notify.error("VILEBORN.Error.Update");
+      }
+    } finally {
+      this.#backgroundBusy = false;
+      if (target instanceof HTMLButtonElement) target.disabled = false;
+    }
+  }
+
+  static async onSocialAction(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
+    if (
+      !(this instanceof VilebornCharacterSheet) ||
+      !this.isEditable ||
+      !(this.actor instanceof VilebornActor) ||
+      !this.actor.isOwner ||
+      this.#backgroundBusy
+    )
+      return;
+    const actor = this.actor;
+    const { operation, targetUuid, kind, index, condition } = target.dataset;
+    const group = target.closest<HTMLElement>("[data-social-group]");
+    const text = group?.querySelector<HTMLInputElement>("[data-social-text]")?.value ?? "";
+    const isGM = () => game.user?.isGM === true;
+    const state = actor.characterState;
+    let action: SocialAction;
+    if (operation === "addBond") {
+      const uuid = group?.querySelector<HTMLSelectElement>("[data-social-target]")?.value;
+      const other = game.actors?.contents.find((a) => a.uuid === uuid);
+      if (
+        !(other instanceof VilebornActor) ||
+        other.type !== "character" ||
+        !game.user ||
+        !other.testUserPermission(game.user, "OBSERVER")
+      )
+        return;
+      action = { type: "addBond", targetUuid: other.uuid, name: other.name ?? "" };
+    } else if ((operation === "strengthen" || operation === "weaken") && targetUuid) {
+      action = { type: "changeBond", targetUuid, delta: operation === "strengthen" ? 1 : -1 };
+    } else if (operation === "removeBond" && targetUuid) action = { type: "removeBond", targetUuid };
+    else if (operation === "resetBonds") action = { type: "resetBonds" };
+    else if (operation === "setMotivation" && (kind === "aspiration" || kind === "duty"))
+      action = { type: "setMotivation", kind, text };
+    else if (operation === "restoreMotivation" && (kind === "aspiration" || kind === "duty"))
+      action = { type: "restoreMotivation", kind };
+    else if (operation === "useAspiration" && index !== undefined)
+      action = { type: "useAspiration", index: Number(index) };
+    else if (operation === "useDuty" && isCondition(condition)) action = { type: "useDuty", condition };
+    else if (operation === "addResource")
+      action = {
+        type: "addResource",
+        name: text,
+        details: group?.querySelector<HTMLTextAreaElement>("[data-social-details]")?.value ?? "",
+        consumable: group?.querySelector<HTMLInputElement>("[data-social-consumable]")?.checked === true,
+      };
+    else if ((operation === "useResource" || operation === "removeResource") && index !== undefined) {
+      const expected = state.social.resources[Number(index)];
+      if (!expected) return;
+      action = { type: operation, index: Number(index), expected };
+    } else return;
+    this.#backgroundBusy = true;
+    if (target instanceof HTMLButtonElement) target.disabled = true;
+    try {
+      const expected = JSON.stringify({
+        social: state.social,
+        wounds: state.wounds,
+        conditions: state.conditions,
+        outOfPlay: state.outOfPlay,
+      });
+      const confirmed = await foundry.applications.api.DialogV2.confirm({
+        window: { title: game.i18n.localize("VILEBORN.Social.Title") },
+        content: game.i18n.localize("VILEBORN.Social.Confirm"),
+        rejectClose: false,
+        modal: true,
+      });
+      if (confirmed !== true) return;
+      const current = actor.characterState;
+      if (
+        expected !==
+        JSON.stringify({
+          social: current.social,
+          wounds: current.wounds,
+          conditions: current.conditions,
+          outOfPlay: current.outOfPlay,
+        })
+      )
+        throw new Error("VILEBORN.Social.Changed");
+      await commitSocialAction(actor, action, isGM, expected);
+      await this.render();
+    } catch (error) {
+      const key = error instanceof Error ? error.message : "";
+      if (key.startsWith("VILEBORN.Social.") || key === "VILEBORN.Error.Permission") notify.warn(key);
+      else {
+        console.error("vileborn | Social action failed", error);
         notify.error("VILEBORN.Error.Update");
       }
     } finally {
