@@ -5,6 +5,8 @@
     <input type="text" name="name" value="{{actor.name}}" aria-label="{{localize 'VILEBORN.Fields.Name'}}" {{#unless
       editable}}disabled{{/unless}}>
   </header>
+  {{#if canCreate}}<button type="button" data-action="backgroundAction" data-operation="create">{{localize
+    "VILEBORN.Creation.Title"}}</button>{{/if}}
   {{#if outOfPlay}}<p class="vileborn-out" role="status">{{localize "VILEBORN.State.OutOfPlay"}}</p>{{else}}<p
     role="status">{{localize "VILEBORN.State.InPlay"}}</p>{{/if}}
   <h2>{{localize "VILEBORN.Fields.Approaches"}}</h2>

@@ -1,0 +1,12 @@
+<section class="vileborn-creation">
+  <h2>{{localize "VILEBORN.Creation.Review"}}: {{name}}</h2>
+  <p>{{localize "VILEBORN.Fields.DistinguishingMark"}}: {{distinguishingMark}}</p>
+  <p>{{localize "VILEBORN.Fields.PastEvent"}}: {{pastEvent}}</p>
+  <p>{{localize "TYPES.Item.origin"}}: {{origin.name}} — {{origin.powerName}}</p>
+  <p>{{localize "TYPES.Item.heritage"}}: {{heritage.name}} — {{heritage.powerName}}</p>
+  <p>{{localize "VILEBORN.Creation.Impulse"}}: {{heritage.impulse}}</p>
+  <ul>{{#each approaches}}<li>{{localize label}}: d{{die}}</li>{{/each}}</ul>
+  <p>{{localize "VILEBORN.Fields.Personality"}}: {{#each personality}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  <p>{{localize "VILEBORN.Fields.Training"}}: {{#each training}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  <p>{{localize "VILEBORN.Creation.Confirm"}}</p>
+</section>
