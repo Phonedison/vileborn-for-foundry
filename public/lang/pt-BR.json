@@ -11,6 +11,20 @@
     }
   },
   "VILEBORN": {
+    "ItemSheet": {
+      "Label": "Ficha de item Vileborn",
+      "Description": "Descrição",
+      "HtmlNotice": "Código HTML (editor provisório).",
+      "Source": "Fonte",
+      "Book": "Livro",
+      "Page": "Página",
+      "Version": "Versão",
+      "Save": "Salvar",
+      "Cancel": "Cancelar",
+      "Edit": "Editar",
+      "InvalidFields": "Preencha os campos obrigatórios.",
+      "InvalidPage": "Informe uma página inteira positiva ou deixe em branco."
+    },
     "Actor": {
       "character": "Ficha de Maculado"
     },

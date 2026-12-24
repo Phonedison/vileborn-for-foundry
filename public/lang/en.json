@@ -11,6 +11,20 @@
     }
   },
   "VILEBORN": {
+    "ItemSheet": {
+      "Label": "Vileborn item sheet",
+      "Description": "Description",
+      "HtmlNotice": "HTML source (temporary editor).",
+      "Source": "Source",
+      "Book": "Book",
+      "Page": "Page",
+      "Version": "Version",
+      "Save": "Save",
+      "Cancel": "Cancel",
+      "Edit": "Edit",
+      "InvalidFields": "Complete the required fields.",
+      "InvalidPage": "Enter a positive whole page number or leave it blank."
+    },
     "Actor": {
       "character": "Vileborn character sheet"
     },
