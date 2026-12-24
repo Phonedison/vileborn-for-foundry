@@ -1,6 +1,7 @@
 import { registerRollCardHook } from "./chat/roll-card.ts";
 import { ACTOR_TYPES, ITEM_TYPES, SYSTEM_ID } from "./config/system.ts";
 import { VilebornCharacterData } from "./data/character-data.ts";
+import { VilebornAbilityData } from "./data/items/ability-data.ts";
 import { VilebornHeritageData } from "./data/items/heritage-data.ts";
 import { VilebornItemData } from "./data/items/item-data.ts";
 import { VilebornOriginData } from "./data/items/origin-data.ts";
@@ -20,6 +21,7 @@ Hooks.once("init", () => {
 
   CONFIG.Item.dataModels[ITEM_TYPES.origin] = VilebornOriginData;
   CONFIG.Item.dataModels[ITEM_TYPES.heritage] = VilebornHeritageData;
+  CONFIG.Item.dataModels[ITEM_TYPES.ability] = VilebornAbilityData;
 
   foundry.documents.collections.Actors.registerSheet(SYSTEM_ID, VilebornCharacterSheet, {
     types: [ACTOR_TYPES.character],
