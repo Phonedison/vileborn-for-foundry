@@ -23,7 +23,37 @@
       "Cancel": "Cancel",
       "Edit": "Edit",
       "InvalidFields": "Complete the required fields.",
-      "InvalidPage": "Enter a positive whole page number or leave it blank."
+      "InvalidPage": "Enter a positive whole page number or leave it blank.",
+      "Image": "Image",
+      "Slug": "Identifier (slug)",
+      "Improvements": "Approach improvements",
+      "ImprovementHint": "Choose up to two distinct approaches.",
+      "Personalities": "Personality options",
+      "Trainings": "Training options",
+      "AbilityReferences": "Ability identifiers",
+      "GiftReferences": "Gift identifiers",
+      "Impulse": "Impulse",
+      "HeritageReference": "Dark heritage identifier",
+      "OriginReference": "Origin identifier",
+      "Requirements": "Requirements",
+      "Activation": "Activation",
+      "SideEffect": "Side effect",
+      "Frequency": "Frequency",
+      "FrequencyDetails": "Frequency details",
+      "Automation": "Automation",
+      "InvalidSpecific": "Invalid value for:",
+      "UpdateFailed": "Failed to update item. See console.",
+      "FrequencyModes": {
+        "unspecified": "Unspecified",
+        "once-per-session": "Once per session",
+        "custom": "Custom",
+        "until-unmarked": "Until unmarked"
+      },
+      "AutomationModes": {
+        "narrative": "Narrative",
+        "assisted": "Assisted",
+        "automatic": "Automatic"
+      }
     },
     "Actor": {
       "character": "Vileborn character sheet"

@@ -23,7 +23,37 @@
       "Cancel": "Cancelar",
       "Edit": "Editar",
       "InvalidFields": "Preencha os campos obrigatórios.",
-      "InvalidPage": "Informe uma página inteira positiva ou deixe em branco."
+      "InvalidPage": "Informe uma página inteira positiva ou deixe em branco.",
+      "Image": "Imagem",
+      "Slug": "Identificador (slug)",
+      "Improvements": "Aprimoramentos de abordagens",
+      "ImprovementHint": "Selecione até duas abordagens distintas.",
+      "Personalities": "Opções de personalidade",
+      "Trainings": "Opções de treinamento",
+      "AbilityReferences": "Identificadores de habilidades",
+      "GiftReferences": "Identificadores de dons",
+      "Impulse": "Impulso",
+      "HeritageReference": "Identificador da herança sombria",
+      "OriginReference": "Identificador da origem",
+      "Requirements": "Requisitos",
+      "Activation": "Ativação",
+      "SideEffect": "Efeito colateral",
+      "Frequency": "Frequência",
+      "FrequencyDetails": "Detalhes da frequência",
+      "Automation": "Automação",
+      "InvalidSpecific": "Valor inválido para:",
+      "UpdateFailed": "Falha ao atualizar o item. Consulte o console.",
+      "FrequencyModes": {
+        "unspecified": "Não especificada",
+        "once-per-session": "Uma vez por sessão",
+        "custom": "Personalizada",
+        "until-unmarked": "Até desmarcar"
+      },
+      "AutomationModes": {
+        "narrative": "Narrativa",
+        "assisted": "Assistida",
+        "automatic": "Automática"
+      }
     },
     "Actor": {
       "character": "Ficha de Maculado"
