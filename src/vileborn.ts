@@ -9,6 +9,7 @@ import { VilebornOriginData } from "./data/items/origin-data.ts";
 import { VilebornActor } from "./documents/actor.ts";
 import { VilebornItem } from "./documents/item.ts";
 import { VilebornCharacterSheet } from "./sheets/character-sheet.ts";
+import { VilebornItemSheet } from "./sheets/items/item-sheet.ts";
 import "./styles/vileborn.scss";
 
 Hooks.once("init", () => {
@@ -29,5 +30,11 @@ Hooks.once("init", () => {
     types: [ACTOR_TYPES.character],
     makeDefault: true,
     label: "VILEBORN.Actor.character",
+  });
+
+  foundry.documents.collections.Items.registerSheet(SYSTEM_ID, VilebornItemSheet, {
+    types: Object.values(ITEM_TYPES),
+    makeDefault: true,
+    label: "VILEBORN.ItemSheet.Label",
   });
 });

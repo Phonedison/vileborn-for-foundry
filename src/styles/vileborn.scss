@@ -126,3 +126,45 @@
     padding-inline-start: .3rem;
   }
 }
+
+.vileborn.sheet.item {
+  .window-content {
+    overflow: auto;
+  }
+
+  .vileborn-item-body {
+    display: grid;
+    gap: .75rem;
+    padding: .75rem;
+    min-width: 0;
+  }
+
+  .vileborn-item-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .vileborn-item-image {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  label {
+    display: grid;
+    gap: .25rem;
+    margin-bottom: .4rem;
+  }
+
+  textarea {
+    width: 100%;
+    resize: vertical;
+  }
+
+  .vileborn-item-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+}
