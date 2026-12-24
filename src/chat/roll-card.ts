@@ -1,9 +1,9 @@
-import { parseMessageMode, type MessageMode } from "./visibility.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_ID, SYSTEM_PATH } from "../config/system.ts";
 import type { VilebornActor } from "../documents/actor.ts";
 import type { Outcome, RollPlan } from "../rules/dice/engine.ts";
 import type { RollExecution } from "../services/roll-service.ts";
+import { parseMessageMode, type MessageMode } from "./visibility.ts";
 
 export const KIND_LABELS = {
   test: "VILEBORN.Roll.Test",
@@ -32,32 +32,36 @@ interface SerializedRoll {
 const renderCard = (data: RollCardData): Promise<string> => {
   const { actorName, plan, outcome, original } = data;
 
-  return foundry.applications.handlebars.renderTemplate(
-    `${SYSTEM_PATH}/templates/chat/roll.hbs`,
-    {
-      actorName,
-      kindLabel: KIND_LABELS[plan.kind],
-      approachLabel: APPROACH_LABELS[plan.approach],
-      edgeLabel: EDGE_LABELS[plan.edge],
-      ...plan,
-      ...outcome,
-      reaction: plan.kind === "reaction",
-      dark: plan.kind === "dark",
-      dice: outcome.dice.map((d) => ({
-        ...d,
-        number: d.index + 1,
-        original: original[d.index],
-        kept: d.index === outcome.kept.index,
-        rerolled: outcome.reroll?.index === d.index,
-      })),
-    },
-  );
+  return foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/chat/roll.hbs`, {
+    actorName,
+    kindLabel: plan.heritage
+      ? "VILEBORN.Power.Explore"
+      : plan.impulse
+        ? "VILEBORN.Power.Resist"
+        : KIND_LABELS[plan.kind],
+    approachLabel: APPROACH_LABELS[plan.approach],
+    edgeLabel: EDGE_LABELS[plan.edge],
+    ...plan,
+    ...outcome,
+    reaction: plan.kind === "reaction",
+    dark: plan.kind === "dark",
+    heritageAdjusted:
+      plan.heritage && outcome.darknessResult !== null ? outcome.darknessResult + plan.totalModifier : null,
+    heritageKept: !!plan.heritage && outcome.kept.index === plan.count,
+    dice: outcome.dice.map((d) => ({
+      ...d,
+      number: d.index + 1,
+      original: original[d.index],
+      kept: d.index === outcome.kept.index,
+      rerolled: outcome.reroll?.index === d.index,
+    })),
+  });
 };
 
 export const publishRoll = async (
   actor: VilebornActor,
   execution: RollExecution<SerializedRoll>,
-  mode: MessageMode,
+  mode: MessageMode
 ): Promise<void> => {
   const messageMode = parseMessageMode(mode);
   const data: RollCardData = {
@@ -78,7 +82,7 @@ export const publishRoll = async (
       rolls: execution.records.map((roll) => JSON.stringify(roll.toJSON())),
       flags: { [SYSTEM_ID]: { roll: data } },
     },
-    { messageMode },
+    { messageMode }
   );
 
   if (!message) throw new Error("Chat message not created");
@@ -86,10 +90,7 @@ export const publishRoll = async (
 
 export const registerRollCardHook = (): void => {
   Hooks.on("renderChatMessageHTML", (message: unknown, html: unknown): void => {
-    if (
-      !(message instanceof foundry.documents.ChatMessage) ||
-      !(html instanceof HTMLElement)
-    ) {
+    if (!(message instanceof foundry.documents.ChatMessage) || !(html instanceof HTMLElement)) {
       return;
     }
 
