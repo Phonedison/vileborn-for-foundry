@@ -1,18 +1,9 @@
-export const APPROACHES = [
-  "strength",
-  "will",
-  "influence",
-  "reason",
-  "precision",
-  "subterfuge",
-] as const;
+export const APPROACHES = ["strength", "will", "influence", "reason", "precision", "subterfuge"] as const;
 
 export const APPROACH_DICE = [6, 8, 10] as const;
 
 export type Approach = (typeof APPROACHES)[number];
-
 export type ApproachDie = (typeof APPROACH_DICE)[number];
-
 export type Approaches = Record<Approach, ApproachDie>;
 
 export const APPROACH_LABELS = {
@@ -33,9 +24,7 @@ export const isApproachDie = (value: unknown): value is ApproachDie => {
 };
 
 export const stepDie = (die: ApproachDie, direction: 1 | -1): ApproachDie => {
-  return APPROACH_DICE[
-    Math.max(0, Math.min(2, APPROACH_DICE.indexOf(die) + direction))
-  ]!;
+  return APPROACH_DICE[Math.max(0, Math.min(2, APPROACH_DICE.indexOf(die) + direction))]!;
 };
 
 export const defaultApproaches = (): Approaches => {
