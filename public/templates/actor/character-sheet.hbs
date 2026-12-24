@@ -78,4 +78,73 @@
       editable}}disabled{{/unless}}>{{system.biography}}</textarea></label>
   {{#if editable}}<button type="submit">{{localize "VILEBORN.Actions.SaveIdentity"}}</button><small>{{localize
     "VILEBORN.Help.SaveIdentity"}}</small>{{/if}}
+  <h2>{{localize "VILEBORN.Background.Title"}}</h2>
+  {{#if editable}}
+  <small>{{localize "VILEBORN.Background.CopyHint"}}</small>
+  {{#if worldItems.length}}
+  <div class="vileborn-inline" data-world-items>
+    <label>{{localize "VILEBORN.Background.WorldItem"}}
+      <select>
+        <option value="">{{localize "VILEBORN.Background.Choose"}}</option>
+        {{#each worldItems}}<option value="{{id}}">{{localize typeLabel}}: {{name}} {{#if slug}}({{slug}}){{/if}}
+        </option>{{/each}}
+      </select>
+    </label>
+    <button type="button" data-action="backgroundAction" data-operation="copy">{{localize
+      "VILEBORN.Background.Copy"}}</button>
+  </div>
+  {{else}}<p>{{localize "VILEBORN.Background.NoWorldItems"}}</p>{{/if}}
+  {{/if}}
+  <div class="vileborn-backgrounds">
+    {{#each backgroundCards}}
+    <section class="vileborn-background-card">
+      <h3>{{localize label}}</h3>
+      {{#if applied}}
+      <p><strong>{{name}}</strong> — {{localize "VILEBORN.Background.Applied"}}</p>
+      <p>{{localize "VILEBORN.Background.ChosenPower"}}: {{powerName}}</p>
+      {{#if impulse}}<p>{{localize "VILEBORN.ItemSheet.Impulse"}}: {{impulse}}</p>{{/if}}
+      {{#if missing}}<p role="status">{{localize "VILEBORN.Background.MissingAppliedItem"}}</p>{{/if}}
+      {{else}}
+      <p>{{localize "VILEBORN.Background.NotApplied"}}</p>
+      {{#each candidates}}
+      <fieldset data-background-choice>
+        <legend>{{name}} {{#if slug}}({{slug}}){{/if}}</legend>
+        <p>{{localize "VILEBORN.ItemSheet.Improvements"}}: {{#each improvements}}{{localize this}}{{#unless @last}},
+          {{/unless}}{{/each}}</p>
+        {{#if powers.length}}
+        <label>{{localize "VILEBORN.Background.ChosenPower"}}
+          <select data-power>
+            <option value="">{{localize "VILEBORN.Background.Choose"}}</option>
+            {{#each powers}}<option value="{{id}}">{{name}} ({{slug}})</option>{{/each}}
+          </select>
+        </label>
+        <label>{{localize "VILEBORN.Fields.Personality"}}<input type="text" data-personality></label>
+        {{#if personalities}}<small>{{localize "VILEBORN.Background.Suggestions"}}: {{personalities}}</small>{{/if}}
+        <label>{{localize "VILEBORN.Fields.Training"}}<input type="text" data-training></label>
+        {{#if trainings}}<small>{{localize "VILEBORN.Background.Suggestions"}}: {{trainings}}</small>{{/if}}
+        <button type="button" data-action="backgroundAction" data-operation="apply" data-item-id="{{id}}">{{localize
+          "VILEBORN.Background.Apply"}}</button>
+        {{else}}<p>{{localize "VILEBORN.Background.NoMatchingPower"}}</p>{{/if}}
+      </fieldset>
+      {{/each}}
+      {{/if}}
+    </section>
+    {{/each}}
+  </div>
+  <h3>{{localize "VILEBORN.Background.EmbeddedItems"}}</h3>
+  {{#each characterItemGroups}}
+  <section class="vileborn-background-card">
+    <h4>{{localize label}}</h4>
+    {{#each entries}}
+    <div class="vileborn-embedded-item" data-item-id="{{id}}">
+      <img src="{{img}}" alt="">
+      <button type="button" data-action="backgroundAction" data-operation="open" data-item-id="{{id}}">{{name}} {{#if
+        slug}}({{slug}}){{/if}}</button>
+      {{#if locked}}<small>{{localize "VILEBORN.Background.Applied"}}</small>
+      {{else}}{{#if ../../editable}}<button type="button" data-action="backgroundAction" data-operation="remove"
+        data-item-id="{{id}}">{{localize "VILEBORN.Actions.Remove"}}</button>{{/if}}{{/if}}
+    </div>
+    {{else}}<p>{{localize "VILEBORN.Background.Empty"}}</p>{{/each}}
+  </section>
+  {{/each}}
 </section>
