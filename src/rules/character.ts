@@ -1,30 +1,16 @@
+import type { Approach, ApproachDie, Approaches } from "../config/approaches.ts";
+import { APPROACHES, defaultApproaches, isApproachDie } from "../config/approaches.ts";
+import type { ConditionId, Conditions, RestrictedFeature, TraitKind } from "../config/conditions.ts";
+import { CONDITIONS, CONDITION_DEFINITIONS, defaultConditions } from "../config/conditions.ts";
 import { defaultBackgrounds, type Backgrounds } from "./backgrounds.ts";
-import type {
-  Approach,
-  ApproachDie,
-  Approaches,
-} from "../config/approaches.ts";
-import {
-  APPROACHES,
-  defaultApproaches,
-  isApproachDie,
-} from "../config/approaches.ts";
-import type {
-  ConditionId,
-  Conditions,
-  RestrictedFeature,
-  TraitKind,
-} from "../config/conditions.ts";
-import {
-  CONDITIONS,
-  CONDITION_DEFINITIONS,
-  defaultConditions,
-} from "../config/conditions.ts";
+import { defaultPowerState, type PowerState } from "./powers.ts";
 
 export const MAX_WOUNDS = 3;
+
 export interface CharacterState {
   approaches: Approaches;
   backgrounds: Backgrounds;
+  powers: PowerState;
   personality: string[];
   training: string[];
   conditions: Conditions;
@@ -46,6 +32,7 @@ export const createCharacterState = (): CharacterState => {
   return {
     approaches: defaultApproaches(),
     backgrounds: defaultBackgrounds(),
+    powers: defaultPowerState(),
     personality: [],
     training: [],
     conditions: defaultConditions(),
@@ -61,43 +48,32 @@ export const canAct = (state: Pick<CharacterState, "outOfPlay">): boolean => {
 export const conditionModifier = (
   state: Pick<CharacterState, "conditions">,
   approach: Approach,
-  ignored: readonly ConditionId[] = [],
+  ignored: readonly ConditionId[] = []
 ): number => {
   return CONDITIONS.reduce(
     (sum, id) =>
       sum -
-      Number(
-        state.conditions[id] &&
-          !ignored.includes(id) &&
-          !!CONDITION_DEFINITIONS[id].penalty?.includes(approach),
-      ),
-    0,
+      Number(state.conditions[id] && !ignored.includes(id) && !!CONDITION_DEFINITIONS[id].penalty?.includes(approach)),
+    0
   );
 };
 
 export const isFeatureBlocked = (
   state: Pick<CharacterState, "conditions">,
   feature: RestrictedFeature,
-  ignored: readonly ConditionId[] = [],
+  ignored: readonly ConditionId[] = []
 ): boolean => {
   return CONDITIONS.some(
-    (id) =>
-      state.conditions[id] &&
-      !ignored.includes(id) &&
-      CONDITION_DEFINITIONS[id].blocks === feature,
+    (id) => state.conditions[id] && !ignored.includes(id) && CONDITION_DEFINITIONS[id].blocks === feature
   );
 };
 
 const removeAt = <T>(values: readonly T[], index: number): T[] => {
-  if (!Number.isInteger(index) || index < 0 || index >= values.length)
-    return [...values];
+  if (!Number.isInteger(index) || index < 0 || index >= values.length) return [...values];
   return values.filter((_, i) => i !== index);
 };
 
-export const transition = (
-  state: CharacterState,
-  command: CharacterCommand,
-): CharacterState => {
+export const transition = (state: CharacterState, command: CharacterCommand): CharacterState => {
   switch (command.type) {
     case "setApproach":
       if (!APPROACHES.includes(command.approach) || !isApproachDie(command.die))
@@ -120,8 +96,7 @@ export const transition = (
       };
 
     case "sufferCondition":
-      if (state.conditions[command.condition])
-        return transition(state, { type: "sufferWound" });
+      if (state.conditions[command.condition]) return transition(state, { type: "sufferWound" });
       return {
         ...state,
         conditions: { ...state.conditions, [command.condition]: true },
@@ -135,8 +110,7 @@ export const transition = (
 
     case "sufferWound":
       if (state.outOfPlay) return state;
-      if (state.wounds.length >= MAX_WOUNDS)
-        return { ...state, outOfPlay: true };
+      if (state.wounds.length >= MAX_WOUNDS) return { ...state, outOfPlay: true };
       return {
         ...state,
         wounds: [...state.wounds, command.description?.trim() ?? ""],

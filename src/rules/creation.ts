@@ -14,6 +14,9 @@ export const canCreateCharacter = (state: CharacterState, itemCount: number): bo
   itemCount === 0 &&
   !state.backgrounds.origin.itemId &&
   !state.backgrounds.heritage.itemId &&
+  state.powers.heritageMarks === 0 &&
+  state.powers.markedGifts.length === 0 &&
+  state.powers.usedAbilities.length === 0 &&
   APPROACHES.every((key) => state.approaches[key] === 6) &&
   state.personality.length === 0 &&
   state.training.length === 0 &&
