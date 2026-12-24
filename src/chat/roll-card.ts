@@ -193,7 +193,7 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage, data: RollC
       }
     }
   } finally {
-    bondBusy.delete(message.uuid);
+    bondBusy.delete(messageUuid);
   }
 };
 
