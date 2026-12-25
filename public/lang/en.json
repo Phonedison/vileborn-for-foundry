@@ -11,6 +11,57 @@
     }
   },
   "VILEBORN": {
+    "Progression": {
+      "SyncGroup": "Synchronize group",
+      "NoGroupTargets": "No compatible characters need synchronization.",
+      "GroupHint": "Choose party members to advance to this stage and session. Grants are not copied. No character is downgraded.",
+      "GroupPartial": "Some characters could not be synchronized. Review their sheets and retry only the remaining characters.",
+      "Title": "Acts and progression",
+      "Stage": "Act / experience stage",
+      "Session": "Session",
+      "Experience": "Experience: maximum kept dice",
+      "DependencyThreshold": "Dependency threshold",
+      "Advance": "Advance this character",
+      "Rapid": "Use rapid progression",
+      "NewSession": "Start new session",
+      "SyncHint": "The GM must synchronize the experience stage across the group. Advancing in acts restores bonds; session advance resets ability uses.",
+      "Available": "Available",
+      "Granted": "Already granted / limit reached",
+      "Grant": "Grant advancement",
+      "GiftHint": "Copy the matching Gift into the character before learning it.",
+      "Devaneio": "Devaneio",
+      "Doses": "Doses",
+      "Dependency": "Dependency",
+      "Pending": "Pending healing",
+      "AddDose": "Grant one dose",
+      "Consume": "Use dose",
+      "Heal": "Resolve delayed healing",
+      "Withdrawal": "Spend dependency point",
+      "DevaneioHint": "The GM decides when slow healing resolves, grants mission doses and adjudicates withdrawal setbacks and crafting. Injection heals immediately; conditions and out-of-play status remain.",
+      "Confirm": "Confirm this narrative advancement or action with the GM.",
+      "Invalid": "Invalid action or progression limit reached.",
+      "Changed": "Character state changed. Review the action again.",
+      "ChatFailed": "Dose used, but chat publication failed. Inspect the character before retrying.",
+      "Keep": "Choose kept dice",
+      "KeepHint": "Choose how many of the highest eligible dice to keep. A result equal to the target grants a success and a setback.",
+      "DefaultKeep": "Keep the suggested result",
+      "BlindKeep": "Ask the GM to perform blind tests with multiple kept dice.",
+      "Mode": {
+        "acts": "Three acts",
+        "rapid": "Rapid progression"
+      },
+      "Kind": {
+        "approach": "Approach",
+        "personality": "Personality",
+        "training": "Training",
+        "gift": "Gift"
+      },
+      "Method": {
+        "inhale": "Inhale",
+        "drink": "Drink",
+        "inject": "Inject"
+      }
+    },
     "Social": {
       "Title": "Bonds, motivations and resources",
       "Bonds": "Bonds",
