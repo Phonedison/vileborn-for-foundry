@@ -1,26 +1,29 @@
-# Vileborn — Phase 12 / Stabilization (0.12.0 candidate)
+# Vileborn — 1.0.0
 
 Unofficial private system for Foundry VTT v14. This is the development source tree, not a compiled Foundry package.
 
 ## Current scope
 
-The three-act dice engine, character state, native roll visibility, four specialized Item models, functional Item sheets and starting background integration are implemented. The creation assistant, tracked powers, social mechanics, acts/progression and GM-managed challenges are implemented. The core requires no content or theme module. The full visual identity and book/Adventure content belong to independent optional modules. Category artwork and its design documents have been extracted to the visual package. New Items use native Foundry default artwork unless a custom image is supplied. Legacy system asset paths still serve neutral compatibility placeholders, without changing stored image paths. See `docs/visual-boundary.md`. This version is a candidate until the local build and Foundry acceptance tests pass.
+The three-act dice engine, character state, native roll visibility, four specialized Item models, functional Item sheets and starting background integration are implemented. The creation assistant, tracked powers, social mechanics, acts/progression and GM-managed challenges are implemented. The core requires no content or theme module. The full visual identity and book/Adventure content belong to independent optional modules. Category artwork and its design documents have been extracted to the visual package. New Items use native Foundry default artwork unless a custom image is supplied. Legacy system asset paths still serve neutral compatibility placeholders, without changing stored image paths. See `docs/visual-boundary.md`. Version 1.0.0 closes the functional scope of the independent system. See `docs/release-v1.0.0.md` for release gates and known limitations.
 
 ## Install and validate
 
 Use Node.js 24.14.1 or later in the 24.x line. Copy or merge this source into a separate branch of your working project (do not overwrite .git or your local lockfile).
 
 ```powershell
-npm install
+npm ci
 npm ls handlebars --all
 npm audit
 npm run typecheck
 npm run i18n:check
 npm test
 npm run build
+npm run release:check
 ```
 
 Copy `dist/` contents to Foundry's user data directory `Data/systems/vileborn/` or keep your existing dist junction. Restart Foundry after manifest changes. Use a backed-up development world. The new `system.backgrounds` records default to blank on existing actors. There is no destructive migration or automatic reapplication. Back up the world before upgrading.
+
+For installation from a release ZIP, extract its contents directly into `Data/systems/vileborn/` (the manifest must be at that folder root). No Node.js or modules are required to run a compiled package. See `docs/guide-pt-BR.md` for the Portuguese quick-start and `docs/release-v1.0.0.md` for packaging and publication.
 
 ## How to roll
 
@@ -69,7 +72,7 @@ The GM grants doses and selects the method of administration on the recipient's 
 
 ## Verification
 
-The 0.12.0 candidate has 181 automated system tests and 327 localization keys per language. The system is independent of content and theme modules. Catalog and installer tests belong to the optional Core Book module. See `docs/qa-v0.12.0.md` for the audit scope, remaining limitations and release checklist. The tests were run with Node.js 22.16.0 experimental type stripping; the target Node.js 24/TypeScript 7/Vite build and live Foundry 14.371 acceptance remain required.
+The 1.0.0 release retains 181 automated system tests and 327 localization keys per language. The system is independent of content and theme modules. Catalog and installer tests belong to the optional Core Book module. See `docs/qa-v0.12.0.md` for the audit scope, remaining limitations and release checklist. The release retains the audited 0.12.0 mechanics; rebuild with the locked Node.js 24/TypeScript 7/Vite toolchain before publication. Source tests were rerun with Node.js 22.16.0 experimental type stripping. Live acceptance of the final package remains local.
 
 Acceptance checklist: verify a new and existing actor, world copy permissions, correct and incorrect power links, overlapping improvements to d10, custom traits, rejected invalid inputs without partial updates, one-time application, persistence after refresh, embedded Item sheets, removal restrictions, EN/PT-BR, GM/owner/observer behavior, and a roll with an upgraded approach. For previous actors with manually granted benefits, do not reapply the new workflow. Check the new gift and ability controls, heritage thresholds and fourth-use rejection, ordinary dark tests, d12 success and natural setback, fixed impulse difficulty, success and failure, explicit yielding, GM-only session reset, cancellation, ownership, chat visibility and refresh persistence. Verify act and session transitions, group synchronization, grant limits, additional learned Gifts, multi-die retention and bond support, rapid mode, dependency thresholds and healing. Individual scripted power effects remain narrative/GM-adjudicated unless explicitly implemented.
 
@@ -82,7 +85,7 @@ Acceptance checklist: verify a new and existing actor, world copy permissions, c
 4. In chat, after resolving advantage, kept dice and bonds, click **Record in challenge**. Select the Challenge (linked rolls offer only the originating Challenge), and choose whether the test contributes progress. The stored roll UUID prevents duplicate credit; repeating the action updates the existing record after a bond changes it. Only record a test in a challenge to which it applies. If a later bond changes a recorded card, record it again explicitly. A non-contributing test can still be logged for its consequences.
 5. Open the Challenge to see the progress track, reached triggers, and matching table entries for recorded custom darkness rolls. Apply narrative effects manually, then mark each trigger resolved. All matching threshold rows are displayed, highest first; the GM determines how overlapping rows apply. Table rows displayed for past records use the current definition; keep it stable during the encounter. Manual +1/−1 and record removal support adjudication and corrections. Already resolved triggers are not automatically undone by corrections. Advance the round manually; turn order remains flexible.
 6. For a confrontation between Maculados, roll both participants' tests and choose **Compare confrontation rolls** on one visible card. Select the other participant's test. The GM sees the highest effective results and any tie. Apply wounds or conditions with the existing character controls; no automatic damage is inflicted.
-7. The local queue prevents same-client overlapping updates; concurrent GM clients are not a distributed transaction. The structured chat data retains the challenge Actor UUID for linked rolls, not its description or effects. World Actors only are supported for this tool. Test in a backup world before promoting the candidate.
+7. The local queue prevents same-client overlapping updates; concurrent GM clients are not a distributed transaction. The structured chat data retains the challenge Actor UUID for linked rolls, not its description or effects. World Actors only are supported for this tool. Test in a backup world before distributing the release.
 
 ## Optional modules and upgrading from 0.10.0
 
