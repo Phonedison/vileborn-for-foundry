@@ -176,6 +176,32 @@ export const planSocialAction = (state: CharacterState, action: SocialAction, is
   }
 };
 
+export const bondSupportDice = (
+  supporter: CharacterState,
+  supporterUuid: string,
+  targetUuid: string,
+  outcome: Outcome
+): { index: number; before: number; strength: number }[] => {
+  if (
+    !supporterUuid ||
+    !targetUuid ||
+    supporterUuid === targetUuid ||
+    supporter.outOfPlay ||
+    isFeatureBlocked(supporter, "bonds")
+  )
+    return [];
+  const bond = supporter.social.bonds.find((b) => b.targetUuid === targetUuid && !b.marked);
+  if (!bond || !validBondStrength(bond.strength)) return [];
+
+  return outcome.dice
+    .filter((d) => d.adjusted < bond.strength)
+    .map((d) => ({
+      index: d.index,
+      before: d.adjusted,
+      strength: bond.strength,
+    }));
+};
+
 export const applyBondToOutcome = (plan: RollPlan, outcome: Outcome, index: number, strength: number): Outcome => {
   const die = outcome.dice.find((d) => d.index === index);
   if (!die || !validBondStrength(strength) || strength <= die.adjusted) return fail();
