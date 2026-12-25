@@ -2,7 +2,7 @@
   "id": "vileborn",
   "title": "Vileborn",
   "description": "Unofficial Vileborn game system for Foundry Virtual Tabletop. Private development project.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -27,7 +27,8 @@
     "Actor": {
       "character": {
         "htmlFields": ["biography"]
-      }
+      },
+      "challenge": {}
     },
     "Item": {
       "origin": { "htmlFields": ["description"] },
