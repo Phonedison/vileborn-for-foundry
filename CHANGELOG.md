@@ -4,7 +4,14 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
-## [0.12.0] — Stabilization (candidate)
+## [1.0.0] — Functional system release
+
+- Close the independent functional scope; retain the audited 0.12.0 rules, sheets, API v1 and persisted document formats unchanged.
+- Consolidate installation, Portuguese quick-start, module boundaries, known limitations and release instructions.
+- Add an explicit distribution validator and a GitHub Actions build/artifact workflow. Publication remains manual; no remote URLs or rights claims are assumed.
+- Synchronize system, package and lockfile versions. Preserve 181 automated tests and 327 translation keys per language; no new dependencies, migrations, catalogs or themed artwork.
+
+## [0.12.0] — Stabilization
 
 - Validate and normalize version-1 roll-card data before publication, re-rendering and GM actions. Reconstruct dice, rerolls, bond substitutions, retained dice and totals; reject inconsistent flags and ignore unknown template context keys. Retain compatibility with single-die cards without `keepLimit`/`keptDice`. This is consistency validation, not proof of authenticity.
 - Share a local per-message mutation guard between bond support and challenge recording. Recheck ownership and blind-roll prompt restrictions after asynchronous power reservations.
