@@ -1,14 +1,15 @@
-import { challengeProgress, compareOpposition, contributionFromRoll } from "../rules/challenges.ts";
-import { commitChallengeAction } from "../services/challenge-service.ts";
 import { chooseKeep } from "../applications/keep-dialog.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_ID, SYSTEM_PATH } from "../config/system.ts";
 import { VilebornActor } from "../documents/actor.ts";
-import { keepOptions, selectKept, type Outcome, type RollPlan } from "../rules/dice/engine.ts";
+import { challengeProgress, compareOpposition, contributionFromRoll } from "../rules/challenges.ts";
+import { keepOptions, selectKept } from "../rules/dice/engine.ts";
 import { applyBondToOutcome, bondSupportDice } from "../rules/social.ts";
+import { commitChallengeAction } from "../services/challenge-service.ts";
 import type { RollExecution } from "../services/roll-service.ts";
 import { commitSocialAction } from "../services/social-service.ts";
 import { notify } from "../utils/notifications.ts";
+import { parseRollCardData, type RollCardData } from "./roll-card-data.ts";
 import { parseMessageMode, type MessageMode } from "./visibility.ts";
 
 export const KIND_LABELS = {
@@ -22,17 +23,6 @@ const EDGE_LABELS = {
   advantage: "VILEBORN.Roll.Advantage",
   disadvantage: "VILEBORN.Roll.Disadvantage",
 } as const;
-
-interface RollCardData {
-  version: 1;
-  actorUuid: string;
-  actorName: string;
-  plan: RollPlan;
-  outcome: Outcome;
-  original: number[];
-  challengeUuid?: string;
-  bondHistory?: { supporter: string; index: number; before: number; after: number }[];
-}
 
 interface SerializedRoll {
   toJSON(): object;
@@ -72,10 +62,10 @@ export const publishRoll = async (
   actor: VilebornActor,
   execution: RollExecution<SerializedRoll>,
   mode: MessageMode,
-  challengeUuid?: string,
+  challengeUuid?: string
 ): Promise<void> => {
   const messageMode = parseMessageMode(mode);
-  const data: RollCardData = {
+  const data = parseRollCardData({
     version: 1,
     actorUuid: actor.uuid,
     actorName: actor.name ?? "",
@@ -83,7 +73,8 @@ export const publishRoll = async (
     outcome: execution.outcome,
     original: execution.original,
     ...(challengeUuid ? { challengeUuid } : {}),
-  };
+  });
+  if (!data) throw new Error("Invalid roll card data");
 
   const content = await renderCard(data);
 
@@ -100,7 +91,7 @@ export const publishRoll = async (
   if (!message) throw new Error("Chat message not created");
 };
 
-const bondBusy = new Set<string>();
+const cardBusy = new Set<string>();
 const isGM = (): boolean => game.user?.isGM === true;
 const eligibleSupporters = (data: RollCardData) =>
   (game.actors?.contents ?? []).flatMap((actor) => {
@@ -115,27 +106,13 @@ const eligibleSupporters = (data: RollCardData) =>
     }));
   });
 
-const readRollCard = (message: foundry.documents.ChatMessage): RollCardData | null => {
-  const flag: unknown = message.getFlag(SYSTEM_ID, "roll");
-  if (
-    !flag ||
-    typeof flag !== "object" ||
-    !("version" in flag) ||
-    flag.version !== 1 ||
-    !("actorUuid" in flag) ||
-    typeof flag.actorUuid !== "string" ||
-    !("plan" in flag) ||
-    !("outcome" in flag) ||
-    !("original" in flag)
-  )
-    return null;
-  return flag as RollCardData;
-};
+const readRollCard = (message: foundry.documents.ChatMessage): RollCardData | null =>
+  message.isContentVisible ? parseRollCardData(message.getFlag(SYSTEM_ID, "roll")) : null;
 
 const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<void> => {
   const messageUuid = message.uuid;
-  if (!messageUuid || !isGM() || !message.isContentVisible || bondBusy.has(messageUuid)) return;
-  bondBusy.add(messageUuid);
+  if (!messageUuid || !isGM() || !message.isContentVisible || cardBusy.has(messageUuid)) return;
+  cardBusy.add(messageUuid);
 
   let spent = false;
   try {
@@ -143,7 +120,7 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
     if (!data) throw new Error("VILEBORN.Social.Changed");
 
     const expected = JSON.stringify(data);
-    if (JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected) throw new Error("VILEBORN.Social.Changed");
+    if (JSON.stringify(readRollCard(message)) !== expected) throw new Error("VILEBORN.Social.Changed");
 
     const choices = eligibleSupporters(data);
     if (!choices.length) throw new Error("VILEBORN.Social.NoSupport");
@@ -177,7 +154,7 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
     const selection = result.get("choice");
     if (typeof selection !== "string" || !selection) throw new Error("VILEBORN.Social.Invalid");
 
-    if (!isGM() || !message.isContentVisible || JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected)
+    if (!isGM() || !message.isContentVisible || JSON.stringify(readRollCard(message)) !== expected)
       throw new Error("VILEBORN.Social.Changed");
 
     const choice = eligibleSupporters(data).find((c) => c.value === selection);
@@ -205,7 +182,7 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
 
     const updatedContent = await renderCard(next);
 
-    if (!isGM() || !message.isContentVisible || JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected)
+    if (!isGM() || !message.isContentVisible || JSON.stringify(readRollCard(message)) !== expected)
       throw new Error("VILEBORN.Social.Changed");
     await commitSocialAction(
       supporter,
@@ -213,7 +190,7 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
       isGM
     );
     spent = true;
-    if (JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected) throw new Error("VILEBORN.Social.Changed");
+    if (JSON.stringify(readRollCard(message)) !== expected) throw new Error("VILEBORN.Social.Changed");
     await message.update({ content: updatedContent, [`flags.${SYSTEM_ID}.roll`]: next });
   } catch (error) {
     if (spent) {
@@ -228,54 +205,113 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
       }
     }
   } finally {
-    bondBusy.delete(messageUuid);
+    cardBusy.delete(messageUuid);
   }
 };
 
-const challengeBusy = new Set<string>();
-const selectTarget = async (title: string, hint: string, label: string, choices: { id: string; name: string }[], record = false): Promise<{ id: string; counts: boolean } | null> => {
-  const content = await foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/dialogs/challenge-target.hbs`, { hint, label, choices, record });
+const selectTarget = async (
+  title: string,
+  hint: string,
+  label: string,
+  choices: { id: string; name: string }[],
+  record = false
+): Promise<{ id: string; counts: boolean } | null> => {
+  const content = await foundry.applications.handlebars.renderTemplate(
+    `${SYSTEM_PATH}/templates/dialogs/challenge-target.hbs`,
+    { hint, label, choices, record }
+  );
   const result: unknown = await foundry.applications.api.DialogV2.wait({
-    window: { title: game.i18n.localize(title) }, content, modal: true, rejectClose: false,
+    window: { title: game.i18n.localize(title) },
+    content,
+    modal: true,
+    rejectClose: false,
     buttons: [
-      { action: "confirm", label: game.i18n.localize("VILEBORN.Power.Confirm"), default: true,
-        callback: async (_event: PointerEvent | SubmitEvent, button: HTMLButtonElement) => button.form ? new FormData(button.form) : null },
+      {
+        action: "confirm",
+        label: game.i18n.localize("VILEBORN.Power.Confirm"),
+        default: true,
+        callback: async (_event: PointerEvent | SubmitEvent, button: HTMLButtonElement) =>
+          button.form ? new FormData(button.form) : null,
+      },
       { action: "cancel", label: game.i18n.localize("VILEBORN.Creation.Cancel"), callback: async () => null },
     ],
   });
   if (!(result instanceof FormData)) return null;
   const id = result.get("choice");
-  return typeof id === "string" && choices.some((c) => c.id === id) ? { id, counts: result.get("counts") === "on" } : null;
+  return typeof id === "string" && choices.some((c) => c.id === id)
+    ? { id, counts: result.get("counts") === "on" }
+    : null;
 };
 
 const recordChallenge = async (message: foundry.documents.ChatMessage): Promise<void> => {
   const uuid = message.uuid;
-  if (!uuid || !isGM() || !message.isContentVisible || challengeBusy.has(uuid)) return;
-  challengeBusy.add(uuid);
+  if (!uuid || !isGM() || !message.isContentVisible || cardBusy.has(uuid)) return;
+  cardBusy.add(uuid);
   try {
     const data = readRollCard(message);
     if (!data || data.plan.kind === "reaction") return;
     const expected = JSON.stringify(data);
     const candidates = (game.actors?.contents ?? []).flatMap((actor) => {
-      if (!(actor instanceof VilebornActor) || actor.type !== "challenge" || !actor.isOwner || !actor.id ||
-          (data.challengeUuid && data.challengeUuid !== actor.uuid)) return [];
+      if (
+        !(actor instanceof VilebornActor) ||
+        actor.type !== "challenge" ||
+        !actor.isOwner ||
+        !actor.id ||
+        (data.challengeUuid && data.challengeUuid !== actor.uuid)
+      )
+        return [];
       const s = actor.challengeState;
-      return [{ actor, id: actor.id, name: `${actor.name ?? ""} (${challengeProgress(s)}/${s.goal})`, expected: JSON.stringify(s) }];
+      return [
+        {
+          actor,
+          id: actor.id,
+          name: `${actor.name ?? ""} (${challengeProgress(s)}/${s.goal})`,
+          expected: JSON.stringify(s),
+        },
+      ];
     });
-    if (!candidates.length) { notify.warn("VILEBORN.Challenge.NoTargets"); return; }
-    const selection = await selectTarget("VILEBORN.Challenge.Record", "VILEBORN.Challenge.RecordHint", "VILEBORN.Challenge.Title", candidates.map(({id, name}) => ({id, name})), true);
+    if (!candidates.length) {
+      notify.warn("VILEBORN.Challenge.NoTargets");
+      return;
+    }
+    const selection = await selectTarget(
+      "VILEBORN.Challenge.Record",
+      "VILEBORN.Challenge.RecordHint",
+      "VILEBORN.Challenge.Title",
+      candidates.map(({ id, name }) => ({ id, name })),
+      true
+    );
     if (!selection) return;
     const candidate = candidates.find((c) => c.id === selection.id);
     if (!candidate || !isGM() || !message.isContentVisible || JSON.stringify(readRollCard(message)) !== expected)
       throw new Error("VILEBORN.Challenge.Changed");
-    await commitChallengeAction(candidate.actor, { type: "record", entry: contributionFromRoll(uuid, data.plan.kind, data.outcome, data.plan.challengeTable === true, selection.counts) }, isGM, candidate.expected);
+    await commitChallengeAction(
+      candidate.actor,
+      {
+        type: "record",
+        entry: contributionFromRoll(
+          uuid,
+          data.plan.kind,
+          data.outcome,
+          data.plan.challengeTable === true,
+          selection.counts
+        ),
+      },
+      isGM,
+      candidate.expected
+    );
     notify.info("VILEBORN.Challenge.Recorded");
     await candidate.actor.sheet?.render(true);
   } catch (error) {
     const key = error instanceof Error ? error.message : "";
     if (key.startsWith("VILEBORN.Challenge.") || key === "VILEBORN.Error.Permission") notify.warn(key);
-    else { console.error("vileborn | Challenge record failed", error); notify.error("VILEBORN.Error.Update"); }
-  } finally { challengeBusy.delete(uuid); }
+    else {
+      console.error("vileborn | Challenge record failed", error);
+      notify.error("VILEBORN.Error.Update");
+    }
+  } finally {
+    cardBusy.delete(uuid);
+  }
 };
 
 const compareCard = async (message: foundry.documents.ChatMessage): Promise<void> => {
@@ -288,23 +324,66 @@ const compareCard = async (message: foundry.documents.ChatMessage): Promise<void
       if (!other.id || other.id === message.id || !other.isContentVisible) return [];
       const roll = readRollCard(other);
       if (!roll || roll.actorUuid === data.actorUuid || roll.plan.kind === "reaction") return [];
-      return [{ other, roll, id: other.id, name: `${roll.actorName} — ${roll.plan.objective || game.i18n.localize(KIND_LABELS[roll.plan.kind])} (${roll.outcome.kept.adjusted})` }];
+      return [
+        {
+          other,
+          roll,
+          id: other.id,
+          name: `${roll.actorName} — ${roll.plan.objective || game.i18n.localize(KIND_LABELS[roll.plan.kind])} (${roll.outcome.kept.adjusted})`,
+        },
+      ];
     });
-    if (!candidates.length) { notify.warn("VILEBORN.Challenge.NoOpposition"); return; }
-    const selection = await selectTarget("VILEBORN.Challenge.Opposition", "VILEBORN.Challenge.OppositionHint", "VILEBORN.Challenge.Opposition", candidates.map(({id, name}) => ({id, name})));
+    if (!candidates.length) {
+      notify.warn("VILEBORN.Challenge.NoOpposition");
+      return;
+    }
+    const selection = await selectTarget(
+      "VILEBORN.Challenge.Opposition",
+      "VILEBORN.Challenge.OppositionHint",
+      "VILEBORN.Challenge.Opposition",
+      candidates.map(({ id, name }) => ({ id, name }))
+    );
     if (!selection) return;
     const candidate = candidates.find((c) => c.id === selection.id);
-    if (!candidate || !isGM() || !message.isContentVisible || !candidate.other.isContentVisible ||
-      JSON.stringify(readRollCard(message)) !== expected || JSON.stringify(readRollCard(candidate.other)) !== JSON.stringify(candidate.roll))
+    if (
+      !candidate ||
+      !isGM() ||
+      !message.isContentVisible ||
+      !candidate.other.isContentVisible ||
+      JSON.stringify(readRollCard(message)) !== expected ||
+      JSON.stringify(readRollCard(candidate.other)) !== JSON.stringify(candidate.roll)
+    )
       throw new Error("VILEBORN.Challenge.Changed");
     const result = compareOpposition(data.outcome, candidate.roll.outcome);
-    const content = await foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/dialogs/opposition-result.hbs`, {
-      contenders: [data.actorName, candidate.roll.actorName].map((name, i) => ({ name, value: result.values[i], winner: result.winners.includes(i) })),
-      tie: result.winners.length === 2,
+    const content = await foundry.applications.handlebars.renderTemplate(
+      `${SYSTEM_PATH}/templates/dialogs/opposition-result.hbs`,
+      {
+        contenders: [data.actorName, candidate.roll.actorName].map((name, i) => ({
+          name,
+          value: result.values[i],
+          winner: result.winners.includes(i),
+        })),
+        tie: result.winners.length === 2,
+      }
+    );
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: game.i18n.localize("VILEBORN.Challenge.Opposition") },
+      content,
+      modal: true,
+      rejectClose: false,
+      buttons: [
+        {
+          action: "ok",
+          label: game.i18n.localize("VILEBORN.Power.Confirm"),
+          default: true,
+          callback: async () => null,
+        },
+      ],
     });
-    await foundry.applications.api.DialogV2.wait({ window: { title: game.i18n.localize("VILEBORN.Challenge.Opposition") }, content, modal: true, rejectClose: false,
-      buttons: [{ action: "ok", label: game.i18n.localize("VILEBORN.Power.Confirm"), default: true, callback: async () => null }] });
-  } catch (error) { console.error("vileborn | Opposition failed", error); notify.warn("VILEBORN.Challenge.Changed"); }
+  } catch (error) {
+    console.error("vileborn | Opposition failed", error);
+    notify.warn("VILEBORN.Challenge.Changed");
+  }
 };
 
 export const registerRollCardHook = (): void => {
@@ -334,11 +413,16 @@ export const registerRollCardHook = (): void => {
       });
       container.append(button);
       if (data.plan.kind !== "reaction") {
-        for (const [key, action] of [["VILEBORN.Challenge.Record", recordChallenge], ["VILEBORN.Challenge.Opposition", compareCard]] as const) {
+        for (const [key, action] of [
+          ["VILEBORN.Challenge.Record", recordChallenge],
+          ["VILEBORN.Challenge.Opposition", compareCard],
+        ] as const) {
           const control = document.createElement("button");
           control.type = "button";
           control.textContent = game.i18n.localize(key);
-          control.addEventListener("click", () => { void action(message); });
+          control.addEventListener("click", () => {
+            void action(message);
+          });
           container.append(control);
         }
       }
