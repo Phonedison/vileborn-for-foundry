@@ -1,5 +1,5 @@
 import type Item from "@client/documents/item.mjs";
-import { getItemDefaultImage } from "../config/system.ts";
+import { isVilebornItemType } from "../config/system.ts";
 import type { VilebornActor } from "../documents/actor.ts";
 import { duplicateItem, isAppliedItem, planBackground, type BackgroundChoice } from "../rules/backgrounds.ts";
 import { learnedGiftIds } from "../rules/progression.ts";
@@ -28,7 +28,7 @@ export const applyBackground = (actor: VilebornActor, choice: BackgroundChoice):
 
 export const copyCharacterItem = (actor: VilebornActor, source: Item): Promise<void> =>
   queueCharacterUpdate(actor, async () => {
-    if (!source.id || source.parent || !getItemDefaultImage(source.type) || !canUseItemDefinition(source))
+    if (!source.id || source.parent || !isVilebornItemType(source.type) || !canUseItemDefinition(source))
       throw new Error("VILEBORN.Background.InvalidSelection");
 
     if (duplicateItem(actor.items.contents, source)) throw new Error("VILEBORN.Background.DuplicateItem");

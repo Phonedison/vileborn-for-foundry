@@ -1,11 +1,11 @@
 import type Item from "@client/documents/item.mjs";
-import { getItemDefaultImage, SYSTEM_ID } from "../config/system.ts";
+import { isVilebornItemType, SYSTEM_ID } from "../config/system.ts";
 import { duplicateItem } from "../rules/backgrounds.ts";
 
 export const itemSourceId = (item: Item): string => (item.pack ? (item.uuid ?? "") : (item.id ?? ""));
 
 export const canUseItemDefinition = (item: Item): boolean => {
-  if (!item.id || item.parent || !getItemDefaultImage(item.type)) {
+  if (!item.id || item.parent || !isVilebornItemType(item.type)) {
     return false;
   }
 
