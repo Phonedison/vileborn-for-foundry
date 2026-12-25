@@ -2,28 +2,46 @@ import type Item from "@client/documents/item.mjs";
 import type { VilebornActor } from "../documents/actor.ts";
 import { canCreateCharacter, planCreation, type CreationChoice } from "../rules/creation.ts";
 import { queueCharacterUpdate } from "./character-service.ts";
-import { canUseItemDefinition } from "./item-source.ts";
+import { canUseItemDefinition, itemSourceId } from "./item-source.ts";
 
 export const creationSources = (items: readonly Item[]) =>
-  items.filter((item) => !!item.id && !item.parent && canUseItemDefinition(item));
+  items.filter((item) => !!itemSourceId(item) && canUseItemDefinition(item));
 
-export const previewCreation = (actor: VilebornActor, sources: readonly Item[], choice: CreationChoice) =>
-  planCreation(actor.characterState, actor.items.contents.length, creationSources(sources), choice);
+export const previewCreation = (actor: VilebornActor, sources: readonly Item[], choice: CreationChoice) => {
+  const available = creationSources(sources);
+
+  const definitions = available.map((item) => ({
+    id: itemSourceId(item),
+    type: item.type,
+    name: item.name,
+    system: item.system,
+  }));
+
+  const plan = planCreation(actor.characterState, actor.items.contents.length, definitions, choice);
+
+  const sourceSnapshot = plan.ids.map((id) => {
+    const source = available.find((item) => itemSourceId(item) === id);
+    if (!source) throw new Error("VILEBORN.Background.InvalidSelection");
+    const { name, type, img, system } = source.toObject();
+    return { name, type, img, system };
+  });
+  return { ...plan, sourceSnapshot };
+};
 
 export const completeCreation = (
   actor: VilebornActor,
-  sources: () => readonly Item[],
+  sources: () => readonly Item[] | Promise<readonly Item[]>,
   choice: CreationChoice,
   expected: string
 ): Promise<void> =>
   queueCharacterUpdate(actor, async () => {
-    const available = creationSources(sources());
+    const available = creationSources(await sources());
     const plan = previewCreation(actor, available, choice);
 
     if (JSON.stringify(plan) !== expected) throw new Error("VILEBORN.Creation.Changed");
 
     const originals = plan.ids.map((id) => {
-      const source = available.find((item) => item.id === id);
+      const source = available.find((item) => itemSourceId(item) === id);
 
       if (!source) throw new Error("VILEBORN.Background.InvalidSelection");
 
