@@ -7,7 +7,7 @@ import { openProgressionGroupDialog } from "../applications/progression-group-di
 import { openRollDialog } from "../applications/roll-dialog.ts";
 import { APPROACHES, APPROACH_DICE, APPROACH_LABELS, isApproach, isApproachDie } from "../config/approaches.ts";
 import { CONDITIONS, CONDITION_DEFINITIONS, isCondition, isTraitKind } from "../config/conditions.ts";
-import { ITEM_TYPES, SYSTEM_PATH, getItemDefaultImage } from "../config/system.ts";
+import { ITEM_TYPES, SYSTEM_PATH } from "../config/system.ts";
 import { VilebornActor } from "../documents/actor.ts";
 import {
   BACKGROUND_TYPES,
@@ -34,7 +34,7 @@ import {
 import type { SocialAction } from "../rules/social.ts";
 import { applyBackground, copyCharacterItem, removeCharacterItem } from "../services/background-service.ts";
 import { updateCharacter } from "../services/character-service.ts";
-import { canUseItemDefinition } from "../services/item-source.ts";
+import { discoverItemDefinitions, itemSourceId } from "../services/item-source.ts";
 import type { PowerAction } from "../services/power-service.ts";
 import { commitProgression } from "../services/progression-service.ts";
 import { commitSocialAction } from "../services/social-service.ts";
@@ -87,15 +87,15 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     }));
 
     const worldItems = editable
-      ? (game.items?.contents ?? [])
-          .filter(
-            (item) =>
-              !!item.id &&
-              !!getItemDefaultImage(item.type) &&
-              canUseItemDefinition(item) &&
-              !duplicateItem(embedded, item)
-          )
-          .map((item) => ({ id: item.id, name: item.name, slug: itemSlug(item), typeLabel: `TYPES.Item.${item.type}` }))
+      ? (await discoverItemDefinitions())
+          .filter((item) => !duplicateItem(embedded, item))
+          .map((item) => ({
+            id: itemSourceId(item),
+            name: item.name,
+            slug: itemSlug(item),
+            typeLabel: `TYPES.Item.${item.type}`,
+            sourceLabel: item.pack ? game.packs?.get(item.pack)?.title : undefined,
+          }))
       : [];
 
     const characterItemGroups = Object.values(ITEM_TYPES).map((type) => ({
@@ -285,7 +285,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
         await openCreationDialog(actor);
       } else if (operation === "copy") {
         const id = target.closest("[data-world-items]")?.querySelector<HTMLSelectElement>("select")?.value;
-        const source = id ? game.items?.get(id) : undefined;
+        const source = id ? (await discoverItemDefinitions()).find((item) => itemSourceId(item) === id) : undefined;
 
         if (!source) throw new Error("VILEBORN.Background.InvalidSelection");
         await copyCharacterItem(actor, source);
