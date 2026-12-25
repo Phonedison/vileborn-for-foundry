@@ -3,6 +3,7 @@ import type { DocumentSheetRenderOptions } from "@client/applications/api/docume
 import type Actor from "@client/documents/actor.mjs";
 import { openCreationDialog } from "../applications/creation-dialog.ts";
 import { openPowerDialog } from "../applications/power-dialog.ts";
+import { openProgressionGroupDialog } from "../applications/progression-group-dialog.ts";
 import { openRollDialog } from "../applications/roll-dialog.ts";
 import { APPROACHES, APPROACH_DICE, APPROACH_LABELS, isApproach, isApproachDie } from "../config/approaches.ts";
 import { CONDITIONS, CONDITION_DEFINITIONS, isCondition, isTraitKind } from "../config/conditions.ts";
@@ -21,10 +22,20 @@ import type { CharacterCommand } from "../rules/character.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
 import { canCreateCharacter } from "../rules/creation.ts";
 import { MAX_HERITAGE_MARKS, hasHeritage, impulseDifficulty, learnedPowers } from "../rules/powers.ts";
+import {
+  DEVANEIO_METHODS,
+  GRANT_KINDS,
+  canGrant,
+  eligibleGifts,
+  isDevaneioMethod,
+  learnedGiftIds,
+  type ProgressionAction,
+} from "../rules/progression.ts";
 import type { SocialAction } from "../rules/social.ts";
 import { applyBackground, copyCharacterItem, removeCharacterItem } from "../services/background-service.ts";
 import { updateCharacter } from "../services/character-service.ts";
 import type { PowerAction } from "../services/power-service.ts";
+import { commitProgression } from "../services/progression-service.ts";
 import { commitSocialAction } from "../services/social-service.ts";
 import { notify } from "../utils/notifications.ts";
 
@@ -42,6 +53,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       backgroundAction: VilebornCharacterSheet.onBackgroundAction,
       powerAction: VilebornCharacterSheet.onPowerAction,
       socialAction: VilebornCharacterSheet.onSocialAction,
+      progressionAction: VilebornCharacterSheet.onProgressionAction,
     },
   };
 
@@ -57,6 +69,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const actor = this.actor;
 
     if (!(actor instanceof VilebornActor)) throw new Error("Vileborn actor required");
+
     const state = actor.characterState;
     const editable = this.isEditable && actor.isOwner;
     const embedded = actor.items.contents;
@@ -89,7 +102,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
           name: item.name,
           img: item.img,
           slug: itemSlug(item),
-          locked: !!item.id && isAppliedItem(state.backgrounds, item.id),
+          locked: !!item.id && (isAppliedItem(state.backgrounds, item.id) || learnedGiftIds(state).includes(item.id)),
         })),
     }));
 
@@ -125,6 +138,41 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       system: actor.system,
       editable,
       socialGM: editable && game.user?.isGM === true,
+      progressionData: state.progression,
+      progressionGM: editable && game.user?.isGM === true,
+      progressionCanAdvance: state.progression.stage < 3,
+      progressionCanRapid:
+        state.progression.stage === 1 && state.progression.mode === "acts" && !state.progression.grants.length,
+      progressionReady: !!state.backgrounds.origin.itemId && !!state.backgrounds.heritage.itemId,
+      progressionModeLabel: `VILEBORN.Progression.Mode.${state.progression.mode}`,
+      progressionGrants: GRANT_KINDS.map((kind) => ({
+        kind,
+        label: `VILEBORN.Progression.Kind.${kind}`,
+        available: canGrant(state.progression, kind),
+        approach: kind === "approach",
+        gift: kind === "gift",
+        text: kind === "personality" || kind === "training",
+      })),
+      progressionHistory: state.progression.grants.map((g) => ({
+        ...g,
+        label: `VILEBORN.Progression.Kind.${g.kind}`,
+        valueLabel:
+          g.kind === "approach" && isApproach(g.value)
+            ? game.i18n.localize(APPROACH_LABELS[g.value])
+            : g.kind === "gift"
+              ? (embedded.find((i) => i.id === g.value)?.name ?? g.value)
+              : g.value,
+      })),
+      progressionApproaches: APPROACHES.filter((id) => state.approaches[id] < 10).map((id) => ({
+        id,
+        label: APPROACH_LABELS[id],
+      })),
+      progressionGifts: eligibleGifts(state, embedded).map((g) => ({ id: g.id, name: g.name })),
+      progressionMethods: Object.entries(DEVANEIO_METHODS).map(([method, faces]) => ({
+        method,
+        faces,
+        label: `VILEBORN.Progression.Method.${method}`,
+      })),
       socialBonds: state.social.bonds.map((b) => ({ ...b, canStrengthen: b.strength < 10, canWeaken: b.strength > 4 })),
       socialTargets: (game.actors?.contents ?? [])
         .filter(
@@ -282,6 +330,112 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     }
   }
 
+  static async onProgressionAction(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
+    if (
+      !(this instanceof VilebornCharacterSheet) ||
+      !this.isEditable ||
+      !(this.actor instanceof VilebornActor) ||
+      !this.actor.isOwner ||
+      game.user?.isGM !== true ||
+      this.#backgroundBusy
+    )
+      return;
+
+    const actor = this.actor;
+    const operation = target.dataset.operation;
+    const group = target.closest<HTMLElement>("[data-progression-group]");
+    const kind = GRANT_KINDS.find((k) => k === target.dataset.kind);
+    const value = group?.querySelector<HTMLInputElement | HTMLSelectElement>("[data-progression-value]")?.value ?? "";
+    const method = group?.querySelector<HTMLSelectElement>("[data-progression-method]")?.value;
+    const expected = JSON.stringify(actor.characterState);
+    let action: ProgressionAction;
+    if (operation === "syncGroup") {
+      this.#backgroundBusy = true;
+      try {
+        await openProgressionGroupDialog(actor);
+      } catch (error) {
+        const key = error instanceof Error ? error.message : "";
+        if (key.startsWith("VILEBORN.Progression.") || key === "VILEBORN.Error.Permission") notify.warn(key);
+        else {
+          console.error("vileborn | Group progression failed", error);
+          notify.error("VILEBORN.Error.Update");
+        }
+      } finally {
+        this.#backgroundBusy = false;
+      }
+      return;
+    }
+    if (operation === "grant" && kind) action = { type: "grant", kind, value };
+    else if (
+      operation === "advance" ||
+      operation === "rapid" ||
+      operation === "session" ||
+      operation === "dose" ||
+      operation === "heal" ||
+      operation === "withdrawal"
+    )
+      action = { type: operation };
+    else if (operation === "consume" && isDevaneioMethod(method)) action = { type: "consume", method, result: 0 };
+    else return;
+
+    this.#backgroundBusy = true;
+
+    if (target instanceof HTMLButtonElement) target.disabled = true;
+    try {
+      const confirmed = await foundry.applications.api.DialogV2.confirm({
+        window: { title: game.i18n.localize("VILEBORN.Progression.Title") },
+        content: game.i18n.localize("VILEBORN.Progression.Confirm"),
+        rejectClose: false,
+        modal: true,
+      });
+
+      if (confirmed !== true) return;
+
+      let dependencyRoll: { toJSON(): object } | undefined;
+
+      if (action.type === "consume") {
+        if (
+          JSON.stringify(actor.characterState) !== expected ||
+          !actor.characterState.progression.doses ||
+          game.user?.isGM !== true
+        )
+          throw new Error("VILEBORN.Progression.Changed");
+        const roll = await new foundry.dice.Roll(`1d${DEVANEIO_METHODS[action.method]}`).evaluate();
+        dependencyRoll = roll;
+        action = { ...action, result: roll.dice[0]?.results[0]?.result ?? 0 };
+      }
+      await commitProgression(actor, action, () => game.user?.isGM === true, expected);
+      if (dependencyRoll) {
+        try {
+          const message = await foundry.documents.ChatMessage.create(
+            {
+              speaker: foundry.documents.ChatMessage.getSpeaker({ actor }),
+              content: game.i18n.localize("VILEBORN.Progression.Devaneio"),
+              rolls: [JSON.stringify(dependencyRoll.toJSON())],
+            },
+            { messageMode: "gm" }
+          );
+
+          if (!message) throw new Error("Chat message not created");
+        } catch (error) {
+          console.error("vileborn | Devaneio committed but chat failed", error);
+          notify.warn("VILEBORN.Progression.ChatFailed");
+        }
+      }
+      await this.render();
+    } catch (error) {
+      const key = error instanceof Error ? error.message : "";
+      if (key.startsWith("VILEBORN.Progression.") || key === "VILEBORN.Error.Permission") notify.warn(key);
+      else {
+        console.error("vileborn | Progression failed", error);
+        notify.error("VILEBORN.Error.Update");
+      }
+    } finally {
+      this.#backgroundBusy = false;
+      if (target instanceof HTMLButtonElement) target.disabled = false;
+    }
+  }
+
   static async onSocialAction(this: unknown, _event: Event, target: HTMLElement): Promise<void> {
     if (
       !(this instanceof VilebornCharacterSheet) ||
@@ -291,16 +445,21 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
       this.#backgroundBusy
     )
       return;
+
     const actor = this.actor;
     const { operation, targetUuid, kind, index, condition } = target.dataset;
     const group = target.closest<HTMLElement>("[data-social-group]");
     const text = group?.querySelector<HTMLInputElement>("[data-social-text]")?.value ?? "";
+
     const isGM = () => game.user?.isGM === true;
+
     const state = actor.characterState;
+
     let action: SocialAction;
     if (operation === "addBond") {
       const uuid = group?.querySelector<HTMLSelectElement>("[data-social-target]")?.value;
       const other = game.actors?.contents.find((a) => a.uuid === uuid);
+
       if (
         !(other instanceof VilebornActor) ||
         other.type !== "character" ||
@@ -341,14 +500,18 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
         conditions: state.conditions,
         outOfPlay: state.outOfPlay,
       });
+
       const confirmed = await foundry.applications.api.DialogV2.confirm({
         window: { title: game.i18n.localize("VILEBORN.Social.Title") },
         content: game.i18n.localize("VILEBORN.Social.Confirm"),
         rejectClose: false,
         modal: true,
       });
+
       if (confirmed !== true) return;
+
       const current = actor.characterState;
+
       if (
         expected !==
         JSON.stringify({
@@ -389,13 +552,16 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     else if (operation === "yield") action = { type: "yield" };
     else if (operation === "sessionReset" && game.user?.isGM === true) action = { type: "sessionReset" };
     else return;
+
     this.#backgroundBusy = true;
+
     if (target instanceof HTMLButtonElement) target.disabled = true;
     try {
       await openPowerDialog(this.actor, action);
       await this.render();
     } catch (error) {
       const key = error instanceof Error ? error.message : "";
+
       if (
         key.startsWith("VILEBORN.Power.") ||
         key === "VILEBORN.Error.Permission" ||
@@ -435,6 +601,7 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const { command, condition, kind, index, approach } = target.dataset;
     const group = target.closest<HTMLElement>("[data-command-group]");
     const input = group?.querySelector<HTMLInputElement>("input[data-draft]");
+
     let action: CharacterCommand;
 
     switch (command) {
