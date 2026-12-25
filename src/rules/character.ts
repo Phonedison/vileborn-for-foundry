@@ -7,6 +7,8 @@ import { defaultPowerState, type PowerState } from "./powers.ts";
 
 import { defaultSocialState, type SocialState } from "./social.ts";
 
+import { defaultProgression, type ProgressionState } from "./progression.ts";
+
 export const MAX_WOUNDS = 3;
 
 export interface CharacterState {
@@ -14,6 +16,7 @@ export interface CharacterState {
   backgrounds: Backgrounds;
   powers: PowerState;
   social: SocialState;
+  progression: ProgressionState;
   personality: string[];
   training: string[];
   conditions: Conditions;
@@ -37,6 +40,7 @@ export const createCharacterState = (): CharacterState => {
     backgrounds: defaultBackgrounds(),
     powers: defaultPowerState(),
     social: defaultSocialState(),
+    progression: defaultProgression(),
     personality: [],
     training: [],
     conditions: defaultConditions(),
