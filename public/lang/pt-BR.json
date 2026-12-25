@@ -12,6 +12,20 @@
     }
   },
   "VILEBORN": {
+    "Catalog": {
+      "SelectFile": "Instalar catálogo do Livro Básico",
+      "ChooseFile": "Selecione content/core/catalog.json na pasta do projeto de desenvolvimento.",
+      "Import": "Instalar",
+      "Cancel": "Cancelar",
+      "GMOnly": "Somente o mestre pode instalar o catálogo de Vileborn.",
+      "Busy": "A instalação do catálogo já está em execução.",
+      "LoadFailed": "Não foi possível carregar o catálogo incluído no sistema.",
+      "PackConflict": "O compêndio existente possui um tipo de documento incompatível.",
+      "PrivatePack": "Configure o acesso de jogadores, confiáveis e assistentes como Nenhum antes de instalar conteúdo do mestre em:",
+      "Incomplete": "Alguns documentos não foram criados. Revise o resultado e execute o instalador novamente.",
+      "WorldItems": "Itens do mundo",
+      "Installed": "Instalação do catálogo de Vileborn concluída. Consulte o relatório no console."
+    },
     "Challenge": {
       "Title": "Desafio",
       "PrivateHint": "Apenas para a Escuridão. Mantenha a propriedade deste Actor como Nenhuma para os jogadores, protegendo os detalhes do desafio.",

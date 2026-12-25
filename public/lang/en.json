@@ -12,6 +12,20 @@
     }
   },
   "VILEBORN": {
+    "Catalog": {
+      "SelectFile": "Install Core Book catalog",
+      "ChooseFile": "Select content/core/catalog.json from the development source folder.",
+      "Import": "Install",
+      "Cancel": "Cancel",
+      "GMOnly": "Only the GM can install the Vileborn catalog.",
+      "Busy": "Catalog installation is already running.",
+      "LoadFailed": "Unable to load the bundled catalog.",
+      "PackConflict": "The existing compendium has an incompatible document type.",
+      "PrivatePack": "Set player, trusted and assistant access to None before installing GM content in:",
+      "Incomplete": "Some documents could not be created. Review the result and run the installer again.",
+      "WorldItems": "World items",
+      "Installed": "Vileborn catalog installation complete. See the console report."
+    },
     "Challenge": {
       "Title": "Challenge",
       "PrivateHint": "GM only. Keep this Actor’s ownership set to None for players to protect challenge details.",
