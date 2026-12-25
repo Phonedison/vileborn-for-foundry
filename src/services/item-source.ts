@@ -2,7 +2,8 @@ import type Item from "@client/documents/item.mjs";
 import { isVilebornItemType, SYSTEM_ID } from "../config/system.ts";
 import { duplicateItem } from "../rules/backgrounds.ts";
 
-export const itemSourceId = (item: Item): string => (item.pack ? (item.uuid ?? "") : (item.id ?? ""));
+export const itemSourceId = (item: Item): string =>
+  item.inCompendium || item.pack ? (item.pack ? (item.uuid ?? "") : "") : (item.id ?? "");
 
 export const canUseItemDefinition = (item: Item): boolean => {
   if (!item.id || item.parent || !isVilebornItemType(item.type)) {
@@ -11,8 +12,8 @@ export const canUseItemDefinition = (item: Item): boolean => {
 
   const user = typeof game === "undefined" ? undefined : game.user;
 
-  if (item.pack) {
-    if (!user) return false;
+  if (item.inCompendium || item.pack) {
+    if (!user || !item.pack) return false;
 
     const pack = game.packs?.get(item.pack);
 
@@ -59,10 +60,6 @@ export const discoverItemDefinitions = async (): Promise<Item[]> => {
     result.push(item);
   };
 
-  for (const item of game.items?.contents ?? []) {
-    add(item);
-  }
-
   const packs = (game.packs?.contents ?? []).filter(
     (pack) => pack.documentName === "Item" && pack.testUserPermission(user, "OBSERVER")
   );
@@ -70,20 +67,21 @@ export const discoverItemDefinitions = async (): Promise<Item[]> => {
   const loaded = await Promise.all(
     packs.map(async (pack) => {
       try {
-        return await pack.getDocuments();
+        return { pack, documents: await pack.getDocuments() };
       } catch (error) {
         console.warn(`${SYSTEM_ID} | Unable to read an accessible Item compendium`, error);
-
-        return [];
+        return { pack, documents: [] };
       }
     })
   );
 
-  for (const documents of loaded) {
+  if (game.user !== user) return [];
+  for (const item of game.items?.contents ?? []) add(item);
+  for (const { pack, documents } of loaded) {
     for (const document of documents) {
-      if (document.documentName === "Item") {
-        add(document as Item);
-      }
+      if (document.documentName !== "Item") continue;
+      const item = document as Item;
+      if (item.pack && game.packs?.get(item.pack) === pack) add(item);
     }
   }
 
