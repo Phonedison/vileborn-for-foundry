@@ -4,7 +4,15 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
-## [0.8.0] — Acts and progression (candidate)
+## [0.9.0] — Challenges and GM tools (candidate)
+
+- New Challenge Actor subtype with a GM-only functional sheet: name, category, description, source, progress boxes, six approach difficulty adjustments, round count, setback guidance, special rules, and distinct progress triggers and d12 effect rows. Keep Actor permissions at None for players; no hidden text is published to the chat.
+- GM can launch a character test from a Challenge Actor, adding its approach modifier to the selected base difficulty and manual adjustment. Challenge-specific darkness rolls evaluate a d12 against the configured table instead of adding the generic darkness setback. The existing normal, reaction, ordinary dark and heritage flows remain unchanged.
+- Visible test cards provide GM controls to record successes and setbacks in a Challenge, optionally without advancing progress, and compare two participants’ effective highest results (including ties). A linked challenge roll can only be recorded in that Challenge; ordinary unlinked tests can be assigned explicitly. Re-recording the same message replaces its previous contribution, useful after bond support. The GM adjudicates effects, acknowledges progress triggers and chooses whether overlapping d12 entries apply. No automatic wound or condition is inflicted.
+- Progress records, manual corrections, and rounds persist on the Challenge Actor. Updates share the existing local actor queue. Re-record after bond support, rather than counting the same roll manually. No cross-client transaction, automatic turn order, or automated implementation of every monster rule.
+- 157 automated tests, 327 localization keys, no new dependencies. Full target build and Foundry acceptance remain required.
+
+## [0.8.0] — Acts and progression (homologated locally)
 
 - Persistent individual advancement records for the three acts: one approach die step, one personality, one training and one additional learned heritage Gift per act. Rapid mode allows one improvement per session and at most three of each category. Only GM controls grant advancements; existing manual character editing remains available.
 - GM can advance an individual character and synchronize selected compatible world Maculados to its current stage and session. This is forward-only, preserves individual grants, restores bonds on new acts and resets tracked ability uses on new sessions. Separate Actor updates are not a distributed transaction; retry any failed member after review.
