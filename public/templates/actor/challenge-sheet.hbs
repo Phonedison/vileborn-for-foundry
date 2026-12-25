@@ -1,0 +1,49 @@
+<section class="vileborn-sheet-body" data-challenge>
+  {{#if challengeGM}}
+    <p><strong>{{localize "VILEBORN.Challenge.PrivateHint"}}</strong></p>
+    {{#if challengeEditing}}
+      <label>{{localize "VILEBORN.Fields.Name"}}<input data-field="name" value="{{actor.name}}" required></label>
+      <label>{{localize "VILEBORN.Challenge.Category"}}<input data-field="category" value="{{challengeState.category}}"></label>
+      <label>{{localize "VILEBORN.Challenge.Description"}}<textarea data-field="description" rows="4">{{challengeState.description}}</textarea></label>
+      <label>{{localize "VILEBORN.Challenge.Goal"}}<input data-field="goal" type="number" min="1" max="100" step="1" value="{{challengeState.goal}}"></label>
+      <fieldset><legend>{{localize "VILEBORN.Challenge.Modifiers"}}</legend>
+      {{#each challengeModifiers}}<label>{{localize label}}<input data-field="{{id}}" type="number" step="1" value="{{value}}"></label>{{/each}}</fieldset>
+      <label><input type="checkbox" data-field="darkness" {{#if challengeState.darkness}}checked{{/if}}> {{localize "VILEBORN.Challenge.UseDarkness"}}</label>
+      <label>{{localize "VILEBORN.Challenge.Effects"}}<textarea data-field="effects" rows="4">{{effectText}}</textarea></label><small>{{localize "VILEBORN.Challenge.EffectSyntax"}}</small>
+      <label>{{localize "VILEBORN.Challenge.Triggers"}}<textarea data-field="triggers" rows="4">{{triggerText}}</textarea></label><small>{{localize "VILEBORN.Challenge.TriggerSyntax"}}</small>
+      <label>{{localize "VILEBORN.Challenge.SetbackGuide"}}<textarea data-field="setbackGuide" rows="4">{{challengeState.setbackGuide}}</textarea></label>
+      <label>{{localize "VILEBORN.Challenge.Reference"}}<input data-field="reference" value="{{challengeState.reference}}"></label>
+      <label>{{localize "VILEBORN.Challenge.Special"}}<textarea data-field="specialRules" rows="4">{{challengeState.specialRules}}</textarea></label>
+      <div class="vileborn-inline"><button type="button" data-action="challengeAction" data-operation="save">{{localize "VILEBORN.Challenge.Save"}}</button><button type="button" data-action="challengeAction" data-operation="cancel">{{localize "VILEBORN.Creation.Cancel"}}</button></div>
+    {{else}}
+      <header class="vileborn-header"><img class="vileborn-portrait" src="{{actor.img}}" alt="{{actor.name}}" {{#if challengeEditable}}data-action="editImage" data-edit="img"{{/if}}><div><h2>{{actor.name}}</h2><p>{{challengeState.category}}</p></div></header>
+      <div class="vileborn-challenge-text">{{challengeState.description}}</div>
+      <h3>{{localize "VILEBORN.Challenge.Progress"}}: {{progress}} / {{challengeState.goal}} {{#if complete}} — {{localize "VILEBORN.Challenge.Complete"}}{{/if}}</h3>
+      <ol class="vileborn-challenge-track">{{#each track}}<li class="{{#if filled}}filled{{/if}} {{#if trigger}}trigger{{/if}}">{{number}}</li>{{/each}}</ol>
+      <p>{{localize "VILEBORN.Challenge.Round"}}: {{challengeState.round}}</p>
+      {{#if challengeEditable}}<div class="vileborn-inline">
+        <button type="button" data-action="challengeAction" data-operation="plus">+1</button><button type="button" data-action="challengeAction" data-operation="minus">−1</button>
+        <button type="button" data-action="challengeAction" data-operation="round">{{localize "VILEBORN.Challenge.NextRound"}}</button><button type="button" data-action="challengeAction" data-operation="edit">{{localize "VILEBORN.Challenge.Edit"}}</button>
+      </div>{{/if}}
+      <h3>{{localize "VILEBORN.Challenge.Modifiers"}}</h3>
+      <ul>{{#each challengeModifiers}}<li>{{localize label}}: {{value}}</li>{{/each}}</ul>
+      {{#if challengeEditable}}{{#if challengeCharacters.length}}<fieldset><legend>{{localize "VILEBORN.Challenge.Roll"}}</legend>
+        <label>{{localize "VILEBORN.Challenge.Character"}}<select data-field="character">{{#each challengeCharacters}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+        <label>{{localize "VILEBORN.Fields.Approaches"}}<select data-field="approach">{{#each challengeModifiers}}<option value="{{id}}">{{localize label}}</option>{{/each}}</select></label>
+        <button type="button" data-action="challengeAction" data-operation="roll">{{localize "VILEBORN.Challenge.Roll"}}</button><small>{{localize "VILEBORN.Challenge.RecordHint"}}</small>
+      </fieldset>{{/if}}{{/if}}
+      <h3>{{localize "VILEBORN.Challenge.Triggers"}}</h3>
+      {{#each pending}}<div role="status"><strong>{{localize "VILEBORN.Challenge.Pending"}} #{{at}}: {{text}}</strong>{{#if ../challengeEditable}}<button type="button" data-action="challengeAction" data-operation="ack" data-at="{{at}}">{{localize "VILEBORN.Challenge.Acknowledge"}}</button>{{/if}}</div>{{/each}}
+      <ul>{{#each triggerRows}}<li>{{at}}: {{text}} {{#if acknowledged}}✓{{/if}}</li>{{/each}}</ul>
+      <h3>{{localize "VILEBORN.Challenge.Effects"}}</h3>
+      <ul>{{#each challengeState.effects}}<li>{{at}}{{#unless exact}}+{{/unless}}: {{text}}</li>{{/each}}</ul>
+      <h3>{{localize "VILEBORN.Challenge.SetbackGuide"}}</h3><div class="vileborn-challenge-text">{{challengeState.setbackGuide}}</div>
+      <p>{{localize "VILEBORN.Challenge.Reference"}}: {{challengeState.reference}}</p>
+      <h3>{{localize "VILEBORN.Challenge.Special"}}</h3><div class="vileborn-challenge-text">{{challengeState.specialRules}}</div>
+      <h3>{{localize "VILEBORN.Challenge.History"}}</h3>
+      <ul>{{#each contributionRows}}<li><code>{{messageId}}</code> · {{localize "VILEBORN.Roll.Successes"}}: {{successes}} · {{localize "VILEBORN.Roll.TotalSetbacks"}}: {{setbacks}} · d12: {{darkness}} {{#unless counts}}— {{localize "VILEBORN.Challenge.NoProgress"}}{{/unless}}
+        {{#if effects.length}}<ul>{{#each effects}}<li>{{at}}{{#unless exact}}+{{/unless}}: {{text}}</li>{{/each}}</ul>{{/if}}
+        {{#if ../challengeEditable}}<button type="button" data-action="challengeAction" data-operation="remove" data-message-id="{{messageId}}">{{localize "VILEBORN.Challenge.RemoveRecord"}}</button>{{/if}}</li>{{/each}}</ul>
+    {{/if}}
+  {{else}}<p>{{localize "VILEBORN.Error.Permission"}}</p>{{/if}}
+</section>

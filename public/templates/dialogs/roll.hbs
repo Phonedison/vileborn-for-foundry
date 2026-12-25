@@ -22,6 +22,7 @@
   </label>
   {{#if resourceNotes.length}}<p><strong>{{localize "VILEBORN.Social.Resources"}}</strong></p>
   <ul>{{#each resourceNotes}}<li>{{name}} — {{details}}</li>{{/each}}</ul><small>{{localize "VILEBORN.Social.ResourceHint"}}</small>{{/if}}
+  {{#if challenge}}<p>{{localize "VILEBORN.Challenge.Modifier"}}: <strong>{{challenge.modifier}}</strong></p>{{/if}}
   <label>{{localize "VILEBORN.Roll.DifficultyAdjustment"}}<input type="number" name="difficultyAdjustment" value="0"
       step="1" required /></label>
   <label>
@@ -43,6 +44,8 @@
   {{#if heritage}}
   <p>{{localize "VILEBORN.Power.HeritageMarks"}}: <strong>{{nextHeritageMarks}}/3</strong> — {{localize "VILEBORN.Roll.Intensity"}}: {{heritageThreshold}}+</p>
   <small>{{localize "VILEBORN.Power.ExploreHint"}}</small>
+  {{else if challenge.tableDarkness}}
+  <p>{{localize "VILEBORN.Challenge.TableDarkness"}}</p>
   {{else if dark}}
   <label>{{localize "VILEBORN.Roll.Intensity"}}<select name="darkness">
       {{#each thresholds}}

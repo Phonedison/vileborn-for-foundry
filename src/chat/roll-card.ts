@@ -1,3 +1,5 @@
+import { challengeProgress, compareOpposition, contributionFromRoll } from "../rules/challenges.ts";
+import { commitChallengeAction } from "../services/challenge-service.ts";
 import { chooseKeep } from "../applications/keep-dialog.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_ID, SYSTEM_PATH } from "../config/system.ts";
@@ -28,6 +30,7 @@ interface RollCardData {
   plan: RollPlan;
   outcome: Outcome;
   original: number[];
+  challengeUuid?: string;
   bondHistory?: { supporter: string; index: number; before: number; after: number }[];
 }
 
@@ -68,7 +71,8 @@ const renderCard = (data: RollCardData): Promise<string> => {
 export const publishRoll = async (
   actor: VilebornActor,
   execution: RollExecution<SerializedRoll>,
-  mode: MessageMode
+  mode: MessageMode,
+  challengeUuid?: string,
 ): Promise<void> => {
   const messageMode = parseMessageMode(mode);
   const data: RollCardData = {
@@ -78,6 +82,7 @@ export const publishRoll = async (
     plan: execution.plan,
     outcome: execution.outcome,
     original: execution.original,
+    ...(challengeUuid ? { challengeUuid } : {}),
   };
 
   const content = await renderCard(data);
@@ -227,6 +232,81 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
   }
 };
 
+const challengeBusy = new Set<string>();
+const selectTarget = async (title: string, hint: string, label: string, choices: { id: string; name: string }[], record = false): Promise<{ id: string; counts: boolean } | null> => {
+  const content = await foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/dialogs/challenge-target.hbs`, { hint, label, choices, record });
+  const result: unknown = await foundry.applications.api.DialogV2.wait({
+    window: { title: game.i18n.localize(title) }, content, modal: true, rejectClose: false,
+    buttons: [
+      { action: "confirm", label: game.i18n.localize("VILEBORN.Power.Confirm"), default: true,
+        callback: async (_event: PointerEvent | SubmitEvent, button: HTMLButtonElement) => button.form ? new FormData(button.form) : null },
+      { action: "cancel", label: game.i18n.localize("VILEBORN.Creation.Cancel"), callback: async () => null },
+    ],
+  });
+  if (!(result instanceof FormData)) return null;
+  const id = result.get("choice");
+  return typeof id === "string" && choices.some((c) => c.id === id) ? { id, counts: result.get("counts") === "on" } : null;
+};
+
+const recordChallenge = async (message: foundry.documents.ChatMessage): Promise<void> => {
+  const uuid = message.uuid;
+  if (!uuid || !isGM() || !message.isContentVisible || challengeBusy.has(uuid)) return;
+  challengeBusy.add(uuid);
+  try {
+    const data = readRollCard(message);
+    if (!data || data.plan.kind === "reaction") return;
+    const expected = JSON.stringify(data);
+    const candidates = (game.actors?.contents ?? []).flatMap((actor) => {
+      if (!(actor instanceof VilebornActor) || actor.type !== "challenge" || !actor.isOwner || !actor.id ||
+          (data.challengeUuid && data.challengeUuid !== actor.uuid)) return [];
+      const s = actor.challengeState;
+      return [{ actor, id: actor.id, name: `${actor.name ?? ""} (${challengeProgress(s)}/${s.goal})`, expected: JSON.stringify(s) }];
+    });
+    if (!candidates.length) { notify.warn("VILEBORN.Challenge.NoTargets"); return; }
+    const selection = await selectTarget("VILEBORN.Challenge.Record", "VILEBORN.Challenge.RecordHint", "VILEBORN.Challenge.Title", candidates.map(({id, name}) => ({id, name})), true);
+    if (!selection) return;
+    const candidate = candidates.find((c) => c.id === selection.id);
+    if (!candidate || !isGM() || !message.isContentVisible || JSON.stringify(readRollCard(message)) !== expected)
+      throw new Error("VILEBORN.Challenge.Changed");
+    await commitChallengeAction(candidate.actor, { type: "record", entry: contributionFromRoll(uuid, data.plan.kind, data.outcome, data.plan.challengeTable === true, selection.counts) }, isGM, candidate.expected);
+    notify.info("VILEBORN.Challenge.Recorded");
+    await candidate.actor.sheet?.render(true);
+  } catch (error) {
+    const key = error instanceof Error ? error.message : "";
+    if (key.startsWith("VILEBORN.Challenge.") || key === "VILEBORN.Error.Permission") notify.warn(key);
+    else { console.error("vileborn | Challenge record failed", error); notify.error("VILEBORN.Error.Update"); }
+  } finally { challengeBusy.delete(uuid); }
+};
+
+const compareCard = async (message: foundry.documents.ChatMessage): Promise<void> => {
+  if (!isGM() || !message.isContentVisible) return;
+  try {
+    const data = readRollCard(message);
+    if (!data || data.plan.kind === "reaction") return;
+    const expected = JSON.stringify(data);
+    const candidates = (game.messages?.contents ?? []).flatMap((other) => {
+      if (!other.id || other.id === message.id || !other.isContentVisible) return [];
+      const roll = readRollCard(other);
+      if (!roll || roll.actorUuid === data.actorUuid || roll.plan.kind === "reaction") return [];
+      return [{ other, roll, id: other.id, name: `${roll.actorName} — ${roll.plan.objective || game.i18n.localize(KIND_LABELS[roll.plan.kind])} (${roll.outcome.kept.adjusted})` }];
+    });
+    if (!candidates.length) { notify.warn("VILEBORN.Challenge.NoOpposition"); return; }
+    const selection = await selectTarget("VILEBORN.Challenge.Opposition", "VILEBORN.Challenge.OppositionHint", "VILEBORN.Challenge.Opposition", candidates.map(({id, name}) => ({id, name})));
+    if (!selection) return;
+    const candidate = candidates.find((c) => c.id === selection.id);
+    if (!candidate || !isGM() || !message.isContentVisible || !candidate.other.isContentVisible ||
+      JSON.stringify(readRollCard(message)) !== expected || JSON.stringify(readRollCard(candidate.other)) !== JSON.stringify(candidate.roll))
+      throw new Error("VILEBORN.Challenge.Changed");
+    const result = compareOpposition(data.outcome, candidate.roll.outcome);
+    const content = await foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/dialogs/opposition-result.hbs`, {
+      contenders: [data.actorName, candidate.roll.actorName].map((name, i) => ({ name, value: result.values[i], winner: result.winners.includes(i) })),
+      tie: result.winners.length === 2,
+    });
+    await foundry.applications.api.DialogV2.wait({ window: { title: game.i18n.localize("VILEBORN.Challenge.Opposition") }, content, modal: true, rejectClose: false,
+      buttons: [{ action: "ok", label: game.i18n.localize("VILEBORN.Power.Confirm"), default: true, callback: async () => null }] });
+  } catch (error) { console.error("vileborn | Opposition failed", error); notify.warn("VILEBORN.Challenge.Changed"); }
+};
+
 export const registerRollCardHook = (): void => {
   Hooks.on("renderChatMessageHTML", (message: unknown, html: unknown): void => {
     if (!(message instanceof foundry.documents.ChatMessage) || !(html instanceof HTMLElement)) {
@@ -253,6 +333,15 @@ export const registerRollCardHook = (): void => {
         void useBondOnCard(message);
       });
       container.append(button);
+      if (data.plan.kind !== "reaction") {
+        for (const [key, action] of [["VILEBORN.Challenge.Record", recordChallenge], ["VILEBORN.Challenge.Opposition", compareCard]] as const) {
+          const control = document.createElement("button");
+          control.type = "button";
+          control.textContent = game.i18n.localize(key);
+          control.addEventListener("click", () => { void action(message); });
+          container.append(control);
+        }
+      }
     };
 
     if (existingCard) attachSupport(existingCard);

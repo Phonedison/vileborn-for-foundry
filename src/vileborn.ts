@@ -1,3 +1,5 @@
+import { VilebornChallengeData } from "./data/challenge-data.ts";
+import { VilebornChallengeSheet } from "./sheets/challenge-sheet.ts";
 import { registerRollCardHook } from "./chat/roll-card.ts";
 import { ACTOR_TYPES, ITEM_TYPES, SYSTEM_ID } from "./config/system.ts";
 import { VilebornCharacterData } from "./data/character-data.ts";
@@ -17,6 +19,7 @@ Hooks.once("init", () => {
   console.info(`${SYSTEM_ID} | Initializing system`);
   CONFIG.Actor.documentClass = VilebornActor;
   CONFIG.Actor.dataModels[ACTOR_TYPES.character] = VilebornCharacterData;
+  CONFIG.Actor.dataModels[ACTOR_TYPES.challenge] = VilebornChallengeData;
 
   CONFIG.Item.documentClass = VilebornItem;
   for (const type of Object.values(ITEM_TYPES)) CONFIG.Item.dataModels[type] = VilebornItemData;
@@ -30,6 +33,10 @@ Hooks.once("init", () => {
     types: [ACTOR_TYPES.character],
     makeDefault: true,
     label: "VILEBORN.Actor.character",
+  });
+
+  foundry.documents.collections.Actors.registerSheet(SYSTEM_ID, VilebornChallengeSheet, {
+    types: [ACTOR_TYPES.challenge], makeDefault: true, label: "VILEBORN.Challenge.Title",
   });
 
   foundry.documents.collections.Items.registerSheet(SYSTEM_ID, VilebornItemSheet, {

@@ -1,0 +1,5 @@
+<section>
+  <p>{{localize "VILEBORN.Challenge.OppositionHint"}}</p>
+  <ul>{{#each contenders}}<li>{{name}}: <strong>{{value}}</strong> {{#if winner}}— {{localize "VILEBORN.Challenge.Winner"}}{{/if}}</li>{{/each}}</ul>
+  {{#if tie}}<p>{{localize "VILEBORN.Challenge.Tie"}}</p>{{/if}}
+</section>

@@ -1,0 +1,5 @@
+<section>
+  <p>{{localize hint}}</p>
+  <label>{{localize label}}<select name="choice">{{#each choices}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+  {{#if record}}<label><input type="checkbox" name="counts" checked>{{localize "VILEBORN.Challenge.CountSuccesses"}}</label>{{/if}}
+</section>

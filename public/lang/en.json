@@ -1,7 +1,8 @@
 {
   "TYPES": {
     "Actor": {
-      "character": "Vileborn"
+      "character": "Vileborn",
+      "challenge": "Challenge"
     },
     "Item": {
       "origin": "Origin",
@@ -11,6 +12,49 @@
     }
   },
   "VILEBORN": {
+    "Challenge": {
+      "Title": "Challenge",
+      "PrivateHint": "GM only. Keep this Actor’s ownership set to None for players to protect challenge details.",
+      "Category": "Type / category",
+      "Description": "Description",
+      "Goal": "Required successes",
+      "Progress": "Progress track",
+      "Complete": "Goal reached",
+      "Modifiers": "Difficulty modifiers by approach",
+      "Modifier": "Additional challenge difficulty modifier",
+      "UseDarkness": "Use a custom darkness die effect table",
+      "Effects": "Darkness die effects",
+      "EffectSyntax": "One row per line: 8+: effect (minimum), or 12: effect (exact). Use distinct numbers. The GM decides how overlapping effects apply.",
+      "Triggers": "Progress triggers",
+      "TriggerSyntax": "One row per line: 3: effect. Use a distinct progress box from 1 to the goal.",
+      "Special": "Special rules",
+      "SetbackGuide": "Setback guidance",
+      "Reference": "Source reference",
+      "Save": "Save challenge",
+      "Edit": "Edit definition",
+      "Round": "Round",
+      "NextRound": "Next round",
+      "Roll": "Roll against challenge",
+      "Character": "Vileborn character",
+      "Record": "Record in challenge",
+      "RecordHint": "Choose the correct challenge after all bond support and dice choices. Record again to replace that roll’s previous entry, not add it twice. Only useful actions count toward progress.",
+      "Pending": "Trigger reached — resolve now",
+      "Acknowledge": "Mark resolved",
+      "History": "Recorded rolls",
+      "RemoveRecord": "Remove record",
+      "Invalid": "Invalid challenge fields or action. Check goal, rows, modifiers and current progress.",
+      "Changed": "Challenge or roll changed. Open again and retry.",
+      "NoTargets": "Create a Challenge Actor first.",
+      "Recorded": "Challenge roll recorded. Review pending triggers and darkness effects.",
+      "TableDarkness": "Consult the challenge darkness table. No generic darkness setback is added.",
+      "Opposition": "Compare confrontation rolls",
+      "OppositionHint": "Select the other participant’s test. Compare highest effective results; the GM adjudicates wounds or conditions.",
+      "NoOpposition": "No other visible test from a different character is available.",
+      "Winner": "Winner",
+      "Tie": "Tie: both participants can cause a wound or condition.",
+      "CountSuccesses": "Count successes toward progress",
+      "NoProgress": "Not counted toward progress"
+    },
     "Progression": {
       "SyncGroup": "Synchronize group",
       "NoGroupTargets": "No compatible characters need synchronization.",

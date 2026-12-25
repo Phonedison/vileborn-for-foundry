@@ -104,8 +104,10 @@ export const openRollDialog = async (
   actor: VilebornActor,
   approach: Approach,
   kind: RollKind,
-  purpose?: "heritage" | "impulse"
+  purpose?: "heritage" | "impulse",
+  challenge?: { uuid: string; modifier: number; tableDarkness: boolean; isCurrent: () => boolean }
 ): Promise<void> => {
+  if (challenge && (game.user?.isGM !== true || purpose || kind === "reaction" || !challenge.isCurrent())) return;
   if (!actor.isOwner) {
     notify.error("VILEBORN.Error.Permission");
     return;
@@ -153,6 +155,7 @@ export const openRollDialog = async (
       approachLabel: APPROACH_LABELS[approach],
       faces: state.approaches[approach],
       reaction,
+      challenge: challenge ? { modifier: challenge.modifier, tableDarkness: challenge.tableDarkness } : undefined,
       resourceNotes: reaction ? [] : state.social.resources,
       dark,
       heritage,
@@ -216,6 +219,7 @@ export const openRollDialog = async (
     let mode: MessageMode;
 
     try {
+      if (challenge?.tableDarkness) data.darkness = "6";
       if (exploration) data.darkness = String(exploration.threshold);
       if (impulseTarget !== null) data.difficulty = String(impulseTarget);
 
@@ -225,6 +229,12 @@ export const openRollDialog = async (
         ...(impulse ? { impulse: true } : {}),
       };
 
+      if (challenge) {
+        if (game.user?.isGM !== true) throw new Error("VILEBORN.Error.Permission");
+        const difficulty = request.difficulty + challenge.modifier;
+        if (!Number.isSafeInteger(difficulty)) throw new Error("Invalid challenge difficulty");
+        request = { ...request, difficulty, ...(challenge.tableDarkness ? { challengeTable: true } : {}) };
+      }
       mode = parseMessageMode(data.messageMode);
     } catch {
       notify.error("VILEBORN.Error.InvalidRollInput");
@@ -240,6 +250,8 @@ export const openRollDialog = async (
       notify.warn("VILEBORN.State.OutOfPlay");
       return;
     }
+
+    if (challenge && (game.user?.isGM !== true || !challenge.isCurrent())) throw new Error("VILEBORN.Challenge.Changed");
 
     if (requiresGMReroll(mode, game.user?.isGM === true, request)) {
       notify.warn("VILEBORN.Roll.BlindRerollNotice");
@@ -282,7 +294,8 @@ export const openRollDialog = async (
       return;
     }
 
-    await publishRoll(actor, execution, mode);
+    if (challenge && (game.user?.isGM !== true || !challenge.isCurrent())) throw new Error("VILEBORN.Challenge.Changed");
+    await publishRoll(actor, execution, mode, challenge?.uuid);
   } catch (error: unknown) {
     const key = error instanceof Error ? error.message : "";
     if (markSpent) {
@@ -290,6 +303,7 @@ export const openRollDialog = async (
       notify.warn("VILEBORN.Power.ExplorationSpent");
     } else if (
       key.startsWith("VILEBORN.Power.") ||
+      key === "VILEBORN.Challenge.Changed" ||
       key === "VILEBORN.State.OutOfPlay" ||
       key === "VILEBORN.Error.Permission"
     ) {

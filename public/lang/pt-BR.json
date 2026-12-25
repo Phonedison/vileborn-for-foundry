@@ -1,7 +1,8 @@
 {
   "TYPES": {
     "Actor": {
-      "character": "Maculado"
+      "character": "Maculado",
+      "challenge": "Desafio"
     },
     "Item": {
       "origin": "Origem",
@@ -11,6 +12,49 @@
     }
   },
   "VILEBORN": {
+    "Challenge": {
+      "Title": "Desafio",
+      "PrivateHint": "Apenas para a Escuridão. Mantenha a propriedade deste Actor como Nenhuma para os jogadores, protegendo os detalhes do desafio.",
+      "Category": "Tipo / categoria",
+      "Description": "Descrição",
+      "Goal": "Sucessos necessários",
+      "Progress": "Trilha de progresso",
+      "Complete": "Meta atingida",
+      "Modifiers": "Modificadores de dificuldade por abordagem",
+      "Modifier": "Modificador adicional de dificuldade do desafio",
+      "UseDarkness": "Usar tabela própria de efeitos do dado da Escuridão",
+      "Effects": "Efeitos do dado da Escuridão",
+      "EffectSyntax": "Uma linha por efeito: 8+: efeito (mínimo) ou 12: efeito (exato). Use números distintos. A Escuridão decide como aplicar efeitos sobrepostos.",
+      "Triggers": "Gatilhos de progresso",
+      "TriggerSyntax": "Uma linha por gatilho: 3: efeito. Use uma caixa distinta entre 1 e a meta.",
+      "Special": "Regras especiais",
+      "SetbackGuide": "Guias de reveses",
+      "Reference": "Referência bibliográfica",
+      "Save": "Salvar desafio",
+      "Edit": "Editar definição",
+      "Round": "Rodada",
+      "NextRound": "Próxima rodada",
+      "Roll": "Rolar contra desafio",
+      "Character": "Maculado",
+      "Record": "Registrar no desafio",
+      "RecordHint": "Escolha o desafio correto após todos os apoios por Vínculos e escolhas de dados. Registre novamente para substituir o lançamento anterior, sem duplicá-lo. Apenas ações úteis contam para o progresso.",
+      "Pending": "Gatilho atingido — resolver agora",
+      "Acknowledge": "Marcar como resolvido",
+      "History": "Rolagens registradas",
+      "RemoveRecord": "Remover registro",
+      "Invalid": "Campos ou ação de desafio inválidos. Confira meta, linhas, modificadores e progresso atual.",
+      "Changed": "O desafio ou a rolagem mudou. Abra novamente e tente outra vez.",
+      "NoTargets": "Crie primeiro um Actor do tipo Desafio.",
+      "Recorded": "Rolagem registrada no desafio. Confira gatilhos pendentes e efeitos da Escuridão.",
+      "TableDarkness": "Consulte a tabela de Escuridão do desafio. Nenhum revés sombrio genérico é adicionado.",
+      "Opposition": "Comparar rolagens de confronto",
+      "OppositionHint": "Selecione o teste do outro participante. Compare os maiores resultados efetivos; a Escuridão adjudica feridas ou condições.",
+      "NoOpposition": "Não há outro teste visível de um personagem diferente.",
+      "Winner": "Vencedor",
+      "Tie": "Empate: ambos os participantes podem causar uma ferida ou condição.",
+      "CountSuccesses": "Contabilizar sucessos no progresso",
+      "NoProgress": "Não contabilizado no progresso"
+    },
     "Progression": {
       "SyncGroup": "Sincronizar grupo",
       "NoGroupTargets": "Nenhum Maculado compatível precisa de sincronização.",
