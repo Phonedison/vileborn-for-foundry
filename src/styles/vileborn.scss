@@ -1,4 +1,3 @@
-// Functional layout only. Art direction follows in Phase 09.
 .vileborn.sheet.actor {
   .window-content {
     overflow: auto;
@@ -57,7 +56,7 @@
 
   .vileborn-condition.marked,
   .vileborn-out {
-    border-inline-start: 4px solid #b84b59;
+    border-inline-start: 4px solid var(--vileborn-state-alert, var(--color-level-error, currentColor));
   }
 
   .vileborn-out {
@@ -315,9 +314,30 @@
 }
 
 .vileborn-challenge-track {
-  display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0;
-  li { border: 1px solid var(--color-border-light-tertiary, #888); padding: .35rem; min-width: 2rem; text-align: center; }
-  li.filled { background: #555; color: white; }
-  li.trigger { border: 2px solid #a52b3e; }
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  list-style: none;
+  padding: 0;
+
+  li {
+    border: 1px solid var(--color-border-light-tertiary, #888);
+    padding: .35rem;
+    min-width: 2rem;
+    text-align: center;
+  }
+
+  li.filled {
+    background: var(--vileborn-track-fill, #555);
+    color: var(--vileborn-track-text, #fff);
+  }
+
+  li.trigger {
+    border: 2px dashed var(--vileborn-state-alert, currentColor);
+  }
 }
-.vileborn-challenge-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.vileborn-challenge-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
