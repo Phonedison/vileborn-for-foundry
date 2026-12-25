@@ -83,7 +83,7 @@ const fromPack = (p: ReturnType<typeof pack>, id: string, slug: string, extra: R
 
 test("system manifest requires no modules and ships no editorial catalog or installer", () => {
   const manifest = readJson("public/system.json");
-  assert.equal(manifest.version, "0.12.0");
+  assert.equal(manifest.version, "1.0.0");
   assert.deepEqual(manifest.packs ?? [], []);
   assert.deepEqual(manifest.relationships?.requires ?? [], []);
   assert.equal(existsSync(new URL("content/core/catalog.json", root)), false);
