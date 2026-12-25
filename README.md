@@ -1,4 +1,4 @@
-# Vileborn — Phase 09 / Challenges and GM Tools (0.9.0 candidate)
+# Vileborn — Phase 10 / Core compendia and Egas (0.10.0 candidate)
 
 Unofficial private system for Foundry VTT v14. This is the development source tree, not a compiled Foundry package.
 
@@ -29,7 +29,7 @@ Open an owned Maculado sheet. Choose Test, Reaction or Dark test under an approa
 ## Origin and dark heritage integration
 
 1. Create world Items of types Origin, Dark Heritage, Ability and Gift. Give each a stable, language-neutral slug. In the Origin list the ability slug and on the Ability set the origin slug; do the equivalent for Heritage and Gift. Set exactly two distinct approach improvements for each background and an impulse for the Heritage. Personality and training options are suggestions; custom traits are allowed.
-2. Open a new Maculado, scroll to **Origin and dark heritage**, and copy the four world Items to the Actor. The copy control requires ownership of both documents; the GM can copy Items for players. Import compendium definitions into the world first for this workflow.
+2. Open a new Maculado, scroll to **Origin and dark heritage**, and copy the four world Items to the Actor. The copy control requires Actor ownership and either source ownership or observer access to a tagged public core catalog Item. Import compendium definitions into the world first; the catalog installer can publish these copies automatically.
 3. Choose a matching power, enter one personality and one training trait, and apply each background once. Two die steps per background are added to existing approaches; an overlap from d6 reaches d10 after both. The actor receives the new traits, selected power record and heritage impulse. Roll dialogs already read the updated approaches and traits.
 4. Close and reopen the sheet or refresh to verify that records persist. Open embedded Items to consult them. Removing unapplied copies does not touch the originals; applied Items cannot be removed from this interface. Editing or externally deleting a source does not replay or reverse benefits.
 
@@ -83,3 +83,7 @@ Acceptance checklist: verify a new and existing actor, world copy permissions, c
 5. Open the Challenge to see the progress track, reached triggers, and matching table entries for recorded custom darkness rolls. Apply narrative effects manually, then mark each trigger resolved. All matching threshold rows are displayed, highest first; the GM determines how overlapping rows apply. Table rows displayed for past records use the current definition; keep it stable during the encounter. Manual +1/−1 and record removal support adjudication and corrections. Already resolved triggers are not automatically undone by corrections. Advance the round manually; turn order remains flexible.
 6. For a confrontation between Maculados, roll both participants' tests and choose **Compare confrontation rolls** on one visible card. Select the other participant's test. The GM sees the highest effective results and any tie. Apply wounds or conditions with the existing character controls; no automatic damage is inflicted.
 7. The local queue prevents same-client overlapping updates; concurrent GM clients are not a distributed transaction. The structured chat data retains the challenge Actor UUID for linked rolls, not its description or effects. World Actors only are supported for this tool. Test in a backup world before promoting the candidate.
+
+## Core Book catalog and Egas (0.10.0)
+
+The bundled Brazilian Portuguese catalog contains 7 origins, 7 dark heritages, 28 abilities, 63 gifts, 24 challenges and 6 setting reference journals. The source is the supplied Core Book v1.0 (August 2025). The GM selects the local `content/core/catalog.json` file in an explicit installation dialog; it is not copied to the public build. Pack labels and installer messages support EN and PT-BR; the actual book-derived content is PT-BR, not an official English translation. See `docs/content/core-catalog.md` for installation, provenance, privacy and validation.
