@@ -159,3 +159,21 @@ test("creation refuses stale preview, lost source access and non-owner actor", a
   assert.equal(docs.length, 0);
   assert.equal(denied.docs.length, 0);
 });
+
+test("creation rejects changed selected artwork or narrative source data after preview", async () => {
+  const { actor, source, docs } = fakeActor();
+  const expected = JSON.stringify(previewCreation(actor, source, choice));
+  const changed = source.map((item, index) =>
+    index === 0
+      ? ({
+          ...item,
+          toObject: () => ({ ...item.toObject(), img: "changed.webp" }),
+        } as unknown as Item)
+      : item
+  );
+  await assert.rejects(
+    completeCreation(actor, () => changed, choice, expected),
+    /Changed/
+  );
+  assert.equal(docs.length, 0);
+});
