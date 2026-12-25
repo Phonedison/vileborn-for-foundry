@@ -43,13 +43,13 @@ const item = (id: string, slug: string, extra: Record<string, unknown> = {}): It
   } as unknown as Item;
 };
 
-const pack = (name: string, options: { visible?: boolean; permitted?: boolean; kind?: string } = {}) => {
+const pack = (name: string, options: { permitted?: boolean; kind?: string } = {}) => {
   let reads = 0;
   const documents: Item[] = [];
   return {
+    collection: `test.${name}`,
     documentName: options.kind ?? "Item",
     title: name,
-    visible: options.visible ?? true,
     permitted: options.permitted ?? true,
     documents,
     get reads() {
@@ -65,10 +65,15 @@ const pack = (name: string, options: { visible?: boolean; permitted?: boolean; k
   };
 };
 
+const packCollection = (...packs: ReturnType<typeof pack>[]) => ({
+  contents: packs,
+  get: (id: string) => packs.find((p) => p.collection === id),
+});
+
 const fromPack = (p: ReturnType<typeof pack>, id: string, slug: string, extra: Record<string, unknown> = {}) => {
   const doc = item(id, slug, {
-    compendium: p,
-    uuid: `Compendium.test.${p.title}.Item.${id}`,
+    pack: p.collection,
+    uuid: `Compendium.${p.collection}.Item.${id}`,
     isOwner: false,
     ...extra,
   });
@@ -117,7 +122,7 @@ test("generic world sharing requires Observer access and preserves existing cata
 
 test("discovery works in a module-free world with only manually created definitions", async () => {
   const world = [item("a", "custom-a"), item("b", "custom-b")];
-  await withGame({ user: {}, items: { contents: world }, packs: { contents: [] }, modules: new Map() }, async () => {
+  await withGame({ user: {}, items: { contents: world }, packs: packCollection(), modules: new Map() }, async () => {
     assert.deepEqual(await discoverItemDefinitions(), world);
     assert.deepEqual(world.map(itemSourceId), ["a", "b"]);
   });
@@ -125,7 +130,7 @@ test("discovery works in a module-free world with only manually created definiti
 
 test("discovery skips private packs, private documents and non-Item packs; world copies take precedence", async () => {
   const publicPack = pack("public");
-  const hidden = pack("hidden", { visible: false });
+  const hidden = pack("hidden", { permitted: false });
   const denied = pack("denied", { permitted: false });
   const actorPack = pack("actors", { kind: "Actor" });
   const world = item("a", "same");
@@ -135,14 +140,15 @@ test("discovery skips private packs, private documents and non-Item packs; world
   const inaccessible = fromPack(hidden, "d", "hidden", { isOwner: true });
   fromPack(denied, "e", "denied");
   await withGame(
-    { user: {}, items: { contents: [world] }, packs: { contents: [publicPack, hidden, denied, actorPack] } },
+    { user: {}, items: { contents: [world] }, packs: packCollection(publicPack, hidden, denied, actorPack) },
     async () => {
       assert.deepEqual(await discoverItemDefinitions(), [world, good]);
       assert.equal(publicPack.reads, 1);
       assert.equal(hidden.reads + denied.reads + actorPack.reads, 0);
       assert.equal(canUseItemDefinition(inaccessible), false);
       publicPack.permitted = false;
-      assert.equal(canUseItemDefinition(good), false);
+      const orphan = item("orphan", "missing-pack", { pack: "test.missing", isOwner: true });
+      assert.equal(canUseItemDefinition(orphan), false);
       assert.deepEqual(await discoverItemDefinitions(), [world]);
     }
   );
@@ -153,9 +159,10 @@ test("compendium source IDs are distinct even when document IDs collide across p
     second = pack("two");
   const a = fromPack(first, "sameId", "first");
   const b = fromPack(second, "sameId", "second");
-  await withGame({ user: {}, items: { contents: [] }, packs: { contents: [first, second] } }, async () => {
+  await withGame({ user: {}, items: { contents: [] }, packs: packCollection(first, second) }, async () => {
     assert.deepEqual(await discoverItemDefinitions(), [a, b]);
-    assert.notEqual(itemSourceId(a), itemSourceId(b));
+    assert.equal(itemSourceId(a), "Compendium.test.one.Item.sameId");
+    assert.equal(itemSourceId(b), "Compendium.test.two.Item.sameId");
   });
 });
 
@@ -167,7 +174,7 @@ test("a failed accessible pack cannot prevent using locally authored world defin
       throw new Error("simulated failure");
     },
   };
-  await withGame({ user: {}, items: { contents: [good] }, packs: { contents: [broken] } }, async () => {
+  await withGame({ user: {}, items: { contents: [good] }, packs: packCollection(broken) }, async () => {
     const warn = console.warn;
     try {
       console.warn = () => {};
@@ -218,7 +225,7 @@ test("creation uses full compendium UUIDs, commits embedded IDs, and rechecks ch
       patch = data;
     },
   } as unknown as VilebornActor;
-  await withGame({ user: {}, items: { contents: [] }, packs: { contents: [p, q] } }, async () => {
+  await withGame({ user: {}, items: { contents: [] }, packs: packCollection(p, q) }, async () => {
     const choice = {
       name: "New",
       distinguishingMark: "",
