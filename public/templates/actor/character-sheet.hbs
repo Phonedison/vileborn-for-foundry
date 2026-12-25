@@ -9,6 +9,38 @@
     "VILEBORN.Creation.Title"}}</button>{{/if}}
   {{#if outOfPlay}}<p class="vileborn-out" role="status">{{localize "VILEBORN.State.OutOfPlay"}}</p>{{else}}<p
     role="status">{{localize "VILEBORN.State.InPlay"}}</p>{{/if}}
+  <section class="vileborn-background-card">
+    <h2>{{localize "VILEBORN.Progression.Title"}}</h2>
+    <p>{{localize progressionModeLabel}} · {{localize "VILEBORN.Progression.Stage"}}: {{progressionData.stage}} · {{localize "VILEBORN.Progression.Session"}}: {{progressionData.session}}</p>
+    <p>{{localize "VILEBORN.Progression.Experience"}}: {{progressionData.stage}} · {{localize "VILEBORN.Progression.DependencyThreshold"}}: {{progressionData.stage}}</p>
+    {{#if progressionGM}}<div class="vileborn-inline">
+      {{#if progressionCanAdvance}}<button type="button" data-action="progressionAction" data-operation="advance">{{localize "VILEBORN.Progression.Advance"}}</button>{{/if}}
+      {{#if progressionCanRapid}}<button type="button" data-action="progressionAction" data-operation="rapid">{{localize "VILEBORN.Progression.Rapid"}}</button>{{/if}}
+      <button type="button" data-action="progressionAction" data-operation="syncGroup">{{localize "VILEBORN.Progression.SyncGroup"}}</button>
+      <button type="button" data-action="progressionAction" data-operation="session">{{localize "VILEBORN.Progression.NewSession"}}</button>
+    </div><small>{{localize "VILEBORN.Progression.SyncHint"}}</small>{{/if}}
+    {{#each progressionGrants}}
+      <div data-progression-group>
+        <strong>{{localize label}}</strong> — {{#if available}}{{localize "VILEBORN.Progression.Available"}}{{else}}{{localize "VILEBORN.Progression.Granted"}}{{/if}}
+        {{#if ../progressionGM}}{{#if ../progressionReady}}{{#if available}}
+          {{#if approach}}<select data-progression-value aria-label="{{localize label}}">{{#each ../progressionApproaches}}<option value="{{id}}">{{localize label}}</option>{{/each}}</select>{{/if}}
+          {{#if gift}}<select data-progression-value aria-label="{{localize label}}">{{#each ../progressionGifts}}<option value="{{id}}">{{name}}</option>{{/each}}</select><small>{{localize "VILEBORN.Progression.GiftHint"}}</small>{{/if}}
+          {{#if text}}<input type="text" data-progression-value aria-label="{{localize label}}">{{/if}}
+          <button type="button" data-action="progressionAction" data-operation="grant" data-kind="{{kind}}">{{localize "VILEBORN.Progression.Grant"}}</button>
+        {{/if}}{{/if}}{{/if}}
+      </div>
+    {{/each}}
+    {{#if progressionHistory.length}}<ul>{{#each progressionHistory}}<li>{{localize "VILEBORN.Progression.Stage"}} {{stage}} / {{localize "VILEBORN.Progression.Session"}} {{session}}: {{localize label}} — {{valueLabel}}</li>{{/each}}</ul>{{/if}}
+    <h3>{{localize "VILEBORN.Progression.Devaneio"}}</h3>
+    <p>{{localize "VILEBORN.Progression.Doses"}}: {{progressionData.doses}} · {{localize "VILEBORN.Progression.Dependency"}}: {{progressionData.dependency}} · {{localize "VILEBORN.Progression.Pending"}}: {{progressionData.pendingHealing}}</p>
+    {{#if progressionGM}}
+      <button type="button" data-action="progressionAction" data-operation="dose">{{localize "VILEBORN.Progression.AddDose"}}</button>
+      {{#if progressionData.doses}}<div data-progression-group><select data-progression-method aria-label="{{localize "VILEBORN.Progression.Devaneio"}}">{{#each progressionMethods}}<option value="{{method}}">{{localize label}} (d{{faces}})</option>{{/each}}</select><button type="button" data-action="progressionAction" data-operation="consume">{{localize "VILEBORN.Progression.Consume"}}</button></div>{{/if}}
+      {{#if progressionData.pendingHealing}}<button type="button" data-action="progressionAction" data-operation="heal">{{localize "VILEBORN.Progression.Heal"}}</button>{{/if}}
+      {{#if progressionData.dependency}}<button type="button" data-action="progressionAction" data-operation="withdrawal">{{localize "VILEBORN.Progression.Withdrawal"}}</button>{{/if}}
+      <small>{{localize "VILEBORN.Progression.DevaneioHint"}}</small>
+    {{/if}}
+  </section>
   <h2>{{localize "VILEBORN.Fields.Approaches"}}</h2>
   <div class="vileborn-approaches">
     {{#each approaches}}

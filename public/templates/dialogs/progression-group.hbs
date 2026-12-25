@@ -1,0 +1,7 @@
+<section>
+  <p>{{localize modeLabel}} · {{localize "VILEBORN.Progression.Stage"}}: {{stage}} · {{localize "VILEBORN.Progression.Session"}}: {{session}}</p>
+  <p>{{localize "VILEBORN.Progression.GroupHint"}}</p>
+  {{#each candidates}}
+  <label><input type="checkbox" name="actor" value="{{uuid}}"> {{name}} ({{localize "VILEBORN.Progression.Stage"}} {{stage}}, {{localize "VILEBORN.Progression.Session"}} {{session}})</label><br>
+  {{/each}}
+</section>
