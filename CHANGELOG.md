@@ -4,6 +4,13 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
+## [0.11.0] — Modular system (candidate)
+
+- Extract the Core Book catalog, installer and associated content tests to independent `vileborn-core` 0.1.0. No required modules or bundled content in the system.
+- Discover permitted world and compendium Item definitions directly, using full compendium UUIDs for selections. World copies take precedence by type/slug. Explicit generic sharing via `flags.vileborn.shareDefinition`; legacy catalog flags remain recognized without migration.
+- Publish versioned `game.system.api` Item discovery and copy contract at ready. Review permission and selected source data again at creation confirmation. Base sheets and default artwork remain in the system.
+- Existing worlds and embedded documents are not deleted or migrated. See modularization notes for local acceptance. Theme and Apocrypha packages are independent future work.
+
 ## [0.10.0] — Core compendia and Egas (candidate)
 
 - Bundled Brazilian Portuguese Core Book catalog: 105 typed Items, 24 Challenge definitions and 6 Egas reference journals; stable identity, reciprocal power references and printed source pages.
