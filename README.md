@@ -1,4 +1,4 @@
-# Vileborn — Phase 11 / Modular system (0.11.1 candidate)
+# Vileborn — Phase 12 / Stabilization (0.12.0 candidate)
 
 Unofficial private system for Foundry VTT v14. This is the development source tree, not a compiled Foundry package.
 
@@ -24,7 +24,7 @@ Copy `dist/` contents to Foundry's user data directory `Data/systems/vileborn/` 
 
 ## How to roll
 
-Open an owned Maculado sheet. Choose Test, Reaction or Dark test under an approach. Agree on the difficulty, relevant traits, manual modifiers and advantage/disadvantage sources with the GM. Press Roll. For test rerolls, select one eligible die. Advantage may be declined; closing a mandatory disadvantage prompt selects the first eligible die. Reactions with advantage/disadvantage keep the high/low die automatically. Results and the original rolls are recorded in ChatMessage, with structured flags for future automation. The dialog defaults to the native V14 message mode (IC maps to public for dice) and supports public, GM, blind and self rolls. Blind tests with effective advantage or disadvantage must be made by the GM, to avoid revealing dice in interactive reroll prompts. Blind rolls are client-evaluated: this is native chat visibility, not protection from developer tools. Consequences are still resolved by the table.
+Open an owned Maculado sheet. Choose Test, Reaction or Dark test under an approach. Agree on the difficulty, relevant traits, manual modifiers and advantage/disadvantage sources with the GM. Press Roll. For test rerolls, select one eligible die. Advantage may be declined; closing a mandatory disadvantage prompt selects the first eligible die. Reactions with advantage/disadvantage keep the high/low die automatically. Results and the original rolls are recorded in ChatMessage, with structured flags for future automation. The dialog defaults to the native V14 message mode (IC maps to public for dice) and supports public, GM, blind and self rolls. Blind tests with effective advantage or disadvantage must be made by the GM, to avoid revealing dice in interactive reroll prompts. Blind rolls are client-evaluated: this is native chat visibility, not protection from developer tools. Card flags are validated for internal consistency, not authenticity; use the GM to execute confidential or disputed rolls, and do not treat a player-authored flag as authoritative evidence. Consequences are still resolved by the table.
 
 ## Origin and dark heritage integration
 
@@ -69,7 +69,7 @@ The GM grants doses and selects the method of administration on the recipient's 
 
 ## Verification
 
-The 0.11.0 source candidate has 166 automated system tests and 327 localization keys per language. Catalog and installer tests now belong to the optional Core Book module. The tests were run with Node.js 22.16.0 type stripping. The target Node.js 24/TypeScript 7/Vite build and live Foundry 14.371 acceptance tests remain required before tagging `v0.11.0`.
+The 0.12.0 candidate has 181 automated system tests and 327 localization keys per language. The system is independent of content and theme modules. Catalog and installer tests belong to the optional Core Book module. See `docs/qa-v0.12.0.md` for the audit scope, remaining limitations and release checklist. The tests were run with Node.js 22.16.0 experimental type stripping; the target Node.js 24/TypeScript 7/Vite build and live Foundry 14.371 acceptance remain required.
 
 Acceptance checklist: verify a new and existing actor, world copy permissions, correct and incorrect power links, overlapping improvements to d10, custom traits, rejected invalid inputs without partial updates, one-time application, persistence after refresh, embedded Item sheets, removal restrictions, EN/PT-BR, GM/owner/observer behavior, and a roll with an upgraded approach. For previous actors with manually granted benefits, do not reapply the new workflow. Check the new gift and ability controls, heritage thresholds and fourth-use rejection, ordinary dark tests, d12 success and natural setback, fixed impulse difficulty, success and failure, explicit yielding, GM-only session reset, cancellation, ownership, chat visibility and refresh persistence. Verify act and session transitions, group synchronization, grant limits, additional learned Gifts, multi-die retention and bond support, rapid mode, dependency thresholds and healing. Individual scripted power effects remain narrative/GM-adjudicated unless explicitly implemented.
 
