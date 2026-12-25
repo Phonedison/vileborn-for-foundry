@@ -195,7 +195,7 @@
     <label>{{localize "VILEBORN.Background.WorldItem"}}
       <select>
         <option value="">{{localize "VILEBORN.Background.Choose"}}</option>
-        {{#each worldItems}}<option value="{{id}}">{{localize typeLabel}}: {{name}} {{#if slug}}({{slug}}){{/if}}
+        {{#each worldItems}}<option value="{{id}}">{{localize typeLabel}}: {{name}} {{#if slug}}({{slug}}){{/if}}{{#if sourceLabel}} — {{sourceLabel}}{{/if}}
         </option>{{/each}}
       </select>
     </label>
