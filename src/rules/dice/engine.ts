@@ -32,6 +32,7 @@ export interface RollPlan extends RollRequest {
   conditionPenalty: number;
   totalModifier: number;
   edge: Edge;
+  keepLimit?: number;
 }
 
 export interface DieResult {
@@ -49,6 +50,7 @@ export interface Reroll {
 export interface Outcome {
   dice: DieResult[];
   kept: DieResult;
+  keptDice?: DieResult[];
   successes: number;
   setbacks: number;
   darknessSetbacks: number;
@@ -107,16 +109,11 @@ export const buildPlan = (state: CharacterState, request: RollRequest): RollPlan
   if (!isApproachDie(faces)) throw new Error("Invalid approach die");
 
   const edge = resolveEdge(request.advantages, request.disadvantages);
-
   const reaction = request.kind === "reaction";
-
   const personality =
     !reaction && request.personality && state.personality.length > 0 && !isFeatureBlocked(state, "personality");
-
   const training = !reaction && request.training && state.training.length > 0 && !isFeatureBlocked(state, "training");
-
   const conditionPenalty = reaction ? 0 : conditionModifier(state, request.approach);
-
   const totalModifier = request.modifier + conditionPenalty;
 
   if (!Number.isSafeInteger(totalModifier) || !Number.isSafeInteger(totalModifier + (request.heritage ? 12 : faces)))
@@ -130,6 +127,7 @@ export const buildPlan = (state: CharacterState, request: RollRequest): RollPlan
     edge,
     conditionPenalty,
     totalModifier,
+    keepLimit: reaction ? 1 : state.progression.stage,
     count: reaction ? (edge === "neutral" ? 1 : 2) : 1 + Number(personality) + Number(training),
   };
 };
@@ -187,37 +185,71 @@ export const resolveRoll = (
     adjusted: natural + plan.totalModifier,
   }));
 
-  const reaction = plan.kind === "reaction";
-
-  const candidates =
-    plan.heritage && darkness !== null
-      ? [...dice, { index: dice.length, natural: darkness, adjusted: darkness + plan.totalModifier }]
-      : dice;
-
-  const kept = candidates.reduce((best, die) =>
-    (reaction && plan.edge === "disadvantage" ? die.adjusted < best.adjusted : die.adjusted > best.adjusted)
-      ? die
-      : best
-  );
-
-  const successes = reaction ? 0 : Number(kept.adjusted >= plan.difficulty);
-
-  const setbacks = reaction ? 0 : Number(kept.adjusted <= plan.difficulty);
-
   const darknessSetbacks = Number(darkness !== null && darkness >= plan.darkness);
 
   return {
     dice,
-    kept,
-    successes,
-    setbacks,
+    ...evaluateKept(plan, dice, darkness, darknessSetbacks),
     darknessSetbacks,
-    totalSetbacks: setbacks + darknessSetbacks,
-    reactionPassed: reaction ? kept.adjusted >= plan.difficulty : null,
     darknessResult: darkness,
     reroll,
   };
 };
+
+export const characterDice = (plan: RollPlan, dice: readonly DieResult[], darkness: number | null): DieResult[] => {
+  const candidates =
+    plan.heritage && darkness !== null
+      ? [...dice, { index: dice.length, natural: darkness, adjusted: darkness + plan.totalModifier }]
+      : [...dice];
+  return candidates.sort((a, b) =>
+    plan.kind === "reaction" && plan.edge === "disadvantage" ? a.adjusted - b.adjusted : b.adjusted - a.adjusted
+  );
+};
+
+export const keepOptions = (plan: RollPlan, dice: readonly DieResult[], darkness: number | null): number[] => {
+  const candidates = characterDice(plan, dice, darkness);
+  const limit = plan.kind === "reaction" ? 1 : Math.min(plan.keepLimit ?? 1, 3);
+  const max = Math.max(1, Math.min(limit, candidates.filter((d) => d.adjusted >= plan.difficulty).length));
+  return Array.from({ length: max }, (_, i) => i + 1);
+};
+
+export const evaluateKept = (
+  plan: RollPlan,
+  dice: readonly DieResult[],
+  darkness: number | null,
+  darknessSetbacks: number,
+  count?: number
+) => {
+  const candidates = characterDice(plan, dice, darkness);
+  const options = keepOptions(plan, dice, darkness);
+  const preferred = Math.max(
+    1,
+    Math.min(options.length, candidates.filter((d) => d.adjusted > plan.difficulty).length)
+  );
+  const selected = count ?? preferred;
+
+  if (!options.includes(selected) || !candidates[0]) throw new Error("Invalid kept dice");
+
+  const keptDice = candidates.slice(0, selected);
+  const kept = candidates[0];
+  const reaction = plan.kind === "reaction";
+  const successes = reaction ? 0 : keptDice.filter((d) => d.adjusted >= plan.difficulty).length;
+  const setbacks = reaction ? 0 : keptDice.filter((d) => d.adjusted <= plan.difficulty).length;
+
+  return {
+    kept,
+    keptDice,
+    successes,
+    setbacks,
+    totalSetbacks: setbacks + darknessSetbacks,
+    reactionPassed: reaction ? kept.adjusted >= plan.difficulty : null,
+  };
+};
+
+export const selectKept = (plan: RollPlan, outcome: Outcome, count: number): Outcome => ({
+  ...outcome,
+  ...evaluateKept(plan, outcome.dice, outcome.darknessResult, outcome.darknessSetbacks, count),
+});
 
 export const compareHighs = (values: readonly number[]): number[] => {
   if (!values.length || !values.every(Number.isSafeInteger)) throw new Error("Invalid opposition results");
