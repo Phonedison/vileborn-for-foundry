@@ -1,0 +1,36 @@
+name: Build release artifact
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check tag version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$VERSION"
+      - run: npm run build
+      - run: npm run release:check
+      - name: Package
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p release
+          (cd dist && zip -q -r "../release/vileborn-v${VERSION}.zip" . -x '*/')
+          cp dist/system.json release/system.json
+          (cd release && sha256sum *.zip system.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vileborn-release
+          path: release/
+          if-no-files-found: error
