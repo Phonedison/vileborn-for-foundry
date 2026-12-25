@@ -83,7 +83,7 @@ const fromPack = (p: ReturnType<typeof pack>, id: string, slug: string, extra: R
 
 test("system manifest requires no modules and ships no editorial catalog or installer", () => {
   const manifest = readJson("public/system.json");
-  assert.equal(manifest.version, "0.11.1");
+  assert.equal(manifest.version, "0.12.0");
   assert.deepEqual(manifest.packs ?? [], []);
   assert.deepEqual(manifest.relationships?.requires ?? [], []);
   assert.equal(existsSync(new URL("content/core/catalog.json", root)), false);
@@ -248,4 +248,36 @@ test("creation uses full compendium UUIDs, commits embedded IDs, and rechecks ch
 test("public API refuses to copy definitions to Challenge Actors", async () => {
   const challenge = { type: "challenge", isOwner: true } as unknown as VilebornActor;
   await assert.rejects(vilebornAPI.items.copyToCharacter(challenge, item("a", "gift")), /InvalidSelection/);
+});
+
+test("discovery rejects orphaned and misattributed compendium Items", async () => {
+  const publicPack = pack("public");
+  const privatePack = pack("private", { permitted: false });
+  const orphan = item("orphan", "orphan", { inCompendium: true, isOwner: true });
+  const privateItem = fromPack(privatePack, "x", "private", { isOwner: true });
+  publicPack.documents.push(orphan, privateItem);
+  await withGame(
+    { user: {}, items: { contents: [orphan] }, packs: packCollection(publicPack, privatePack) },
+    async () => {
+      assert.equal(itemSourceId(orphan), "");
+      assert.equal(canUseItemDefinition(orphan), false);
+      assert.equal(canUseItemDefinition(privateItem), false);
+      assert.deepEqual(await discoverItemDefinitions(), []);
+    }
+  );
+});
+
+test("discovery rechecks permissions after asynchronous pack loading", async () => {
+  const publicPack = pack("public");
+  const doc = fromPack(publicPack, "x", "gift");
+  let permitted = true;
+  const world = item("world", "world", { isOwner: false, getFlag: () => true, testUserPermission: () => permitted });
+  publicPack.getDocuments = async () => {
+    permitted = false;
+    publicPack.permitted = false;
+    return [doc];
+  };
+  await withGame({ user: {}, items: { contents: [world] }, packs: packCollection(publicPack) }, async () => {
+    assert.deepEqual(await discoverItemDefinitions(), []);
+  });
 });

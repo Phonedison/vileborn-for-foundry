@@ -75,7 +75,11 @@ test("creation rejects invalid second background before writing anything", () =>
   assert.deepEqual(state, createCharacterState());
 });
 
-function fakeActor(fail = false, owner = true) {
+const fakeActor = (
+  fail = false,
+  owner = true,
+  afterCreate?: (state: ReturnType<typeof createCharacterState>) => void
+) => {
   const state = createCharacterState();
   const docs: { id: string; type: string }[] = [];
   const writes: Record<string, unknown>[] = [];
@@ -95,6 +99,7 @@ function fakeActor(fail = false, owner = true) {
     async createEmbeddedDocuments(_type: string, values: { type: string }[]) {
       const created = values.map((doc, i) => ({ ...doc, id: `embedded-${i}` }));
       docs.push(...created);
+      afterCreate?.(state);
       return created;
     },
     async deleteEmbeddedDocuments(_type: string, ids: string[]) {
@@ -111,7 +116,7 @@ function fakeActor(fail = false, owner = true) {
     },
   } as unknown as VilebornActor;
   return { actor, source, state, docs, writes };
-}
+};
 
 test("creation commits one actor update with actual embedded IDs and rejects repeat", async () => {
   const { actor, source, state, docs, writes } = fakeActor();
@@ -176,4 +181,52 @@ test("creation rejects changed selected artwork or narrative source data after p
     /Changed/
   );
   assert.equal(docs.length, 0);
+});
+
+test("creation checks Actor ownership again after asynchronous source discovery", async () => {
+  const { actor, source, docs, writes } = fakeActor();
+  const expected = JSON.stringify(previewCreation(actor, source, choice));
+  await assert.rejects(
+    completeCreation(
+      actor,
+      async () => {
+        Object.defineProperty(actor, "isOwner", { value: false });
+        return source;
+      },
+      choice,
+      expected
+    ),
+    /Permission/
+  );
+  assert.equal(docs.length, 0);
+  assert.equal(writes.length, 0);
+});
+
+test("creation does not overwrite state changed during embedded creation", async () => {
+  const { actor, source, state, docs, writes } = fakeActor(false, true, (state) => {
+    state.progression.session = 2;
+  });
+  const expected = JSON.stringify(previewCreation(actor, source, choice));
+  await assert.rejects(
+    completeCreation(actor, () => source, choice, expected),
+    /Changed/
+  );
+  assert.equal(docs.length, 0);
+  assert.equal(writes.length, 0);
+  assert.equal(state.progression.session, 2);
+});
+
+test("creation compensates copies when a selected source loses access during creation", async () => {
+  let selected: Item[] = [];
+  const { actor, source, docs, writes } = fakeActor(false, true, () => {
+    Object.defineProperty(selected[0]!, "isOwner", { value: false });
+  });
+  selected = source;
+  const expected = JSON.stringify(previewCreation(actor, source, choice));
+  await assert.rejects(
+    completeCreation(actor, () => source, choice, expected),
+    /InvalidSelection/
+  );
+  assert.equal(docs.length, 0);
+  assert.equal(writes.length, 0);
 });
