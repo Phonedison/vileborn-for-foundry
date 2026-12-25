@@ -20,7 +20,7 @@
       "Blocked": "Esta ação está bloqueada por uma condição ou o personagem está fora de jogo.",
       "Changed": "O estado ou a rolagem mudou. Reabra e revise a ação.",
       "Confirm": "Confirme a ação e sua justificativa narrativa com a Escuridão.",
-      "BondHint": "Vínculos começam em 4. A Escuridão aplica o apoio no cartão visível da rolagem e restaura os vínculos no próximo ato.",
+      "BondHint": "Vínculos começam em 4. Para apoiar A, outro Maculado B precisa ter um vínculo desmarcado com A. A Escuridão seleciona Apoiar com um vínculo no cartão visível de A; o valor substitui um dado comum inferior, sem nova rolagem. Restaure os vínculos no próximo ato.",
       "Marked": "Marcado",
       "Target": "Outro Maculado",
       "AddBond": "Adicionar vínculo",
@@ -39,7 +39,7 @@
       "Details": "Descrição / circunstâncias de utilização",
       "Support": "Apoiar com um vínculo",
       "BondConfirm": "Com a concordância de quem apoia, escolha um dado comum para melhorar. Confirme antes de a mesa prosseguir; o vínculo será marcado. O dado da Escuridão não pode ser alterado.",
-      "NoSupport": "Nenhum vínculo disponível pode melhorar esta rolagem.",
+      "NoSupport": "Nenhum vínculo pode melhorar esta rolagem. Confira se outro Maculado do mundo tem um vínculo desmarcado com quem rolou, está em jogo, sem Raiva, e o valor do vínculo supera um dado comum.",
       "ChatFailed": "O vínculo foi marcado, mas o cartão da rolagem não pôde ser atualizado. Revise o resultado com a Escuridão; não repita automaticamente."
     },
     "Power": {

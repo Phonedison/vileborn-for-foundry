@@ -20,7 +20,7 @@
       "Blocked": "This action is blocked by a condition or the character is out of play.",
       "Changed": "The state or roll changed. Reopen and review the action.",
       "Confirm": "Confirm the action and its narrative justification with the GM.",
-      "BondHint": "Bonds start at 4. The GM applies support to a visible roll card and restores bonds at the next act.",
+      "BondHint": "Bonds start at 4. To support A, another character B must have an unmarked bond directed toward A. The GM selects Support with a bond on A’s visible roll card; the bond replaces a lower ordinary die, without rerolling. Restore bonds at the next act.",
       "Marked": "Marked",
       "Target": "Other Vileborn",
       "AddBond": "Add bond",
@@ -39,7 +39,7 @@
       "Details": "Description / applicable circumstances",
       "Support": "Support with a bond",
       "BondConfirm": "With the supporter’s agreement, choose an ordinary die to improve. Confirm before the table proceeds; the bond will be marked. The darkness die cannot be changed.",
-      "NoSupport": "No eligible unmarked bond can improve this roll.",
+      "NoSupport": "No eligible bond can improve this roll. Check another world character has an unmarked bond toward the rolling character, is in play and not Angry, and its strength exceeds an ordinary die result.",
       "ChatFailed": "The bond was spent but the roll card could not be updated. Review the result with the GM; do not retry automatically."
     },
     "Power": {
