@@ -3,7 +3,7 @@ import test from "node:test";
 import type { VilebornActor } from "../src/documents/actor.ts";
 import { createCharacterState } from "../src/rules/character.ts";
 import { buildPlan, resolveRoll, type RollRequest } from "../src/rules/dice/engine.ts";
-import { applyBondToOutcome, planSocialAction, type SocialAction } from "../src/rules/social.ts";
+import { applyBondToOutcome, bondSupportDice, planSocialAction, type SocialAction } from "../src/rules/social.ts";
 import { commitSocialAction } from "../src/services/social-service.ts";
 
 const target = "Actor.companion";
@@ -199,4 +199,28 @@ test("social service persists motivation and wound together and rejects stale or
     commitSocialAction(typed, { type: "resetBonds" }, () => true),
     /Permission/
   );
+});
+
+test("bond choices are directional and require another available supporter", () => {
+  const outcome = resolveRoll(buildPlan(createCharacterState(), request), [2]);
+  const supporter = bonded();
+  assert.deepEqual(bondSupportDice(supporter, "Actor.helper", target, outcome), [{ index: 0, before: 2, strength: 4 }]);
+  assert.deepEqual(bondSupportDice(supporter, target, "Actor.helper", outcome), []);
+  assert.deepEqual(bondSupportDice(supporter, target, target, outcome), []);
+  assert.deepEqual(bondSupportDice(createCharacterState(), "Actor.helper", target, outcome), []);
+  assert.deepEqual(bondSupportDice(planSocialAction(supporter, spend, true), "Actor.helper", target, outcome), []);
+  supporter.conditions.anger = true;
+  assert.deepEqual(bondSupportDice(supporter, "Actor.helper", target, outcome), []);
+  supporter.conditions.anger = false;
+  supporter.outOfPlay = true;
+  assert.deepEqual(bondSupportDice(supporter, "Actor.helper", target, outcome), []);
+});
+
+test("bond choices are recalculated from current strength and never include the darkness die", () => {
+  const plan = buildPlan(createCharacterState(), { ...request, kind: "dark" });
+  const outcome = resolveRoll(plan, [4], 1);
+  const supporter = bonded();
+  assert.deepEqual(bondSupportDice(supporter, "Actor.helper", target, outcome), []);
+  const stronger = planSocialAction(supporter, { type: "changeBond", targetUuid: target, delta: 1 }, true);
+  assert.deepEqual(bondSupportDice(stronger, "Actor.helper", target, outcome), [{ index: 0, before: 4, strength: 5 }]);
 });
