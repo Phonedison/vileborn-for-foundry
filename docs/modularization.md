@@ -7,7 +7,7 @@
 - `vileborn-theme` (módulo futuro): identidade visual Codex Crepuscular, CSS/arte decorativa e variantes de interface. Sem alterações das regras ou dos documentos.
 - `vileborn-apocrypha` (módulo futuro): campanha, cenas, mapas, encontros, criaturas e diários; dependerá do sistema, não do tema. A meta é que também possa ser utilizado sem o Livro Básico instalado.
 
-Os emblemas padrão em `public/assets/` permanecem no sistema para não quebrar referências de documentos existentes. `docs/design/` permanece como documentação de referência até o módulo visual ser implementado. As artes específicas do conteúdo serão propriedade dos módulos correspondentes, não uma dependência do núcleo.
+Desde a v0.11.1, os emblemas artísticos e `docs/design/` pertencem ao pacote visual. Os caminhos antigos em `public/assets/` servem apenas pictogramas neutros de compatibilidade, sem dependência do módulo ou migração de documentos. As artes específicas do conteúdo serão propriedade dos módulos correspondentes, não uma dependência do núcleo. Consulte `docs/visual-boundary.md`.
 
 ## Contrato público v1
 
