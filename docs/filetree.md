@@ -1,148 +1,175 @@
-vileborn-foundry/
-│
-├── docs/
-│ ├── architecture.md
-│ ├── roadmap.md
-│ ├── rules-reference.md
-│ ├── glossary.md
-│ ├── art-direction.md
-│ └── decisions/
-│
-├── public/
-│ ├── system.json
-│ │
-│ ├── lang/
-│ │ ├── en.json
-│ │ └── pt-BR.json
-│ │
-│ ├── assets/
-│ │ ├── fonts/
-│ │ ├── icons/
-│ │ │ ├── approaches/
-│ │ │ ├── conditions/
-│ │ │ ├── origins/
-│ │ │ ├── heritages/
-│ │ │ └── resources/
-│ │ ├── illustrations/
-│ │ ├── textures/
-│ │ └── ui/
-│ │
-│ ├── templates/
-│ │ ├── actor/
-│ │ │ ├── character-sheet.hbs
-│ │ │ ├── challenge-sheet.hbs
-│ │ │ ├── npc-sheet.hbs
-│ │ │ └── parts/
-│ │ ├── item/
-│ │ ├── dialogs/
-│ │ ├── chat/
-│ │ ├── applications/
-│ │ └── components/
-│ │
-│ └── packs/
-│
-├── content/
-│ ├── core/
-│ │ ├── origins/
-│ │ ├── heritages/
-│ │ ├── abilities/
-│ │ ├── gifts/
-│ │ ├── resources/
-│ │ └── challenges/
-│ └── localization/
-│
-├── src/
-│ ├── @types/
-│ │ ├── global.d.ts
-│ │ └── foundry.d.ts
-│ │
-│ ├── config/
-│ │ ├── system.ts
-│ │ ├── approaches.ts
-│ │ ├── conditions.ts
-│ │ └── difficulties.ts
-│ │
-│ ├── data/
-│ │ ├── character-data.ts
-│ │ ├── challenge-data.ts
-│ │ ├── npc-data.ts
-│ │ ├── items/
-│ │ └── fields/
-│ │
-│ ├── documents/
-│ │ ├── actor.ts
-│ │ ├── item.ts
-│ │ └── chat-message.ts
-│ │
-│ ├── rules/
-│ │ ├── dice/
-│ │ │ ├── pool.ts
-│ │ │ ├── test.ts
-│ │ │ ├── reaction.ts
-│ │ │ ├── dark-test.ts
-│ │ │ └── modifiers.ts
-│ │ ├── conditions/
-│ │ ├── wounds/
-│ │ ├── heritage/
-│ │ ├── bonds/
-│ │ ├── motivations/
-│ │ ├── resources/
-│ │ ├── challenges/
-│ │ └── progression/
-│ │
-│ ├── services/
-│ │ ├── roll-service.ts
-│ │ ├── character-service.ts
-│ │ ├── challenge-service.ts
-│ │ ├── campaign-service.ts
-│ │ └── effect-service.ts
-│ │
-│ ├── sheets/
-│ │ ├── character-sheet.ts
-│ │ ├── challenge-sheet.ts
-│ │ ├── npc-sheet.ts
-│ │ └── item/
-│ │
-│ ├── applications/
-│ │ ├── character-creator.ts
-│ │ ├── roll-dialog.ts
-│ │ ├── darkness-dashboard.ts
-│ │ └── campaign-tracker.ts
-│ │
-│ ├── chat/
-│ ├── hooks/
-│ ├── settings/
-│ ├── migrations/
-│ ├── utils/
-│ │ ├── i18n.ts
-│ │ ├── permissions.ts
-│ │ └── logger.ts
-│ │
-│ ├── styles/
-│ │ ├── vileborn.scss
-│ │ ├── abstracts/
-│ │ ├── base/
-│ │ ├── components/
-│ │ ├── sheets/
-│ │ ├── chat/
-│ │ └── themes/
-│ │
-│ └── vileborn.ts
-│
-├── tests/
-│ ├── unit/
-│ ├── integration/
-│ └── fixtures/
-│
-├── scripts/
-│ ├── build-packs.mjs
-│ ├── validate-i18n.mjs
-│ └── deploy.mjs
-│
-├── .gitignore
-├── .env.example
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-├── vite.config.ts
-└── vitest.config.ts
+# File Tree: vileborn-foundry
+
+**Generated:** 24/12/2026, 10:59:12
+**Root Path:** `e:\foundry-vtt\vileborn-foundry`
+
+```
+├── 📁 artwork
+│   └── 📁 masters
+│       └── 📁 categories
+│           ├── 🖼️ ability.png
+│           ├── 🖼️ gift.png
+│           ├── 🖼️ heritage.png
+│           └── 🖼️ origin.png
+├── 📁 content
+│   ├── 📁 core
+│   │   ├── 📁 abilities
+│   │   ├── 📁 challenges
+│   │   ├── 📁 gifts
+│   │   ├── 📁 heritages
+│   │   ├── 📁 origins
+│   │   └── 📁 resources
+│   └── 📁 localization
+├── 📁 docs
+│   ├── 📁 decisions
+│   │   └── 📝 ADR-001-typescript-module-syntax.md
+│   ├── 📁 design
+│   │   ├── 📝 art-002-export.md
+│   │   ├── 📝 art-003-glyphs.md
+│   │   ├── 📝 art-direction.md
+│   │   ├── ⚙️ asset-catalog.json
+│   │   ├── 📝 asset-roadmap.md
+│   │   ├── 📝 asset-specification.md
+│   │   └── 📝 color-palette.md
+│   └── 📝 filetree.md
+├── 📁 public
+│   ├── 📁 assets
+│   │   ├── 📁 fonts
+│   │   ├── 📁 icons
+│   │   │   ├── 📁 approaches
+│   │   │   ├── 📁 categories
+│   │   │   │   ├── 🖼️ category-ability.svg
+│   │   │   │   ├── 🖼️ category-gift.svg
+│   │   │   │   ├── 🖼️ category-heritage.svg
+│   │   │   │   └── 🖼️ category-origin.svg
+│   │   │   ├── 📁 conditions
+│   │   │   ├── 📁 heritages
+│   │   │   ├── 📁 origins
+│   │   │   └── 📁 resources
+│   │   ├── 📁 illustrations
+│   │   ├── 📁 items
+│   │   │   └── 📁 categories
+│   │   │       ├── 🖼️ ability-thumb.webp
+│   │   │       ├── 🖼️ ability.webp
+│   │   │       ├── 🖼️ gift-thumb.webp
+│   │   │       ├── 🖼️ gift.webp
+│   │   │       ├── 🖼️ heritage-thumb.webp
+│   │   │       ├── 🖼️ heritage.webp
+│   │   │       ├── 🖼️ origin-thumb.webp
+│   │   │       └── 🖼️ origin.webp
+│   │   ├── 📁 textures
+│   │   └── 📁 ui
+│   ├── 📁 lang
+│   │   ├── ⚙️ en.json
+│   │   └── ⚙️ pt-BR.json
+│   ├── 📁 packs
+│   ├── 📁 templates
+│   │   ├── 📁 actor
+│   │   │   ├── 📁 parts
+│   │   │   └── 📄 character-sheet.hbs
+│   │   ├── 📁 applications
+│   │   ├── 📁 chat
+│   │   │   └── 📄 roll.hbs
+│   │   ├── 📁 components
+│   │   ├── 📁 dialogs
+│   │   │   ├── 📄 reroll.hbs
+│   │   │   └── 📄 roll.hbs
+│   │   └── 📁 item
+│   └── ⚙️ system.json
+├── 📁 scripts
+│   └── 📄 validate-i18n.mjs
+├── 📁 src
+│   ├── 📁 @types
+│   │   └── 📄 global.d.ts
+│   ├── 📁 applications
+│   │   └── 📄 roll-dialog.ts
+│   ├── 📁 chat
+│   │   ├── 📄 roll-card.ts
+│   │   └── 📄 visibility.ts
+│   ├── 📁 config
+│   │   ├── 📄 approaches.ts
+│   │   ├── 📄 conditions.ts
+│   │   └── 📄 system.ts
+│   ├── 📁 data
+│   │   ├── 📁 fields
+│   │   │   └── 📄 source-field.ts
+│   │   ├── 📁 items
+│   │   │   ├── 📄 ability-data.ts
+│   │   │   ├── 📄 heritage-data.ts
+│   │   │   ├── 📄 item-data.ts
+│   │   │   └── 📄 origin-data.ts
+│   │   └── 📄 character-data.ts
+│   ├── 📁 documents
+│   │   ├── 📄 actor.ts
+│   │   └── 📄 item.ts
+│   ├── 📁 hooks
+│   ├── 📁 migrations
+│   ├── 📁 rules
+│   │   ├── 📁 abilities
+│   │   │   └── 📄 validation.ts
+│   │   ├── 📁 bonds
+│   │   ├── 📁 challenges
+│   │   ├── 📁 conditions
+│   │   ├── 📁 dice
+│   │   │   ├── 📄 engine.ts
+│   │   │   └── 📄 form.ts
+│   │   ├── 📁 heritage
+│   │   │   └── 📄 validation.ts
+│   │   ├── 📁 items
+│   │   │   └── 📄 validation.ts
+│   │   ├── 📁 motivations
+│   │   ├── 📁 origins
+│   │   │   └── 📄 validation.ts
+│   │   ├── 📁 progression
+│   │   ├── 📁 resources
+│   │   ├── 📁 wounds
+│   │   └── 📄 character.ts
+│   ├── 📁 services
+│   │   ├── 📄 character-service.ts
+│   │   └── 📄 roll-service.ts
+│   ├── 📁 settings
+│   ├── 📁 sheets
+│   │   └── 📄 character-sheet.ts
+│   ├── 📁 styles
+│   │   ├── 📁 abstracts
+│   │   ├── 📁 base
+│   │   ├── 📁 chat
+│   │   ├── 📁 components
+│   │   ├── 📁 sheets
+│   │   ├── 📁 themes
+│   │   └── 🎨 vileborn.scss
+│   ├── 📁 utils
+│   │   ├── 📄 i18n.ts
+│   │   └── 📄 notifications.ts
+│   └── 📄 vileborn.ts
+├── 📁 tests
+│   ├── 📁 fixtures
+│   ├── 📁 integration
+│   ├── 📁 unit
+│   ├── 📄 ability-data.test.ts
+│   ├── 📄 character-service.test.ts
+│   ├── 📄 character.test.ts
+│   ├── 📄 dice-engine.test.ts
+│   ├── 📄 heritage-data.test.ts
+│   ├── 📄 item-assets.test.ts
+│   ├── 📄 item-registration.test.ts
+│   ├── 📄 item-source.test.ts
+│   ├── 📄 origin-data.test.ts
+│   ├── 📄 roll-form.test.ts
+│   ├── 📄 roll-service.test.ts
+│   └── 📄 roll-visibility.test.ts
+├── ⚙️ .gitignore
+├── ⚙️ .nvmrc
+├── ⚙️ .prettierignore
+├── ⚙️ .prettierrc
+├── 📝 CHANGELOG.md
+├── 📝 README.md
+├── ⚙️ package-lock.json
+├── ⚙️ package.json
+├── ⚙️ tsconfig.json
+└── 📄 vite.config.ts
+```
+
+---
+
+_Generated by FileTree Pro Extension_

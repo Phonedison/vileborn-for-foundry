@@ -4,6 +4,66 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
+## [0.8.0] — Acts and progression (candidate)
+
+- Persistent individual advancement records for the three acts: one approach die step, one personality, one training and one additional learned heritage Gift per act. Rapid mode allows one improvement per session and at most three of each category. Only GM controls grant advancements; existing manual character editing remains available.
+- GM can advance an individual character and synchronize selected compatible world Maculados to its current stage and session. This is forward-only, preserves individual grants, restores bonds on new acts and resets tracked ability uses on new sessions. Separate Actor updates are not a distributed transaction; retry any failed member after review.
+- Dom da Experiência increases the maximum retained character dice to two and three. The keep dialog supports choosing the number of highest eligible dice, including equality successes with setbacks. Reactions keep one die, ordinary darkness remains separate, heritage exploration includes its d12, and bond support recalculates the multi-die result. Older cards default to one kept die. Non-GM blind tests in stages 2–3 require GM execution to avoid revealing an interactive choice.
+- Additional Gifts require a matching embedded definition and are recorded independently of the starting Gift. The normal mark/impulse controls apply to all learned Gifts. Learned documents cannot be removed through the normal sheet control.
+- GM-controlled Devaneio doses, dependency rolls (d12/d8/d6, threshold 1/2/3 by stage), immediate injection healing or explicit resolution of delayed healing, and spending dependency points for narrative setbacks. Conditions and out-of-play status are preserved. Mission supply, crafting, timing of delayed healing and narrative consequences remain GM-adjudicated; no automatic mission or turn tracker is introduced.
+- 145 automated tests, 285 localization keys, no new dependencies. Full target build and Foundry acceptance remain required. Existing actors default to stage 1 and empty advancement history; reconcile manually granted historical advancements rather than replaying them.
+
+## [0.7.0] — Bonds, motivations and resources (homologated locally)
+
+- Persistent per-character social state with empty defaults for existing actors; directional bonds begin at 4, are bounded to 4–10, and are restored by the GM at the start of an act.
+- GM-adjudicated bond support on a visible roll card: replace an ordinary adjusted die result only with a higher bond value, preserve the natural roll and darkness die, recompute the outcome, and record the supporter and replacement in the existing chat message. The supporting character's mark is saved first. If the separate chat write fails, reconcile manually rather than retrying automatically.
+- Aspiration marks and heals one ordinary wound; duty marks and removes one condition. Confusion blocks motivation use and anger blocks bond support. Meaningful progress restores motivations with GM approval. Duty assignment, bond growth and exceptional weakening are GM controls.
+- GM-granted durable and consumable resources appear in test dialogs; the GM adjudicates difficulty using existing controls and removes consumables after use. No fixed resource modifier or individual scripted effects are introduced.
+- 130 automated tests, 242 localization keys, no new dependencies. Full target build and live Foundry validation remain required before tagging. Existing roll visibility is preserved; supporting a synthetic token or automating individual power exceptions is deferred. Local mutation queues do not provide distributed transactions.
+
+## [0.6.0] — Powers, marks and impulse (homologated locally)
+
+- Persistent Actor power state: up to three dark heritage marks, marked learned gifts, and used once-per-session abilities. Existing actors receive empty defaults; starting benefits and other actor state are preserved.
+- Separate heritage exploration roll: reserve one mark before rolling, choose natural d12 setback threshold 9/6/3 from the new mark count, and include the adjusted d12 in the character's highest result. The d12 is rolled once; ordinary dark tests are unchanged.
+- Learned starting gift/ability activation with explicit confirmation, authored descriptions and side effects, per-character usage tracking, stale-preview checks and shared client-local mutation queue. Copied but unchosen powers are not learned.
+- Fixed Will reaction difficulty for resisting an impulse (heritage plus gift marks). Failure instructs the table to yield; explicit yielding clears heritage and gift marks without clearing conditions, wounds or ability uses. GM-only per-character session reset clears once-per-session ability uses.
+- Localized confirmation dialogs, character controls and native-visibility chat cards. Arbitrary narrative effects, custom limits, trigger timing and consequences remain table-adjudicated; use the existing condition and roll controls to resolve them.
+- 118 automated tests and 213 localization keys; no new dependencies. Full target TypeScript 7 build and live Foundry acceptance are required before tagging. The mark remains spent if dice or chat fails after reservation; the mutation queue is local, not distributed. Additional learned powers and scripted individual effects are deferred to subsequent progression/content work.
+
+## [0.5.0] — Character creation assistant (homologated locally)
+
+- Three-step assistant for unused characters: identity and backgrounds, matching powers and traits, then review and confirmation.
+- Reuses the background domain rules and client-local mutation queue; copies four owned world Items and records their actual embedded IDs.
+- Validates both backgrounds before mutation, rejects stale previews and repeat creation, and attempts compensating deletion of newly created copies if the actor write fails.
+- English and Brazilian Portuguese interface; no new dependencies or artwork.
+- 104 automated tests and 179 localization keys; local TypeScript 7 build and Foundry V14 acceptance were reported as passed. Copy and Actor update are separate server operations, not a distributed transaction. On a recovery warning inspect the Actor before retrying.
+
+## [0.4.0] — Origins & Dark Heritages (pending local homologation)
+
+### Added
+
+- Four specialized item models: origin, dark heritage, ability and gift, with stable slugs, bibliographic references and category artwork.
+- Functional item sheets with rich text, image selection, specific field editing and English/Brazilian Portuguese labels.
+- Character item library: independent embedded copies, opening and removing unapplied copies.
+- Explicit application of origin and heritage starting benefits: two distinct die steps, one personality, one training, a matching embedded power, and the heritage impulse.
+- Persisted application records to prevent accidental reapplication and protect subsequent advancement from source edits.
+- Shared client-local mutation queue for background operations and ordinary character commands.
+- Localized character integration controls and validation messages.
+
+### Validation
+
+- The previous 84 tests were reproduced on the received source tree; the expanded suite has 98 passing tests in Node.js 22 with type stripping.
+- 167 localization keys per language. Pure background and character domain rules pass strict TypeScript 5.8.3 checking.
+- Full TypeScript 7/Vite build and Foundry 14.371 acceptance tests are required before tagging the release.
+
+### Known limitations
+
+- Apply starting benefits only when they have not already been assigned manually. Existing actors get blank application records; there is no automatic reconciliation or reversal.
+- Source copying through the character sheet requires ownership of the world Item and Actor. The GM can copy definitions for players. Native document operations outside this interface are not intercepted.
+- Application records are snapshots; removing an applied document externally does not remove its benefits. Queues are client-local, not distributed transaction locks.
+- Powers remain descriptive and their activation, marks, progression and automated effects belong to later phases. Authored Item text is stored as entered; the UI is bilingual, but translated compendium content is not bundled in this release.
+- The full Codex Crepuscular identity is deferred until the system is functionally complete.
+
 ## [0.3.1] — Stabilization
 
 ### Added

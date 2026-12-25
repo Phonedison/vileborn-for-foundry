@@ -126,3 +126,190 @@
     padding-inline-start: .3rem;
   }
 }
+
+.vileborn.sheet.item {
+  .window-content {
+    overflow: auto;
+  }
+
+  .vileborn-item-body {
+    display: grid;
+    gap: .75rem;
+    padding: .75rem;
+    min-width: 0;
+  }
+
+  .vileborn-item-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .vileborn-item-image {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  label {
+    display: grid;
+    gap: .25rem;
+    margin-bottom: .4rem;
+  }
+
+  textarea {
+    width: 100%;
+    resize: vertical;
+  }
+
+  .vileborn-item-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+
+  .vileborn-item-header h2 {
+    margin: .25rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vileborn-item-header>div {
+    min-width: 0;
+  }
+
+  .vileborn-item-image {
+    flex: 0 0 64px;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: .5rem;
+  }
+
+  fieldset p,
+  fieldset ul {
+    margin: .25rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vileborn-item-text {
+    white-space: pre-wrap;
+  }
+
+  .vileborn-item-row {
+    display: flex;
+    gap: .35rem;
+    margin-bottom: .35rem;
+    align-items: center;
+  }
+
+  .vileborn-item-row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vileborn-item-row button {
+    flex: 0 0 auto;
+  }
+
+  .vileborn-item-approaches label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .vileborn-description {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  prose-mirror {
+    min-height: 180px;
+  }
+
+  :is(button, input, select, textarea):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.vileborn.sheet.actor {
+  .vileborn-backgrounds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: .5rem;
+  }
+
+  .vileborn-background-card {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+    padding: .5rem;
+    border: 1px solid var(--color-border-light-primary, #888);
+    overflow-wrap: anywhere;
+  }
+
+  [data-background-choice] {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+  }
+
+  .vileborn-embedded-item {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-wrap: wrap;
+
+    img {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+    }
+
+    button:first-of-type {
+      flex: 1;
+      min-width: 5rem;
+    }
+  }
+}
+
+.vileborn-creation {
+  display: grid;
+  gap: 0.5rem;
+
+  label {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  fieldset {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  textarea {
+    min-height: 4rem;
+  }
+}
+
+.vileborn-powers {
+  display: grid;
+  gap: .5rem;
+  min-width: 0;
+
+  .vileborn-inline {
+    flex-wrap: wrap;
+  }
+}
+
+.vileborn-power-effect {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: .5rem;
+}

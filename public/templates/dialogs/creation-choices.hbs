@@ -1,0 +1,14 @@
+<section class="vileborn-creation">
+  {{#each cards}}
+  <fieldset>
+    <legend>{{name}}</legend>
+    <p>{{localize "VILEBORN.Fields.Approaches"}}: {{#each improvements}}{{localize this}} {{/each}}</p>
+    <label>{{localize "VILEBORN.Background.ChosenPower"}}<select name="{{kind}}Power" required>{{#each powers}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+    <label>{{localize "VILEBORN.Fields.Personality"}}<input name="{{kind}}Personality" required list="{{kind}}-personality"></label>
+    <datalist id="{{kind}}-personality">{{#each personalities}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <label>{{localize "VILEBORN.Fields.Training"}}<input name="{{kind}}Training" required list="{{kind}}-training"></label>
+    <datalist id="{{kind}}-training">{{#each trainings}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <small>{{localize "VILEBORN.Background.Suggestions"}}</small>
+  </fieldset>
+  {{/each}}
+</section>

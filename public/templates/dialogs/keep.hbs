@@ -1,0 +1,6 @@
+<div class="vileborn-keep-dialog">
+  <p>{{localize "VILEBORN.Progression.KeepHint"}}</p>
+  {{#each options}}
+  <label><input type="radio" name="count" value="{{count}}" {{#if selected}}checked{{/if}}> {{count}} — {{#each keptDice}}<strong>{{adjusted}}</strong> {{/each}} · {{localize "VILEBORN.Roll.Successes"}}: {{successes}} · {{localize "VILEBORN.Roll.TotalSetbacks"}}: {{totalSetbacks}}</label><br>
+  {{/each}}
+</div>

@@ -1,0 +1,8 @@
+<section class="vileborn-roll-dialog">
+  <p>{{localize "VILEBORN.Social.BondConfirm"}}</p>
+  <label>{{localize "VILEBORN.Social.Support"}}
+    <select name="choice" required>
+      {{#each choices}}<option value="{{value}}">{{name}} — #{{number}}: {{before}} → {{strength}}</option>{{/each}}
+    </select>
+  </label>
+</section>

@@ -1,0 +1,10 @@
+<section class="vileborn-roll-card vileborn-power-card">
+  <h3>{{actorName}} — {{localize title}}</h3>
+  {{#if power}}<h4>{{power.name}}</h4>
+  {{#if power.sideEffect}}<p><strong>{{localize "VILEBORN.ItemSheet.SideEffect"}}:</strong> {{power.sideEffect}}</p>{{/if}}
+  <p>{{localize "VILEBORN.Power.ResolveEffect"}}</p>{{/if}}
+  {{#if yieldImpulse}}<p><strong>{{localize "VILEBORN.ItemSheet.Impulse"}}:</strong> {{impulse}}</p>
+  <p>{{localize "VILEBORN.Power.YieldNarrative"}}</p>{{/if}}
+  <p>{{localize "VILEBORN.Power.HeritageMarks"}}: {{heritageMarks}}/3 · {{localize "VILEBORN.Power.GiftMarks"}}: {{giftMarks}}</p>
+  <p>{{localize "VILEBORN.Power.ImpulseTarget"}}: {{impulseTarget}}</p>
+</section>

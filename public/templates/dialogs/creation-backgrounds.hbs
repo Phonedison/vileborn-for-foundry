@@ -1,0 +1,8 @@
+<section class="vileborn-creation">
+  <p>{{localize "VILEBORN.Creation.Hint"}}</p>
+  <label>{{localize "VILEBORN.Fields.Name"}}<input name="name" value="{{name}}" required></label>
+  <label>{{localize "VILEBORN.Fields.DistinguishingMark"}}<input name="distinguishingMark" value="{{distinguishingMark}}"></label>
+  <label>{{localize "VILEBORN.Fields.PastEvent"}}<textarea name="pastEvent">{{pastEvent}}</textarea></label>
+  <label>{{localize "TYPES.Item.origin"}}<select name="origin" required>{{#each origins}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+  <label>{{localize "TYPES.Item.heritage"}}<select name="heritage" required>{{#each heritages}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+</section>

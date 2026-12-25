@@ -3,7 +3,11 @@
     <strong>{{localize approachLabel}} — d{{faces}}</strong>
   </p>
   <label>{{localize "VILEBORN.Roll.Objective"}}<input type="text" name="objective" /></label>
-  {{#if reaction}}
+  {{#if impulse}}
+  <p>{{localize "VILEBORN.Power.ImpulseTarget"}}: <strong>{{impulseTarget}}</strong></p>
+  <p>{{impulseText}}</p>
+  <small>{{localize "VILEBORN.Power.ResistHint"}}</small>
+  {{else if reaction}}
   <label>{{localize "VILEBORN.Roll.Target"}}
     <input type="number" name="difficulty" value="5" step="1" required />
   </label>
@@ -16,6 +20,8 @@
       {{/each}}
     </select>
   </label>
+  {{#if resourceNotes.length}}<p><strong>{{localize "VILEBORN.Social.Resources"}}</strong></p>
+  <ul>{{#each resourceNotes}}<li>{{name}} — {{details}}</li>{{/each}}</ul><small>{{localize "VILEBORN.Social.ResourceHint"}}</small>{{/if}}
   <label>{{localize "VILEBORN.Roll.DifficultyAdjustment"}}<input type="number" name="difficultyAdjustment" value="0"
       step="1" required /></label>
   <label>
@@ -34,7 +40,10 @@
       required /></label>
   <label>{{localize "VILEBORN.Roll.DisadvantageSources"}}<input type="number" name="disadvantages" value="0" min="0"
       step="1" required /></label>
-  {{#if dark}}
+  {{#if heritage}}
+  <p>{{localize "VILEBORN.Power.HeritageMarks"}}: <strong>{{nextHeritageMarks}}/3</strong> — {{localize "VILEBORN.Roll.Intensity"}}: {{heritageThreshold}}+</p>
+  <small>{{localize "VILEBORN.Power.ExploreHint"}}</small>
+  {{else if dark}}
   <label>{{localize "VILEBORN.Roll.Intensity"}}<select name="darkness">
       {{#each thresholds}}
       <option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}} ({{value}}+)</option>
