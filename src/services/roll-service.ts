@@ -1,9 +1,10 @@
 import type { CharacterState } from "../rules/character.ts";
 import type { Outcome, Reroll, RollPlan, RollRequest } from "../rules/dice/engine.ts";
-import { buildPlan, eligibleRerolls, resolveRoll } from "../rules/dice/engine.ts";
+import { buildPlan, eligibleRerolls, keepOptions, resolveRoll, selectKept } from "../rules/dice/engine.ts";
 
 export interface RollAdapter<T> {
   roll(faces: number, count: number): Promise<{ values: number[]; record: T }>;
+  chooseKeep?(plan: RollPlan, outcome: Outcome, options: readonly number[]): Promise<number | null>;
   chooseReroll(
     plan: RollPlan,
     values: readonly number[],
@@ -62,10 +63,19 @@ export const executeRoll = async <T>(
     }
   }
 
+  let outcome = resolveRoll(plan, initial.values, dark?.values[0] ?? null, reroll);
+
+  const keep = keepOptions(plan, outcome.dice, outcome.darknessResult);
+
+  if (adapter.chooseKeep && keep.length > 1) {
+    const selected = await adapter.chooseKeep(plan, outcome, keep);
+    if (selected !== null) outcome = selectKept(plan, outcome, selected);
+  }
+
   return {
     plan,
     original: [...initial.values],
     records,
-    outcome: resolveRoll(plan, initial.values, dark?.values[0] ?? null, reroll),
+    outcome,
   };
 };
