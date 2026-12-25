@@ -12,6 +12,7 @@ export interface CreationChoice {
 
 export const canCreateCharacter = (state: CharacterState, itemCount: number): boolean =>
   itemCount === 0 &&
+  state.progression.grants.length === 0 &&
   !state.backgrounds.origin.itemId &&
   !state.backgrounds.heritage.itemId &&
   state.powers.heritageMarks === 0 &&
