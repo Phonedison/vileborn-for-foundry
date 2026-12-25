@@ -3,6 +3,7 @@ import type { BackgroundItem } from "./backgrounds.ts";
 import type { CharacterState } from "./character.ts";
 import type { DarkThreshold } from "./dice/engine.ts";
 import { validGiftFrequency } from "./gifts/validation.ts";
+import { learnedGiftIds } from "./progression.ts";
 
 export const MAX_HERITAGE_MARKS = 3;
 export interface PowerState {
@@ -53,8 +54,11 @@ export const planHeritageExploration = (state: CharacterState) => {
   requireActive(state);
   requireHeritage(state);
   validatePowerState(state.powers);
+
   if (state.powers.heritageMarks >= MAX_HERITAGE_MARKS) throw new Error("VILEBORN.Power.HeritageFull");
+
   const powers: PowerState = { ...state.powers, heritageMarks: state.powers.heritageMarks + 1 };
+
   return { powers, threshold: heritageThreshold(powers.heritageMarks) };
 };
 
@@ -77,23 +81,25 @@ export interface PowerInfo {
 export const learnedPowers = (state: CharacterState, items: readonly BackgroundItem[]): PowerInfo[] => {
   validatePowerState(state.powers);
   const learned: PowerInfo[] = [];
-  for (const [background, type] of [
-    ["origin", "ability"],
-    ["heritage", "gift"],
-  ] as const) {
-    const applied = state.backgrounds[background];
-    const item =
-      applied.itemId && applied.powerId
-        ? items.find((entry) => entry.id === applied.powerId && entry.type === type)
-        : undefined;
+  const ids = [
+    { id: state.backgrounds.origin.itemId ? state.backgrounds.origin.powerId : "", type: "ability" as const },
+    ...learnedGiftIds(state).map((id) => ({ id, type: "gift" as const })),
+  ];
+  for (const { id, type } of ids) {
+    const item = id ? items.find((entry) => entry.id === id && entry.type === type) : undefined;
+
     if (!item?.id) continue;
+
     const system = item.system as Record<string, unknown>;
     const text = (value: unknown): string => (typeof value === "string" ? value : "");
+
     const frequency =
       system.frequency && typeof system.frequency === "object" ? (system.frequency as Record<string, unknown>) : {};
     const mode = text(frequency.mode);
+
     const valid = type === "gift" ? validGiftFrequency(mode) : validAbilityFrequency(mode);
     const marked = (type === "gift" ? state.powers.markedGifts : state.powers.usedAbilities).includes(item.id);
+
     learned.push({
       id: item.id,
       type,
@@ -116,12 +122,14 @@ export const planPowerUse = (state: CharacterState, items: readonly BackgroundIt
   const power = learnedPowers(state, items).find((item) => item.id === id);
   if (!power) throw new Error("VILEBORN.Power.NotLearned");
   if (!power.available) throw new Error("VILEBORN.Power.Unavailable");
+
   const powers: PowerState =
     power.type === "gift"
       ? { ...state.powers, markedGifts: [...state.powers.markedGifts, power.id] }
       : power.frequency === "once-per-session"
         ? { ...state.powers, usedAbilities: [...state.powers.usedAbilities, power.id] }
         : state.powers;
+
   return { power, powers };
 };
 
