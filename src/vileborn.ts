@@ -1,3 +1,4 @@
+import { vilebornAPI } from "./api.ts";
 import { VilebornChallengeData } from "./data/challenge-data.ts";
 import { VilebornChallengeSheet } from "./sheets/challenge-sheet.ts";
 import { registerRollCardHook } from "./chat/roll-card.ts";
@@ -44,4 +45,8 @@ Hooks.once("init", () => {
     makeDefault: true,
     label: "VILEBORN.ItemSheet.Label",
   });
+});
+
+Hooks.once("ready", () => {
+  Object.assign(game.system, { api: vilebornAPI });
 });
