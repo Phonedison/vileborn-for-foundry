@@ -24,6 +24,7 @@ export interface RollRequest {
   objective: string;
   heritage?: boolean;
   impulse?: boolean;
+  challengeTable?: boolean;
 }
 
 export interface RollPlan extends RollRequest {
@@ -95,6 +96,9 @@ export const buildPlan = (state: CharacterState, request: RollRequest): RollPlan
   )
     throw new Error("Invalid impulse resistance");
 
+  if (request.challengeTable !== undefined && (typeof request.challengeTable !== "boolean" ||
+      (request.challengeTable && (request.kind !== "dark" || request.heritage || request.impulse))))
+    throw new Error("Invalid challenge darkness");
   if (!DARK_THRESHOLDS.includes(request.darkness)) throw new Error("Invalid darkness threshold");
 
   if (
@@ -185,7 +189,7 @@ export const resolveRoll = (
     adjusted: natural + plan.totalModifier,
   }));
 
-  const darknessSetbacks = Number(darkness !== null && darkness >= plan.darkness);
+  const darknessSetbacks = Number(!plan.challengeTable && darkness !== null && darkness >= plan.darkness);
 
   return {
     dice,

@@ -1,3 +1,5 @@
+import { VilebornChallengeData } from "../data/challenge-data.ts";
+import type { ChallengeState } from "../rules/challenges.ts";
 import type { Approach } from "../config/approaches.ts";
 import type { ConditionId, RestrictedFeature } from "../config/conditions.ts";
 import { ACTOR_TYPES } from "../config/system.ts";
@@ -10,6 +12,12 @@ import {
 } from "../rules/character.ts";
 
 export class VilebornActor extends foundry.documents.Actor {
+  get challengeState(): ChallengeState {
+    if (this.type !== "challenge" || !(this.system instanceof VilebornChallengeData))
+      throw new Error("Vileborn challenge model required");
+    return this.system.toObject() as unknown as ChallengeState;
+  }
+
   get characterData(): VilebornCharacterData {
     if (
       this.type !== ACTOR_TYPES.character ||
