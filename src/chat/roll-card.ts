@@ -2,7 +2,7 @@ import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_ID, SYSTEM_PATH } from "../config/system.ts";
 import { VilebornActor } from "../documents/actor.ts";
 import type { Outcome, RollPlan } from "../rules/dice/engine.ts";
-import { applyBondToOutcome } from "../rules/social.ts";
+import { applyBondToOutcome, bondSupportDice } from "../rules/social.ts";
 import type { RollExecution } from "../services/roll-service.ts";
 import { commitSocialAction } from "../services/social-service.ts";
 import { notify } from "../utils/notifications.ts";
@@ -97,37 +97,43 @@ const bondBusy = new Set<string>();
 const isGM = (): boolean => game.user?.isGM === true;
 const eligibleSupporters = (data: RollCardData) =>
   (game.actors?.contents ?? []).flatMap((actor) => {
-    if (
-      !(actor instanceof VilebornActor) ||
-      actor.type !== "character" ||
-      !actor.isOwner ||
-      actor.uuid === data.actorUuid ||
-      !actor.canAct ||
-      actor.isFeatureBlocked("bonds")
-    )
-      return [];
-    const bond = actor.characterState.social.bonds.find((b) => b.targetUuid === data.actorUuid && !b.marked);
-    if (!bond) return [];
-    return data.outcome.dice
-      .filter((d) => d.adjusted < bond.strength)
-      .map((d) => ({
-        uuid: actor.uuid,
-        name: actor.name,
-        index: d.index,
-        number: d.index + 1,
-        before: d.adjusted,
-        strength: bond.strength,
-        value: JSON.stringify([actor.uuid, d.index, bond.strength]),
-      }));
+    if (!(actor instanceof VilebornActor) || actor.type !== "character" || !actor.isOwner || !actor.uuid) return [];
+    const uuid = actor.uuid;
+    return bondSupportDice(actor.characterState, uuid, data.actorUuid, data.outcome).map((die) => ({
+      uuid,
+      name: actor.name,
+      ...die,
+      number: die.index + 1,
+      value: JSON.stringify([uuid, die.index, die.strength]),
+    }));
   });
 
-const useBondOnCard = async (message: foundry.documents.ChatMessage, data: RollCardData): Promise<void> => {
+const readRollCard = (message: foundry.documents.ChatMessage): RollCardData | null => {
+  const flag: unknown = message.getFlag(SYSTEM_ID, "roll");
+  if (
+    !flag ||
+    typeof flag !== "object" ||
+    !("version" in flag) ||
+    flag.version !== 1 ||
+    !("actorUuid" in flag) ||
+    typeof flag.actorUuid !== "string" ||
+    !("plan" in flag) ||
+    !("outcome" in flag) ||
+    !("original" in flag)
+  )
+    return null;
+  return flag as RollCardData;
+};
+
+const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<void> => {
   const messageUuid = message.uuid;
   if (!messageUuid || !isGM() || !message.isContentVisible || bondBusy.has(messageUuid)) return;
   bondBusy.add(messageUuid);
 
   let spent = false;
   try {
+    const data = readRollCard(message);
+    if (!data) throw new Error("VILEBORN.Social.Changed");
     const expected = JSON.stringify(data);
     if (JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected) throw new Error("VILEBORN.Social.Changed");
     const choices = eligibleSupporters(data);
@@ -145,19 +151,24 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage, data: RollC
           action: "confirm",
           label: game.i18n.localize("VILEBORN.Power.Confirm"),
           default: true,
-          callback: async (_event: PointerEvent | SubmitEvent, button: HTMLButtonElement) =>
-            button.form ? new FormData(button.form).get("choice") : null,
+          callback: async (_event: PointerEvent | SubmitEvent, button: HTMLButtonElement): Promise<FormData> => {
+            if (!button.form) throw new Error("VILEBORN.Social.Invalid");
+            return new FormData(button.form);
+          },
         },
         { action: "cancel", label: game.i18n.localize("VILEBORN.Creation.Cancel"), callback: async () => null },
       ],
     });
 
-    if (typeof result !== "string") return;
+    if (result === null || result === undefined) return;
+    if (!(result instanceof FormData)) throw new Error("VILEBORN.Social.Invalid");
+    const selection = result.get("choice");
+    if (typeof selection !== "string" || !selection) throw new Error("VILEBORN.Social.Invalid");
 
     if (!isGM() || !message.isContentVisible || JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected)
       throw new Error("VILEBORN.Social.Changed");
 
-    const choice = eligibleSupporters(data).find((c) => c.value === result);
+    const choice = eligibleSupporters(data).find((c) => c.value === selection);
     const supporter = game.actors?.contents.find((a) => a.uuid === choice?.uuid);
 
     if (!choice || !(supporter instanceof VilebornActor)) throw new Error("VILEBORN.Social.Changed");
@@ -172,6 +183,8 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage, data: RollC
     };
     const updatedContent = await renderCard(next);
 
+    if (!isGM() || !message.isContentVisible || JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected)
+      throw new Error("VILEBORN.Social.Changed");
     await commitSocialAction(
       supporter,
       { type: "spendBond", targetUuid: data.actorUuid, strength: choice.strength },
@@ -205,38 +218,38 @@ export const registerRollCardHook = (): void => {
 
     if (!message.isContentVisible) return;
 
-    const flag: unknown = message.getFlag(SYSTEM_ID, "roll");
+    const data = readRollCard(message);
+    if (!data) return;
 
-    if (
-      !flag ||
-      typeof flag !== "object" ||
-      !("version" in flag) ||
-      flag.version !== 1 ||
-      !("plan" in flag) ||
-      !("outcome" in flag) ||
-      !("original" in flag)
-    ) {
-      return;
-    }
+    const target = html.matches(".message-content") ? html : html.querySelector<HTMLElement>(".message-content");
+    const existingCard = html.matches(".vileborn-roll-card")
+      ? html
+      : html.querySelector<HTMLElement>(".vileborn-roll-card");
+    const attachSupport = (container: HTMLElement): void => {
+      if (!isGM() || !message.isContentVisible || !message.uuid || container.querySelector("[data-vileborn-bond]"))
+        return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.vilebornBond = "true";
+      button.textContent = game.i18n.localize("VILEBORN.Social.Support");
+      button.addEventListener("click", () => {
+        void useBondOnCard(message);
+      });
+      container.append(button);
+    };
 
-    const target = html.querySelector<HTMLElement>(".message-content");
-
+    // The native hook is synchronous. Attach immediately when the stored card is present.
+    // Do not hide the action based on eligibility at render time: actors can change later.
+    if (existingCard) attachSupport(existingCard);
     if (!target) return;
-
-    void renderCard(flag as RollCardData)
+    // Preserve per-client localization and support core roll layouts without custom content.
+    void renderCard(data)
       .then((content) => {
-        if (message.isContentVisible) {
-          target.innerHTML = content;
-          if (isGM() && eligibleSupporters(flag as RollCardData).length) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = game.i18n.localize("VILEBORN.Social.Support");
-            button.addEventListener("click", () => {
-              void useBondOnCard(message, flag as RollCardData);
-            });
-            target.append(button);
-          }
-        }
+        if (!message.isContentVisible) return;
+        const current = readRollCard(message);
+        if (!current || JSON.stringify(current) !== JSON.stringify(data)) return;
+        target.innerHTML = content;
+        attachSupport(target);
       })
       .catch((error: unknown) => {
         console.error("vileborn | Roll card rendering failed", error);
