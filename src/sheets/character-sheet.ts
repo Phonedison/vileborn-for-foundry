@@ -34,6 +34,7 @@ import {
 import type { SocialAction } from "../rules/social.ts";
 import { applyBackground, copyCharacterItem, removeCharacterItem } from "../services/background-service.ts";
 import { updateCharacter } from "../services/character-service.ts";
+import { canUseItemDefinition } from "../services/item-source.ts";
 import type { PowerAction } from "../services/power-service.ts";
 import { commitProgression } from "../services/progression-service.ts";
 import { commitSocialAction } from "../services/social-service.ts";
@@ -88,7 +89,11 @@ export class VilebornCharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const worldItems = editable
       ? (game.items?.contents ?? [])
           .filter(
-            (item) => !!item.id && !!getItemDefaultImage(item.type) && item.isOwner && !duplicateItem(embedded, item)
+            (item) =>
+              !!item.id &&
+              !!getItemDefaultImage(item.type) &&
+              canUseItemDefinition(item) &&
+              !duplicateItem(embedded, item)
           )
           .map((item) => ({ id: item.id, name: item.name, slug: itemSlug(item), typeLabel: `TYPES.Item.${item.type}` }))
       : [];
