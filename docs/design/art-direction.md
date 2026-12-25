@@ -1,4 +1,4 @@
-# Codex Crepuscular — Direção artística
+# Direção artística
 
 Status: direção aprovada; revisão 1.0 · ART-001 · 2026-12-23
 
