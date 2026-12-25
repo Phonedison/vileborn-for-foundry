@@ -16,12 +16,11 @@ Disponível após o hook nativo `ready` em `game.system.api` (objeto somente lei
 ```js
 const api = game.system.api;
 const sources = await api.items.discover();
-const id = api.items.sourceId(sources[0]); // se houver uma definição
-// Selecione uma definição visível e um Actor character de sua propriedade:
+const id = api.items.sourceId(sources[0]);
 await api.items.copyToCharacter(actor, source);
 ```
 
-- `items.discover(): Promise<Item[]>`: somente tipos suportados, sem Items incorporados. Items de mundo acessíveis primeiro; duplicatas por tipo/slug (ou nome se não houver slug) são suprimidas. Consulta os compêndios de Item visíveis e com acesso Observador ou superior. Uma falha em um compêndio não bloqueia definições disponíveis de outras fontes.
+- `items.discover(): Promise<Item[]>`: somente tipos suportados, sem Items incorporados. Items de mundo acessíveis primeiro; duplicatas por tipo/slug (ou nome se não houver slug) são suprimidas. Consulta os compêndios de Item com acesso Observador ou superior, conforme permissões nativas. Uma falha em um compêndio não bloqueia definições disponíveis de outras fontes.
 - `items.canUse(item): boolean`: verifica se uma definição pode ser utilizada. Items do mundo requerem propriedade ou compartilhamento explícito + Observador. Compêndios requerem permissão tanto do pack quanto do documento.
 - `items.sourceId(item): string`: ID de mundo para documentos do mundo; UUID completo para compêndios, evitando colisão de IDs entre packs. Identificador apenas para seleção, não para guardar o poder aprendido.
 - `items.copyToCharacter(actor, item): Promise<void>`: serviço de cópia independente, com fila local, validação de propriedade, tipo e duplicatas. A cópia contém nome, tipo, imagem e dados de sistema; não leva flags, pasta, propriedade ou efeitos da origem.
@@ -32,7 +31,7 @@ A criação de personagem usa as fontes descobertas e revalida as escolhas e o s
 
 ## Extensão visual
 
-Use as classes existentes `.vileborn`, `.sheet`, `.actor.character`, `.actor.challenge`, `.item` e as classes específicas `vileborn-*` nos templates e cards. Use CSS escopado ao sistema e hooks nativos ApplicationV2. Nenhum tema deve sobrescrever permissões, funções de rolagem ou DataModels. Os seletores podem evoluir antes da v1.0.0; a API v1 de Items não oferece substituição de templates ou motor de regras.
+Use as classes existentes `.vileborn`, `.sheet`, `.actor.character`, `.actor.challenge`, `.item` e as classes específicas `vileborn-*` nos templates e cards. Use CSS escopado ao sistema e hooks nativos ApplicationV2. Nenhum tema deve sobrescrever permissões, funções de rolagem ou DataModels. Os seletores de layout não são uma API versionada e podem evoluir; a API v1 de Items não oferece substituição de templates ou motor de regras.
 
 ## Atualização 0.10.0 -> 0.11.0
 
@@ -51,4 +50,4 @@ Use as classes existentes `.vileborn`, `.sheet`, `.actor.character`, `.actor.cha
 - Módulo opcional: ativar, instalar em mundo novo, verificar seis compêndios e 135 documentos, executar novamente (nenhuma duplicação), desativar e testar novamente os personagens. Testar arquivo local selecionado e cancelamento.
 - Conferir API em `game.system.api` após ready, EN/PT-BR e persistência após reiniciar.
 
-A suíte automatizada usa mocks para APIs de Foundry. É necessário homologar as chamadas em Foundry VTT 14.371 e executar a compilação integral com TypeScript 7 antes de marcar o release como aprovado.
+A suíte automatizada usa mocks para APIs de Foundry. Confira as chamadas em Foundry VTT 14.371 e execute a compilação integral com TypeScript 7 antes de publicar um novo pacote. Consulte `release-v1.0.0.md`.
