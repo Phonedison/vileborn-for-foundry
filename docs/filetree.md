@@ -1,6 +1,6 @@
 # File Tree: vileborn-foundry
 
-**Generated:** 24/12/2026, 10:59:12
+**Generated:** 25/12/2026, 14:23:26
 **Root Path:** `e:\foundry-vtt\vileborn-foundry`
 
 ```
@@ -66,15 +66,28 @@
 │   ├── 📁 templates
 │   │   ├── 📁 actor
 │   │   │   ├── 📁 parts
+│   │   │   ├── 📄 challenge-sheet.hbs
 │   │   │   └── 📄 character-sheet.hbs
 │   │   ├── 📁 applications
 │   │   ├── 📁 chat
+│   │   │   ├── 📄 power.hbs
 │   │   │   └── 📄 roll.hbs
 │   │   ├── 📁 components
 │   │   ├── 📁 dialogs
+│   │   │   ├── 📄 bond.hbs
+│   │   │   ├── 📄 challenge-target.hbs
+│   │   │   ├── 📄 creation-backgrounds.hbs
+│   │   │   ├── 📄 creation-choices.hbs
+│   │   │   ├── 📄 creation-review.hbs
+│   │   │   ├── 📄 keep.hbs
+│   │   │   ├── 📄 opposition-result.hbs
+│   │   │   ├── 📄 power.hbs
+│   │   │   ├── 📄 progression-group.hbs
 │   │   │   ├── 📄 reroll.hbs
 │   │   │   └── 📄 roll.hbs
-│   │   └── 📁 item
+│   │   ├── 📁 item
+│   │   └── 📁 items
+│   │       └── 📄 item-sheet.hbs
 │   └── ⚙️ system.json
 ├── 📁 scripts
 │   └── 📄 validate-i18n.mjs
@@ -82,8 +95,13 @@
 │   ├── 📁 @types
 │   │   └── 📄 global.d.ts
 │   ├── 📁 applications
+│   │   ├── 📄 creation-dialog.ts
+│   │   ├── 📄 keep-dialog.ts
+│   │   ├── 📄 power-dialog.ts
+│   │   ├── 📄 progression-group-dialog.ts
 │   │   └── 📄 roll-dialog.ts
 │   ├── 📁 chat
+│   │   ├── 📄 power-card.ts
 │   │   ├── 📄 roll-card.ts
 │   │   └── 📄 visibility.ts
 │   ├── 📁 config
@@ -95,9 +113,11 @@
 │   │   │   └── 📄 source-field.ts
 │   │   ├── 📁 items
 │   │   │   ├── 📄 ability-data.ts
+│   │   │   ├── 📄 gift-data.ts
 │   │   │   ├── 📄 heritage-data.ts
 │   │   │   ├── 📄 item-data.ts
 │   │   │   └── 📄 origin-data.ts
+│   │   ├── 📄 challenge-data.ts
 │   │   └── 📄 character-data.ts
 │   ├── 📁 documents
 │   │   ├── 📄 actor.ts
@@ -113,9 +133,13 @@
 │   │   ├── 📁 dice
 │   │   │   ├── 📄 engine.ts
 │   │   │   └── 📄 form.ts
+│   │   ├── 📁 gifts
+│   │   │   └── 📄 validation.ts
 │   │   ├── 📁 heritage
 │   │   │   └── 📄 validation.ts
 │   │   ├── 📁 items
+│   │   │   ├── 📄 sheet-fields.ts
+│   │   │   ├── 📄 sheet-form.ts
 │   │   │   └── 📄 validation.ts
 │   │   ├── 📁 motivations
 │   │   ├── 📁 origins
@@ -123,12 +147,27 @@
 │   │   ├── 📁 progression
 │   │   ├── 📁 resources
 │   │   ├── 📁 wounds
-│   │   └── 📄 character.ts
+│   │   ├── 📄 backgrounds.ts
+│   │   ├── 📄 challenges.ts
+│   │   ├── 📄 character.ts
+│   │   ├── 📄 creation.ts
+│   │   ├── 📄 powers.ts
+│   │   ├── 📄 progression.ts
+│   │   └── 📄 social.ts
 │   ├── 📁 services
+│   │   ├── 📄 background-service.ts
+│   │   ├── 📄 challenge-service.ts
 │   │   ├── 📄 character-service.ts
-│   │   └── 📄 roll-service.ts
+│   │   ├── 📄 creation-service.ts
+│   │   ├── 📄 power-service.ts
+│   │   ├── 📄 progression-service.ts
+│   │   ├── 📄 roll-service.ts
+│   │   └── 📄 social-service.ts
 │   ├── 📁 settings
 │   ├── 📁 sheets
+│   │   ├── 📁 items
+│   │   │   └── 📄 item-sheet.ts
+│   │   ├── 📄 challenge-sheet.ts
 │   │   └── 📄 character-sheet.ts
 │   ├── 📁 styles
 │   │   ├── 📁 abstracts
@@ -147,17 +186,27 @@
 │   ├── 📁 integration
 │   ├── 📁 unit
 │   ├── 📄 ability-data.test.ts
+│   ├── 📄 background-service.test.ts
+│   ├── 📄 backgrounds.test.ts
+│   ├── 📄 challenges.test.ts
 │   ├── 📄 character-service.test.ts
 │   ├── 📄 character.test.ts
+│   ├── 📄 creation.test.ts
 │   ├── 📄 dice-engine.test.ts
+│   ├── 📄 gift-data.test.ts
 │   ├── 📄 heritage-data.test.ts
 │   ├── 📄 item-assets.test.ts
 │   ├── 📄 item-registration.test.ts
+│   ├── 📄 item-sheet-fields.test.ts
+│   ├── 📄 item-sheet-form.test.ts
 │   ├── 📄 item-source.test.ts
 │   ├── 📄 origin-data.test.ts
+│   ├── 📄 powers.test.ts
+│   ├── 📄 progression.test.ts
 │   ├── 📄 roll-form.test.ts
 │   ├── 📄 roll-service.test.ts
-│   └── 📄 roll-visibility.test.ts
+│   ├── 📄 roll-visibility.test.ts
+│   └── 📄 social.test.ts
 ├── ⚙️ .gitignore
 ├── ⚙️ .nvmrc
 ├── ⚙️ .prettierignore
