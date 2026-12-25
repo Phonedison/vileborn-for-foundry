@@ -4,19 +4,30 @@ import { SYSTEM_PATH } from "../config/system.ts";
 import type { VilebornActor } from "../documents/actor.ts";
 import { backgroundApproaches, matchesPower, traitOptions } from "../rules/backgrounds.ts";
 import { canCreateCharacter, type CreationChoice } from "../rules/creation.ts";
-import { completeCreation, creationSources, previewCreation } from "../services/creation-service.ts";
+import { completeCreation, previewCreation } from "../services/creation-service.ts";
+import { discoverItemDefinitions, itemSourceId } from "../services/item-source.ts";
 import { localize } from "../utils/i18n.ts";
 
 const { DialogV2 } = foundry.applications.api;
+
 const { renderTemplate } = foundry.applications.handlebars;
-const world = () => creationSources(game.items?.contents ?? []);
+
 const title = () => localize("VILEBORN.Creation.Title");
+
 const text = (data: FormData, name: string): string => {
   const value = data.get(name);
   return typeof value === "string" ? value : "";
 };
 
-const options = (items: readonly Item[]) => items.map((item) => ({ id: item.id, name: item.name }));
+const options = (items: readonly Item[]) =>
+  items.map((item) => {
+    const pack = item.pack ? game.packs?.get(item.pack) : undefined;
+
+    return {
+      id: itemSourceId(item),
+      name: pack ? `${item.name} — ${pack.title}` : item.name,
+    };
+  });
 
 const prompt = async (template: string, context: Record<string, unknown>): Promise<FormData | null> => {
   const content = await renderTemplate(`${SYSTEM_PATH}/templates/dialogs/${template}.hbs`, context);
@@ -47,7 +58,7 @@ export const openCreationDialog = async (actor: VilebornActor): Promise<void> =>
   if (!actor.isOwner || !canCreateCharacter(actor.characterState, actor.items.contents.length))
     throw new Error("VILEBORN.Creation.NotFresh");
 
-  const sources = world();
+  const sources = await discoverItemDefinitions();
 
   const backgrounds = (kind: string) =>
     sources.filter((item) => item.type === kind && sources.some((power) => matchesPower(item, power)));
@@ -69,8 +80,8 @@ export const openCreationDialog = async (actor: VilebornActor): Promise<void> =>
 
   if (!selected) return;
 
-  const origin = origins.find((item) => item.id === text(selected, "origin"));
-  const heritage = heritages.find((item) => item.id === text(selected, "heritage"));
+  const origin = origins.find((item) => itemSourceId(item) === text(selected, "origin"));
+  const heritage = heritages.find((item) => itemSourceId(item) === text(selected, "heritage"));
 
   if (!origin?.id || !heritage?.id) throw new Error("VILEBORN.Background.InvalidSelection");
 
@@ -91,20 +102,20 @@ export const openCreationDialog = async (actor: VilebornActor): Promise<void> =>
     distinguishingMark: text(selected, "distinguishingMark"),
     pastEvent: text(selected, "pastEvent"),
     origin: {
-      itemId: origin.id,
+      itemId: itemSourceId(origin),
       powerId: text(details, "originPower"),
       personality: text(details, "originPersonality"),
       training: text(details, "originTraining"),
     },
     heritage: {
-      itemId: heritage.id,
+      itemId: itemSourceId(heritage),
       powerId: text(details, "heritagePower"),
       personality: text(details, "heritagePersonality"),
       training: text(details, "heritageTraining"),
     },
   };
 
-  const plan = previewCreation(actor, world(), choice);
+  const plan = previewCreation(actor, await discoverItemDefinitions(), choice);
 
   const content = await renderTemplate(`${SYSTEM_PATH}/templates/dialogs/creation-review.hbs`, {
     name: plan.name,
@@ -119,5 +130,5 @@ export const openCreationDialog = async (actor: VilebornActor): Promise<void> =>
 
   const confirmed = await DialogV2.confirm({ window: { title: title() }, content, modal: true, rejectClose: false });
 
-  if (confirmed === true) await completeCreation(actor, world, choice, JSON.stringify(plan));
+  if (confirmed === true) await completeCreation(actor, discoverItemDefinitions, choice, JSON.stringify(plan));
 };
