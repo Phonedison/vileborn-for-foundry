@@ -12,20 +12,6 @@
     }
   },
   "VILEBORN": {
-    "Catalog": {
-      "SelectFile": "Instalar catálogo do Livro Básico",
-      "ChooseFile": "Selecione content/core/catalog.json na pasta do projeto de desenvolvimento.",
-      "Import": "Instalar",
-      "Cancel": "Cancelar",
-      "GMOnly": "Somente o mestre pode instalar o catálogo de Vileborn.",
-      "Busy": "A instalação do catálogo já está em execução.",
-      "LoadFailed": "Não foi possível carregar o catálogo incluído no sistema.",
-      "PackConflict": "O compêndio existente possui um tipo de documento incompatível.",
-      "PrivatePack": "Configure o acesso de jogadores, confiáveis e assistentes como Nenhum antes de instalar conteúdo do mestre em:",
-      "Incomplete": "Alguns documentos não foram criados. Revise o resultado e execute o instalador novamente.",
-      "WorldItems": "Itens do mundo",
-      "Installed": "Instalação do catálogo de Vileborn concluída. Consulte o relatório no console."
-    },
     "Challenge": {
       "Title": "Desafio",
       "PrivateHint": "Apenas para a Escuridão. Mantenha a propriedade deste Actor como Nenhuma para os jogadores, protegendo os detalhes do desafio.",
@@ -197,17 +183,17 @@
       "Confirm": "Confirme para copiar os quatro itens e aplicar as duas origens de benefícios. Não há reversão automática.",
       "NotFresh": "A criação exige um personagem não utilizado, com todas as abordagens em d6, sem traços, ferimentos, condições ou itens incorporados.",
       "NameRequired": "Informe o nome do personagem.",
-      "MissingSources": "Crie ou importe uma Origem e uma Herança Sombria de sua propriedade com poderes correspondentes antes de começar.",
+      "MissingSources": "Crie ou disponibilize uma Origem e uma Herança Sombria com poderes correspondentes. Nenhum módulo de conteúdo é obrigatório.",
       "Changed": "O personagem ou as escolhas mudaram. Reabra o assistente e revise as escolhas.",
       "Recovery": "Não foi possível concluir a criação com segurança. Confira o personagem e seus itens antes de tentar novamente; consulte o mestre."
     },
     "Background": {
       "Title": "Origem e herança sombria",
-      "CopyHint": "Copie itens do mundo dos quais você é proprietário (ou peça ao GM). Importe documentos de compêndios para o mundo primeiro. A aplicação de benefícios é uma etapa separada.",
-      "WorldItem": "Item do mundo",
+      "CopyHint": "Copie definições de sua propriedade, Items de compêndios permitidos ou Items do mundo compartilhados pelo GM. Aplicar benefícios é uma etapa separada.",
+      "WorldItem": "Definição de Item",
       "Choose": "Selecione um item",
       "Copy": "Copiar para o Maculado",
-      "NoWorldItems": "Nenhum item adicional do mundo acessível.",
+      "NoWorldItems": "Nenhuma definição adicional de Item acessível.",
       "Applied": "Aplicado",
       "ChosenPower": "Habilidade ou dom escolhido",
       "MissingAppliedItem": "Um item aplicado está ausente. Os benefícios continuam registrados; não os aplique novamente.",

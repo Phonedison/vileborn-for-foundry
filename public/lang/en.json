@@ -12,20 +12,6 @@
     }
   },
   "VILEBORN": {
-    "Catalog": {
-      "SelectFile": "Install Core Book catalog",
-      "ChooseFile": "Select content/core/catalog.json from the development source folder.",
-      "Import": "Install",
-      "Cancel": "Cancel",
-      "GMOnly": "Only the GM can install the Vileborn catalog.",
-      "Busy": "Catalog installation is already running.",
-      "LoadFailed": "Unable to load the bundled catalog.",
-      "PackConflict": "The existing compendium has an incompatible document type.",
-      "PrivatePack": "Set player, trusted and assistant access to None before installing GM content in:",
-      "Incomplete": "Some documents could not be created. Review the result and run the installer again.",
-      "WorldItems": "World items",
-      "Installed": "Vileborn catalog installation complete. See the console report."
-    },
     "Challenge": {
       "Title": "Challenge",
       "PrivateHint": "GM only. Keep this Actor’s ownership set to None for players to protect challenge details.",
@@ -197,17 +183,17 @@
       "Confirm": "Confirm to copy the four items and apply both backgrounds. There is no automatic undo.",
       "NotFresh": "Creation requires an unused character with all approaches at d6, no traits, injuries, conditions or embedded items.",
       "NameRequired": "Enter a character name.",
-      "MissingSources": "Create or import an owned origin and dark heritage with matching powers before starting.",
+      "MissingSources": "Create or make accessible an Origin and a Dark Heritage with matching powers. No content module is required.",
       "Changed": "The character or selection changed. Reopen the assistant and review the choices.",
       "Recovery": "Creation could not finish safely. Inspect the character and its items before retrying; contact the GM."
     },
     "Background": {
       "Title": "Origin and dark heritage",
-      "CopyHint": "Copy world items you own (or ask the GM to copy them). Import compendium documents into the world first. Applying benefits is a separate step.",
-      "WorldItem": "World item",
+      "CopyHint": "Copy definitions you own, permitted compendium Items, or world Items explicitly shared by the GM. Applying benefits is a separate step.",
+      "WorldItem": "Item definition",
       "Choose": "Choose an item",
       "Copy": "Copy to character",
-      "NoWorldItems": "No additional accessible world items.",
+      "NoWorldItems": "No additional accessible Item definitions.",
       "Applied": "Applied",
       "ChosenPower": "Chosen ability or gift",
       "MissingAppliedItem": "An applied item is missing. Benefits remain recorded; do not apply them again.",
