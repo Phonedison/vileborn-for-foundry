@@ -1,0 +1,4475 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "book": "core",
+    "version": "1.0",
+    "language": "pt-BR"
+  },
+  "packs": [
+    {
+      "name": "vileborn-core-origins",
+      "label": {
+        "pt-BR": "Origens",
+        "en": "Origins"
+      },
+      "type": "Item",
+      "entries": [
+        {
+          "key": "origin-burgues",
+          "data": {
+            "name": "Burguês",
+            "type": "origin",
+            "img": "systems/vileborn/assets/items/categories/origin.webp",
+            "system": {
+              "slug": "burgues",
+              "description": "<p>Você vem de uma família de artesãos ou acadêmicos, recebeu uma educação sólida e desfrutou de certa estabilidade.</p><p>Filhos de mercadores, artesãos ou empregados de casas nobres, burguesesaprenderam que nada é garantido e que o sucesso deve ser conquistado com astúcia e dedicação. Alguns foram elevados pela profissão, outros dominaram um ofício, e outros distinguiram-se na arte da diplomacia. Vivem na corda bamba entre a ambição e o temor de perder tudo aquilo que construíram. Habilidosos na solução de problemas e em lidar com riscos sociais, eles sabem que a verdadeira ameaça não é só a Escuridão, mas também a competição feroz entre os que desejam tomar tudo de suas mãos.</p>",
+              "approachImprovements": ["reason", "precision"],
+              "personalityOptions": [
+                "estudioso",
+                "atencioso",
+                "focado",
+                "ambicioso",
+                "sabe-tudo",
+                "ousado",
+                "engenhoso"
+              ],
+              "trainingOptions": [
+                "alquimia",
+                "estratégia",
+                "reparo",
+                "medicina",
+                "avaliação",
+                "prevenção",
+                "manufatura"
+              ],
+              "abilityReferences": [
+                "burgues-queime-os-miolos",
+                "burgues-quid-pro-quo",
+                "burgues-instinto-para-negocios",
+                "burgues-mente-afiada"
+              ],
+              "source": {
+                "book": "core",
+                "page": 28,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "4f0b47805f7da39d"
+        },
+        {
+          "key": "origin-devoto",
+          "data": {
+            "name": "Devoto",
+            "type": "origin",
+            "img": "systems/vileborn/assets/items/categories/origin.webp",
+            "system": {
+              "slug": "devoto",
+              "description": "<p>Ter sido criado seguindo uma fé concedeu-lhe conhecimento da doutrina e uma profunda dedicação a uma causa religiosa ou espiritual.</p><p>Criados em templos e monastérios, Devotos viveram sob disciplina e doutrina. Alguns encontram sua diretriz na fé, enquanto outros a usam como uma máscara. Pertencer a uma instituição religiosa oferece conhecimento e recursos, mas exige sacrifícios. A fé pode redimir ou destruir, e você sabe bem disso.</p>",
+              "approachImprovements": ["will", "influence"],
+              "personalityOptions": [
+                "inabalável",
+                "dogmático",
+                "zeloso",
+                "compassivo",
+                "intransigente",
+                "questionador",
+                "contemplativo"
+              ],
+              "trainingOptions": [
+                "pregação",
+                "cura",
+                "escrituras sagradas",
+                "ouvir",
+                "inspirar",
+                "proteger",
+                "confortar"
+              ],
+              "abilityReferences": [
+                "devoto-ato-de-contricao",
+                "devoto-expert-em-dogma",
+                "devoto-disciplina-inabalavel",
+                "devoto-dever-em-primeiro-lugar"
+              ],
+              "source": {
+                "book": "core",
+                "page": 30,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "64d729de86b3fa73"
+        },
+        {
+          "key": "origin-fora-da-lei",
+          "data": {
+            "name": "Fora-da-Lei",
+            "type": "origin",
+            "img": "systems/vileborn/assets/items/categories/origin.webp",
+            "system": {
+              "slug": "fora-da-lei",
+              "description": "<p>Você viveu à margem da sociedade, sobrevivendo como um proscrito.</p><p>Caçadores ilegais, ladrões e contrabandistas: Foras-da-Lei quebram as regras mais por necessidade do que por escolha. Eles viajam entre as cidades e vilas do interior com astúcia e ousadia, encontrando oportunidades onde os outros só veem perigo. Sua sobrevivência depende de sua esperteza e da habilidade de arriscar na hora certa.</p>",
+              "approachImprovements": ["precision", "subterfuge"],
+              "personalityOptions": [
+                "persuasivo",
+                "ganancioso",
+                "fiel ao bando",
+                "malandro",
+                "oportunista",
+                "desconfiado",
+                "traiçoeiro"
+              ],
+              "trainingOptions": [
+                "furtividade",
+                "combate com facas",
+                "bater carteiras",
+                "abrir fechaduras",
+                "espionagem",
+                "mentir",
+                "caçar"
+              ],
+              "abilityReferences": [
+                "fora-da-lei-sede-de-liberdade",
+                "fora-da-lei-toque-suave",
+                "fora-da-lei-moral-flexivel",
+                "fora-da-lei-tome-cuidado"
+              ],
+              "source": {
+                "book": "core",
+                "page": 32,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "80b4d50e2b77ff23"
+        },
+        {
+          "key": "origin-nobre",
+          "data": {
+            "name": "Nobre",
+            "type": "origin",
+            "img": "systems/vileborn/assets/items/categories/origin.webp",
+            "system": {
+              "slug": "nobre",
+              "description": "<p>Você conhece os confortos da vida na corte, seu aspecto político e o fardo do poder.</p><p>Criado em meio a paredes sólidas e tetos pintados em afresco, Nobres recebem uma educação refinada, estudando política na corte e estratégia em mapas e livros. Alguns desfrutam de seus privilégios; outros, veem seus títulos como uma responsabilidade. Mas a Escuridão não poupa ninguém: todo Nobre deve decidir o que fazer com seu legado, em um mundo transformado para sempre.</p>",
+              "approachImprovements": ["strength", "influence"],
+              "personalityOptions": [
+                "arrogante",
+                "autoritário",
+                "perspicaz",
+                "calculista",
+                "refinado",
+                "charmoso",
+                "leal"
+              ],
+              "trainingOptions": ["liderança", "etiqueta", "duelar", "tática", "diplomacia", "heráldica", "arte"],
+              "abilityReferences": [
+                "nobre-como-ousa",
+                "nobre-tenha-modos",
+                "nobre-linhagem-de-prestigio",
+                "nobre-disciplina-militar"
+              ],
+              "source": {
+                "book": "core",
+                "page": 34,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "e70483db58c3f329"
+        },
+        {
+          "key": "origin-nomade",
+          "data": {
+            "name": "Nômade",
+            "type": "origin",
+            "img": "systems/vileborn/assets/items/categories/origin.webp",
+            "system": {
+              "slug": "nomade",
+              "description": "<p>A vida tem sido uma jornada, e você aprendeu a fazer de qualquer lugar o seu lar.</p><p>Sempre em movimento, Nômades viajam com caravanas, mercadores ou companhias de mercenários. Viram viajantes serem engolidos pelas sombras e encontraram refúgio em tavernas acolhedoras depois de dias na estrada. Para eles, “lar” não é um lugar, mas aquilo que carregam consigo e as pessoas com quem viajam.</p>",
+              "approachImprovements": ["influence", "subterfuge"],
+              "personalityOptions": [
+                "sociável",
+                "questionador",
+                "observador",
+                "adaptável",
+                "espírito livre",
+                "pragmático",
+                "empático"
+              ],
+              "trainingOptions": [
+                "explorar",
+                "entreter",
+                "investigação",
+                "cultura local",
+                "negociação",
+                "sobrevivência",
+                "viagem"
+              ],
+              "abilityReferences": [
+                "nomade-contos-da-estrada",
+                "nomade-companheiro-leal",
+                "nomade-despreocupado",
+                "nomade-refugio-seguro"
+              ],
+              "source": {
+                "book": "core",
+                "page": 36,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "340987b296ffa96a"
+        },
+        {
+          "key": "origin-orfao",
+          "data": {
+            "name": "Órfão",
+            "type": "origin",
+            "img": "systems/vileborn/assets/items/categories/origin.webp",
+            "system": {
+              "slug": "orfao",
+              "description": "<p>Você cresceu sem pais, aprendendo a depender somente de si mesmo e a se adaptar para sobreviver com pouco.</p><p>Órfãos conheceram as adversidades do mundo ainda jovens. Alguns cresceram em orfanatos rígidos, outros esconderam-se em meio às ruínas de vilarejos abandonados ou nas sombras das cidades grandes. Sem uma família, aprenderam a cuidar de si mesmos, transformando a perda em oportunidade e o vazio em força.</p>",
+              "approachImprovements": ["will", "subterfuge"],
+              "personalityOptions": [
+                "reservado",
+                "inventivo",
+                "oportunista",
+                "malandro",
+                "desapegado",
+                "cínico",
+                "corajoso"
+              ],
+              "trainingOptions": [
+                "roubar",
+                "saber das ruas",
+                "dissimulação",
+                "refúgio",
+                "furtividade",
+                "vigilância",
+                "golpe inesperado"
+              ],
+              "abilityReferences": [
+                "orfao-tempos-dificeis",
+                "orfao-aguenta-firme",
+                "orfao-buscando-conexoes",
+                "orfao-refugio-seguro"
+              ],
+              "source": {
+                "book": "core",
+                "page": 38,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "08cacdabc8bb373d"
+        },
+        {
+          "key": "origin-plebeu",
+          "data": {
+            "name": "Plebeu",
+            "type": "origin",
+            "img": "systems/vileborn/assets/items/categories/origin.webp",
+            "system": {
+              "slug": "plebeu",
+              "description": "<p>Você vem de um ambiente miserável e teve que trabalhar duro desde muito jovem.</p><p>Nascidos entre fazendeiros, trabalhadores e operários, Plebeus lutaram por pequenas vitórias — seja colhendo de solos inférteis ou sobrevivendo às vielas das cidades do Império. Criados em meio às adversidades, eles aprenderam o valor da perseverança e comunidade. Sua força está na resistência silenciosa: nada é garantido, mas aqueles que não desistem sempre encontram um caminho.</p>",
+              "approachImprovements": ["strength", "will"],
+              "personalityOptions": [
+                "altruísta",
+                "cabreiro",
+                "cauteloso",
+                "rebelde",
+                "esperançoso",
+                "bondoso",
+                "teimoso"
+              ],
+              "trainingOptions": [
+                "resiliência",
+                "folclore",
+                "prevenção de riscos",
+                "improviso",
+                "briga",
+                "discrição",
+                "rastrear"
+              ],
+              "abilityReferences": [
+                "plebeu-trabalho-duro-vale-a-pena",
+                "plebeu-frutos-da-terra",
+                "plebeu-eu-te-ajudo",
+                "plebeu-ombros-largos"
+              ],
+              "source": {
+                "book": "core",
+                "page": 40,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "97af04ffd8bca099"
+        }
+      ]
+    },
+    {
+      "name": "vileborn-core-heritages",
+      "label": {
+        "pt-BR": "Heranças Sombrias",
+        "en": "Dark Heritages"
+      },
+      "type": "Item",
+      "entries": [
+        {
+          "key": "heritage-agourento",
+          "data": {
+            "name": "Agourento",
+            "type": "heritage",
+            "img": "systems/vileborn/assets/items/categories/heritage.webp",
+            "system": {
+              "slug": "agourento",
+              "description": "<p>PRENÚNCIOS DO INFORTÚNIO Agourentos carregam uma porção do legado terrível dos Amaldiçoados: seguidores e adoradores da Escuridão que abriram mão de sua humanidade pelo poder de vislumbrar futuros possíveis e conduzir eventos em direção ao pior deles. Constantemente atormentados por visões e augúrios sombrios, Agourentos são videntes que podem tentar mudar o destino, ou instrumentos de uma sina cruel que se solidifica no momento em que é prenunciada. Marcados como mau agouro e renegados por suas predições, vivem na tensão entre o fardo de mudar o curso de eventos e a tentação de deixar que o destino siga seu caminho devastador.</p>",
+              "approachImprovements": ["reason", "will"],
+              "personalityOptions": [
+                "ressentido",
+                "vingativo",
+                "sinistro",
+                "fatalista",
+                "perturbado",
+                "dúbio",
+                "impassível"
+              ],
+              "trainingOptions": [
+                "quiromancia",
+                "interpretação",
+                "ritos proibidos",
+                "desapego",
+                "manipulação",
+                "corrupção",
+                "sexto sentido"
+              ],
+              "giftReferences": [
+                "agourento-pressagio-sombrio",
+                "agourento-destino-distorcido",
+                "agourento-ceus-hostis",
+                "agourento-distracao-sombria",
+                "agourento-eco-da-ruina",
+                "agourento-memoria-gravada",
+                "agourento-bencao-sinistra",
+                "agourento-espelho-do-infortunio",
+                "agourento-sonho-profetico"
+              ],
+              "impulse": "Conduzir os outros ao infortúnio, assistindo enquanto encontram seu pior destino possível.",
+              "source": {
+                "book": "core",
+                "page": 45,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "e3db385e21c6fe74"
+        },
+        {
+          "key": "heritage-assombrado",
+          "data": {
+            "name": "Assombrado",
+            "type": "heritage",
+            "img": "systems/vileborn/assets/items/categories/heritage.webp",
+            "system": {
+              "slug": "assombrado",
+              "description": "<p>ENTRE A VIDA E A MORTE Assombrados existem no limiar entre o mundo dos vivos e o dos mortos. Podem comunicar-se com espíritos, aprender com eles e até mesmo manifestá-los, mas são fadados a ouvir suas súplicas intermináveis. Vinculados aos Caídos — almas atormentadas presas por questões não resolvidas —, são frequentemente acusados de serem presságios do infortúnio, adoradores dos mortos ou possuídos por entidades malignas. O hábito de falar sozinho ou encarar o vazio faz com que sejam vistos com temor e suspeição. No entanto, o que verdadeiramente os isola é seu desapego. Para aqueles que sabem que a morte é simplesmente uma passagem, todo adeus torna-se menos final e cada limite, mais embaçado, até que a própria vida perca sua clareza. Assombrados são facilmente vistos como frios, distantes, até mesmo não huma-nos, mas somente eles sabem o preço da verdade que aguarda todos os mortais.</p>",
+              "approachImprovements": ["will", "influence"],
+              "personalityOptions": [
+                "atormentado",
+                "introvertido",
+                "empático",
+                "obcecado",
+                "silencioso",
+                "visionário",
+                "reservado"
+              ],
+              "trainingOptions": [
+                "exorcismos",
+                "escrituras sagradas",
+                "ritos fúnebres",
+                "ocultismo",
+                "escutar",
+                "interpretar presságios",
+                "pós-vida"
+              ],
+              "giftReferences": [
+                "assombrado-sussurros-palidos",
+                "assombrado-presenca-eterea",
+                "assombrado-passo-espectral",
+                "assombrado-ultimo-suspiro",
+                "assombrado-possessao",
+                "assombrado-segunda-chance",
+                "assombrado-visao-da-morte",
+                "assombrado-coracao-sereno",
+                "assombrado-martirio"
+              ],
+              "impulse": "Obedecer à vontade dos espíritos, deixando-se ser consumido por sua sede por vingança e suas exigências infindáveis.",
+              "source": {
+                "book": "core",
+                "page": 51,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "bc46d1891add2377"
+        },
+        {
+          "key": "heritage-predador",
+          "data": {
+            "name": "Predador",
+            "type": "heritage",
+            "img": "systems/vileborn/assets/items/categories/heritage.webp",
+            "system": {
+              "slug": "predador",
+              "description": "<p>PREDADOR E PRESA Todo Predador compartilha a força indomável dos Ferozes: pessoas atormentadas por transformações angustiantes e dominadas por seus instintos bestiais. Esse vínculo torna-os caçadores mortais, capazes de acessar seu lado selvagem. Eles podem forçar seus sentidos e músculos além dos limites humanos, aguçar seus sentidos ao ápice e curar feridas com velocidade sobrenatural. Porém, o instinto de caça que os impulsiona é também algo que devem aprender a temer e controlar. Uma voz sussurra para eles que humanos não são nada além de presas, e resistir a ela é uma batalha infindável. Diferentemente dos Ferozes, Predadores podem controlar suas formas e impulsos, mas cada dia é um teste de vontade. O preconceito e desprezo daqueles que os temem só o torna mais difícil.</p>",
+              "approachImprovements": ["strength", "precision"],
+              "personalityOptions": [
+                "indomável",
+                "líder do bando",
+                "violento",
+                "mal-humorado",
+                "protetor",
+                "independente",
+                "revoltado"
+              ],
+              "trainingOptions": ["ameaça", "rastreamento", "caça", "luta", "exploração", "evasão", "emboscada"],
+              "giftReferences": [
+                "predador-forma-feroz",
+                "predador-sexto-sentido",
+                "predador-visao-do-predador",
+                "predador-protetor-do-bando",
+                "predador-voz-do-superpredador",
+                "predador-cura-acelerada",
+                "predador-movimento-excepcional",
+                "predador-instinto-animal",
+                "predador-couro-animal"
+              ],
+              "impulse": "Caçar humanos, um impulso selvagem que o faz vê-los como presas.",
+              "source": {
+                "book": "core",
+                "page": 57,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "b23747f61d6fd459"
+        },
+        {
+          "key": "heritage-sanguineo",
+          "data": {
+            "name": "Sanguíneo",
+            "type": "heritage",
+            "img": "systems/vileborn/assets/items/categories/heritage.webp",
+            "system": {
+              "slug": "sanguineo",
+              "description": "<p>SEDE INSACIÁVEL Sanguíneos compartilham do legado amaldiçoado dos Vampiros, bem como alguns de seus poderes: podem despertar uma força sobre-humana que seus corpos mortais nem sempre são capazes de conter, influenciar emoções e dissolver-se em névoa. Mas o preço é uma sede constante contra a qual precisam lutar todos os dias. Embora não precisem de sangue para sobreviver, suas presas afiadas e natureza predatória os tornam, aos olhos de muitos, indistinguíveis das criaturas imortais às quais são vinculados. O coração de um Sanguíneo ainda pulsa. Eles respiram, comem, sonham. E apesar disso, todo dia é uma prova de vontade: uma batalha para permanecer sob controle. O verdadeiro perigo não é a sede em si, mas o medo de perder sua humanidade, gole a gole.</p>",
+              "approachImprovements": ["strength", "influence"],
+              "personalityOptions": [
+                "sedutor",
+                "impulsivo",
+                "ardente",
+                "intimidador",
+                "egocêntrico",
+                "atormentado",
+                "manipulador"
+              ],
+              "trainingOptions": [
+                "dominação",
+                "fingir",
+                "provocar",
+                "proeza física",
+                "resistência",
+                "chamar a atenção",
+                "traquejo social"
+              ],
+              "giftReferences": [
+                "sanguineo-pulso-revelador",
+                "sanguineo-poder-do-sangue",
+                "sanguineo-roubo-escarlate",
+                "sanguineo-rastro-carmesim",
+                "sanguineo-nevoa-vermelha",
+                "sanguineo-seducao-sombria",
+                "sanguineo-escultor-de-sangue",
+                "sanguineo-precognicao-do-sangue",
+                "sanguineo-arritmia"
+              ],
+              "impulse": "Beber sangue humano, um desejo que queima como uma sede insaciável em suas veias.",
+              "source": {
+                "book": "core",
+                "page": 63,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "fb9966e4c37afacc"
+        },
+        {
+          "key": "heritage-selvagem",
+          "data": {
+            "name": "Selvagem",
+            "type": "heritage",
+            "img": "systems/vileborn/assets/items/categories/heritage.webp",
+            "system": {
+              "slug": "selvagem",
+              "description": "<p>OS GRITOS DA TERRA Selvagens personificam a energia primitiva e indomável dos Silvestres: forças naturais distorcidas pela Escuridão em algo venenoso, malévolo e profundamente hostil a qualquer presença humana. Dotados de vitalidade sobre-humana, Selvagens estão em harmonia com a terra, a natureza e os elementos. No entanto, essa conexão torna-os estranhos às complexidades da sociedade humana. O agito de mercados, as máscaras da política e as nuances das interações sociais parecem sufocá-los, enchendo-os de fúria e desconforto. Sua rejeição da civilização é espelhada pela rejeição que sofrem: para muitos, eles são rudes, perigosos, até mesmo não humanos. Selvagens devem viver em meio à sociedade, mas quanto mais são expostos a ela, mais forte a tentação de destruí-la a partir de sua fundação.</p>",
+              "approachImprovements": ["strength", "will"],
+              "personalityOptions": [
+                "primitivo",
+                "irado",
+                "instintivo",
+                "carinhoso",
+                "vulnerável",
+                "esquivo",
+                "sensível"
+              ],
+              "trainingOptions": [
+                "herbalismo",
+                "defesa",
+                "destruição",
+                "recursos naturais",
+                "dedo verde",
+                "cuidado",
+                "encontrar abrigo"
+              ],
+              "giftReferences": [
+                "selvagem-raizes-profundas",
+                "selvagem-ventos-revigorantes",
+                "selvagem-pele-de-carvalho",
+                "selvagem-concerto-da-terra",
+                "selvagem-florescer-exuberante",
+                "selvagem-passo-firme",
+                "selvagem-ira-da-terra",
+                "selvagem-poder-das-montanhas",
+                "selvagem-eco-primordial"
+              ],
+              "impulse": "Devastar símbolos de civilização ou beleza humana, reafirmando sua lealdade a tudo o que é selvagem.",
+              "source": {
+                "book": "core",
+                "page": 69,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "0e93b60545301829"
+        },
+        {
+          "key": "heritage-sombrio",
+          "data": {
+            "name": "Sombrio",
+            "type": "heritage",
+            "img": "systems/vileborn/assets/items/categories/heritage.webp",
+            "system": {
+              "slug": "sombrio",
+              "description": "<p>FRIO CORTANTE E UMA FOME POR TEMOR Sombrios são vinculados às Sombras: presenças parasitárias que se aninham na escuridão e alimentam-se de emoções negativas. Para eles, toda sombra é uma extensão de sua vontade: uma ferramenta para esconder, manipular, enredar ou dar calafrios. Mas Sombrios devem estar atentos à fome insaciável das Sombras. Elas não são facilmente controladas e, quando provocadas, tornam-se violentas e perigosas. Vistos como arautos da Escuridão, Sombrios são abertamente temidos e vistos como profundamente corrompidos. Ainda assim, eles sabem que as Sombras passariam fome, não fosse pela crueldade e miséria humanas, uma verdade que ninguém quer ouvir.</p>",
+              "approachImprovements": ["will", "subterfuge"],
+              "personalityOptions": [
+                "insensível",
+                "perturbador",
+                "vingativo",
+                "cauteloso",
+                "cruel",
+                "taciturno",
+                "observador"
+              ],
+              "trainingOptions": [
+                "intimidação",
+                "camuflagem",
+                "ilusionismo",
+                "espionagem",
+                "autocontrole",
+                "confundir",
+                "aterrorizar"
+              ],
+              "giftReferences": [
+                "sombrio-fome-das-sombras",
+                "sombrio-enregelamento",
+                "sombrio-segredos-sombrios",
+                "sombrio-passageiro-sombrio",
+                "sombrio-reflexo-das-sombras",
+                "sombrio-passo-das-sombras",
+                "sombrio-tentaculos-da-escuridao",
+                "sombrio-terrores-noturnos",
+                "sombrio-manto-das-sombras"
+              ],
+              "impulse": "Aterrorizar humanos, traumatizá-los permanentemente e aplacar momentaneamente a fome das Sombras.",
+              "source": {
+                "book": "core",
+                "page": 75,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "53157f82bc9f2362"
+        },
+        {
+          "key": "heritage-venturoso",
+          "data": {
+            "name": "Venturoso",
+            "type": "heritage",
+            "img": "systems/vileborn/assets/items/categories/heritage.webp",
+            "system": {
+              "slug": "venturoso",
+              "description": "<p>ENGANAÇÃO E APOSTAS MORTAIS Ecos de risadas cruéis ecoam nas mentes de cada Venturoso — risos de Feéricos, criaturas perversas e traiçoeiras que exploram a ganância humana oferecendo barganhas aparentemente favoráveis que sempre carregam um custo escondido terrível. Por um lado, Venturosos são abençoados com a habilidade de manipular probabilidades, conjurar ilusões e enganar os sentidos. Por outro, são amaldiçoados com uma compulsão nada saudável por arriscar-se e viver em meio a mentiras. Sua existência é uma aposta, uma teia embolada de cálculos astutos e apostas imprudentes. O caos sussurra incessantemente em seus ouvidos. Mesmo quando tentam resistir, o mundo observa-os com suspeita, considerando-os indignos de confiança.</p>",
+              "approachImprovements": ["influence", "subterfuge"],
+              "personalityOptions": [
+                "extravagante",
+                "temerário",
+                "imprevisível",
+                "debochado",
+                "imprudente",
+                "brincalhão",
+                "atrevido"
+              ],
+              "trainingOptions": [
+                "audácia",
+                "adivinhação",
+                "distrair",
+                "mentir",
+                "oportunismo",
+                "confundir",
+                "apostar"
+              ],
+              "giftReferences": [
+                "venturoso-vislumbre-do-destino",
+                "venturoso-paradoxo-encantado",
+                "venturoso-forma-enganadora",
+                "venturoso-vozes-enganadoras",
+                "venturoso-pacto-feerico",
+                "venturoso-dissolucao-perversa",
+                "venturoso-espelho-arcano",
+                "venturoso-segredos-e-mentiras",
+                "venturoso-ouro-de-tolo"
+              ],
+              "impulse": "Aposte o seu destino ou o daqueles que ama, sabendo perfeitamente bem que a aposta trará consequências danosas.",
+              "source": {
+                "book": "core",
+                "page": 81,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "040c5bdae987c005"
+        }
+      ]
+    },
+    {
+      "name": "vileborn-core-abilities",
+      "label": {
+        "pt-BR": "Habilidades",
+        "en": "Abilities"
+      },
+      "type": "Item",
+      "entries": [
+        {
+          "key": "ability-burgues-queime-os-miolos",
+          "data": {
+            "name": "Queime os Miolos",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "burgues-queime-os-miolos",
+              "originReference": "burgues",
+              "description": "<p>Você sempre encontra uma solução, ainda que isso signifique pensar até que sua cabeça doa.</p><p>Você pode escolher sofrer confusão a qualquer momento para receber um sucesso em razão sem fazer um teste. Essa habilidade exige uma ação.</p>",
+              "requirements": "",
+              "activation": "Exige uma ação.",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 29,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "c7782cfbdd31ee53"
+        },
+        {
+          "key": "ability-burgues-quid-pro-quo",
+          "data": {
+            "name": "Quid Pro Quo",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "burgues-quid-pro-quo",
+              "originReference": "burgues",
+              "description": "<p>Você sabe como conseguir o que quer, e que tudo tem um preço</p><p>Uma vez por sessão, você pode obter um favor de um alvo sem fazer um teste. Jogue 1d6: em um resultado par, pagam um favor que lhe deviam. Em um resultado ímpar, você deve um favor.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "once-per-session",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 29,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "86581e9c2f9e41ac"
+        },
+        {
+          "key": "ability-burgues-instinto-para-negocios",
+          "data": {
+            "name": "Instinto para Negócios",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "burgues-instinto-para-negocios",
+              "originReference": "burgues",
+              "description": "<p>Você se destaca em conseguir acordos favoráveis.</p><p>Você tem vantagem em qualquer teste envolvendo a avaliação de bens e itens, ou em negociações e contratos.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 29,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "a005a706ff4b4541"
+        },
+        {
+          "key": "ability-burgues-mente-afiada",
+          "data": {
+            "name": "Mente Afiada",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "burgues-mente-afiada",
+              "originReference": "burgues",
+              "description": "<p>Sua atenção a detalhes coloca-o em vantagem quando sua mente é testada.</p><p>Você recebe +1 em todas as reações de razão.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 29,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "7097be5f62ba448b"
+        },
+        {
+          "key": "ability-devoto-ato-de-contricao",
+          "data": {
+            "name": "Ato de Contrição",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "devoto-ato-de-contricao",
+              "originReference": "devoto",
+              "description": "<p>Seu juízo de si próprio leva-o além de seus limites.</p><p>Você pode escolher sentir vergonha a qualquer momento para receber um sucesso em vontade sem jogar dados. Essa habilidade exige uma ação.</p>",
+              "requirements": "",
+              "activation": "Exige uma ação.",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 31,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "5fd795fbb6a84f0f"
+        },
+        {
+          "key": "ability-devoto-expert-em-dogma",
+          "data": {
+            "name": "Expert em Dogma",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "devoto-expert-em-dogma",
+              "originReference": "devoto",
+              "description": "<p>Você tem profundo conhecimento de religiões, seus dogmas e ritos.</p><p>Você tem vantagem em qualquer teste relacionado a contextos religiosos.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 31,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "6ff6408875dccff9"
+        },
+        {
+          "key": "ability-devoto-disciplina-inabalavel",
+          "data": {
+            "name": "Disciplina Inabalável",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "devoto-disciplina-inabalavel",
+              "originReference": "devoto",
+              "description": "<p>Sua disciplina de ferro enraizada ajuda a suprimir seus medos.</p><p>Você ignora todos os efeitos de medo. Quando receber essa condição, marque-a como de costume, mas ignore seus efeitos negativos.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 31,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "e8b63883260cd2ea"
+        },
+        {
+          "key": "ability-devoto-dever-em-primeiro-lugar",
+          "data": {
+            "name": "Dever em Primeiro Lugar",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "devoto-dever-em-primeiro-lugar",
+              "originReference": "devoto",
+              "description": "<p>Você foi ensinado a deixar de lado seus desejos e fazer a coisa certa.</p><p>Quando usar suas motivações, se seu dever já tiver sido marcado, você pode optar por marcar sua aspiração para usar seu dever uma segunda vez.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 31,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "a1bc1dfe3d3b92cb"
+        },
+        {
+          "key": "ability-fora-da-lei-sede-de-liberdade",
+          "data": {
+            "name": "Sede de Liberdade",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "fora-da-lei-sede-de-liberdade",
+              "originReference": "fora-da-lei",
+              "description": "<p>Você não tolera correntes: físicas ou metafóricas.</p><p>Uma vez por sessão, pergunte à Escuridão qual o caminho mais rápido para escapar de uma situação ou livrar-se de suas amarras. A Escuridão responderá a verdade.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "once-per-session",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 33,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "b5fc43400fd66266"
+        },
+        {
+          "key": "ability-fora-da-lei-toque-suave",
+          "data": {
+            "name": "Toque Suave",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "fora-da-lei-toque-suave",
+              "originReference": "fora-da-lei",
+              "description": "<p>Seus dedos são rápidos e precisos.</p><p>Você tem vantagem em qualquer teste para roubar objetos ou abrir fechaduras.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 33,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "42a537fca53f6b55"
+        },
+        {
+          "key": "ability-fora-da-lei-moral-flexivel",
+          "data": {
+            "name": "Moral Flexível",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "fora-da-lei-moral-flexivel",
+              "originReference": "fora-da-lei",
+              "description": "<p>Você aprendeu a não ligar para o que os outros pensam de você.</p><p>Quando sofrer vergonha, jogue 1d6: em um resultado par, você não sofre a condição.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 33,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "2d07a05bce49a5b3"
+        },
+        {
+          "key": "ability-fora-da-lei-tome-cuidado",
+          "data": {
+            "name": "Tome Cuidado",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "fora-da-lei-tome-cuidado",
+              "originReference": "fora-da-lei",
+              "description": "<p>Você aprendeu que confiar é bom, mas não confiar é definitivamente melhor.</p><p>Você recebe +1 em todas as reações de subterfúgio e precisão.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 33,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "41821f33c985d5bb"
+        },
+        {
+          "key": "ability-nobre-como-ousa",
+          "data": {
+            "name": "Como Ousa?!",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nobre-como-ousa",
+              "originReference": "nobre",
+              "description": "<p>Você não gosta de ser ignorado e aprendeu a se fazer ouvir em qualquer situação.</p><p>Você pode escolher sofrer ira a qualquer momento para receber um sucesso em influência sem jogar dados. Essa habilidade exige uma ação.</p>",
+              "requirements": "",
+              "activation": "Exige uma ação.",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 35,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "abc66a1c31066482"
+        },
+        {
+          "key": "ability-nobre-tenha-modos",
+          "data": {
+            "name": "Tenha Modos",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nobre-tenha-modos",
+              "originReference": "nobre",
+              "description": "<p>Você sabe se portar em ambientes formais e como dirigir-se a indivíduos em posições de prestígio.</p><p>Você tem vantagem em qualquer teste envolvendo política e etiqueta.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 35,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "283e90046d101733"
+        },
+        {
+          "key": "ability-nobre-linhagem-de-prestigio",
+          "data": {
+            "name": "Linhagem de Prestígio",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nobre-linhagem-de-prestigio",
+              "originReference": "nobre",
+              "description": "<p>O nome de sua família tem peso, e você não hesita em usá-lo, se necessário.</p><p>Revele o nome de sua família a um alvo e jogue 1d6: Se o resultado for par, ele o respeita e age de acordo. Se for ímpar, ele o detesta e porta-se conforme tal sentimento.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 35,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "c85fc02b0e6f748b"
+        },
+        {
+          "key": "ability-nobre-disciplina-militar",
+          "data": {
+            "name": "Disciplina Militar",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nobre-disciplina-militar",
+              "originReference": "nobre",
+              "description": "<p>Você consegue mantar a calma mesmo nas situações mais difíceis.</p><p>Quando sofrer confusão, jogue 1d6: Em um resultado par, você não sofre a condição.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 35,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "cb027904e74bce22"
+        },
+        {
+          "key": "ability-nomade-contos-da-estrada",
+          "data": {
+            "name": "Contos da Estrada",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nomade-contos-da-estrada",
+              "originReference": "nomade",
+              "description": "<p>As histórias que você ouviu lhe oferecem dicas sobre o mundo à sua volta.</p><p>Uma vez por sessão, revele um rumor sobre um lugar, alvo ou evento. A Escuridão joga 1d6 sem revelar o resultado: se ímpar, a informação é falsa; se par, é verdadeira.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "once-per-session",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 37,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "dde64802a08b4867"
+        },
+        {
+          "key": "ability-nomade-companheiro-leal",
+          "data": {
+            "name": "Companheiro Leal",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nomade-companheiro-leal",
+              "originReference": "nomade",
+              "description": "<p>Você sabe conquistar a confiança de alguém rapidamente.</p><p>Você tem vantagem em qualquer teste para conquistar a confiança de alguém.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 37,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "564db1e06c2b64ef"
+        },
+        {
+          "key": "ability-nomade-despreocupado",
+          "data": {
+            "name": "Despreocupado",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nomade-despreocupado",
+              "originReference": "nomade",
+              "description": "<p>Viajar lhe ensinou a não deixar que as adversidades o deixem para baixo.</p><p>Quando sofrer ansiedade, jogue 1d6: em um resultado par, você não sofre a condição.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 37,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "ded7ffcbc89d7d3f"
+        },
+        {
+          "key": "ability-nomade-refugio-seguro",
+          "data": {
+            "name": "Refúgio Seguro",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "nomade-refugio-seguro",
+              "originReference": "nomade",
+              "description": "<p>Você já esteve em tantos lugares que sabe dizer imediatamente se uma localização é segura.</p><p>Uma vez por sessão, pergunte à Escuridão se um lugar é seguro para você e seus aliados. Ela responderá verdadeiramente: “Sim”, “Não”, ou “Sim e não”.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "once-per-session",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 37,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "e26350c4eae68dac"
+        },
+        {
+          "key": "ability-orfao-tempos-dificeis",
+          "data": {
+            "name": "Tempos Difíceis",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "orfao-tempos-dificeis",
+              "originReference": "orfao",
+              "description": "<p>A vida nas ruas lhe ensinou que, às vezes, fazer algo desonrado é melhor do que se aliar ao time que está perdendo.</p><p>Você pode escolher sofrer vergonha para receber um sucesso em subterfúgio sem fazer um teste. Essa habilidade exige uma ação.</p>",
+              "requirements": "",
+              "activation": "Exige uma ação.",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 39,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "8137cac7f4faf922"
+        },
+        {
+          "key": "ability-orfao-aguenta-firme",
+          "data": {
+            "name": "Aguenta Firme",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "orfao-aguenta-firme",
+              "originReference": "orfao",
+              "description": "<p>Uma vida de dificuldades lhe ensinou a ignorar até mesmo as condições mais adversas.</p><p>Você ignora todos os efeitos de exaustão. Quando receber essa condição, marque-a como de costume, mas ignore seus efeitos negativos.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 39,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "22838918b5712fac"
+        },
+        {
+          "key": "ability-orfao-buscando-conexoes",
+          "data": {
+            "name": "Buscando Conexões",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "orfao-buscando-conexoes",
+              "originReference": "orfao",
+              "description": "<p>Você está sempre à procura de vínculos significativos com aqueles à sua volta.</p><p>Você pode usar seus vínculos duas vezes por ato.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "custom",
+                "details": "Os vínculos podem ser usados duas vezes por ato; adjudicação manual."
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 39,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "d4ed875178992406"
+        },
+        {
+          "key": "ability-orfao-refugio-seguro",
+          "data": {
+            "name": "Refúgio Seguro",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "orfao-refugio-seguro",
+              "originReference": "orfao",
+              "description": "<p>Você aprendeu a tratar a paranoia como uma aliada confiável.</p><p>Você pode escolher sofrer ansiedade a qualquer momento para receber um sucesso em precisão sem jogar dados. Essa habilidade exige uma ação.</p>",
+              "requirements": "",
+              "activation": "Exige uma ação.",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 39,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "320bbc86c86ca68a"
+        },
+        {
+          "key": "ability-plebeu-trabalho-duro-vale-a-pena",
+          "data": {
+            "name": "Trabalho Duro Vale a Pena",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "plebeu-trabalho-duro-vale-a-pena",
+              "originReference": "plebeu",
+              "description": "<p>Trabalho duro não o assusta. Seus esforços sempre levam a resultados.</p><p>Você pode escolher sofrer exaustão a qualquer momento para receber um sucesso em vontade sem fazer um teste. Essa habilidade exige uma ação.</p>",
+              "requirements": "",
+              "activation": "Exige uma ação.",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 41,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "aef63f2bbdd0385b"
+        },
+        {
+          "key": "ability-plebeu-frutos-da-terra",
+          "data": {
+            "name": "Frutos da Terra",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "plebeu-frutos-da-terra",
+              "originReference": "plebeu",
+              "description": "<p>Você aprendeu a usar quaisquer recursos que a vida ofereça.</p><p>Você tem vantagem em qualquer teste para encontrar recursos úteis em ambientes naturais.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 41,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "dc8bf02082ce0e3b"
+        },
+        {
+          "key": "ability-plebeu-eu-te-ajudo",
+          "data": {
+            "name": "Eu Te Ajudo!",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "plebeu-eu-te-ajudo",
+              "originReference": "plebeu",
+              "description": "<p>Você sabe que ajudar os outros pode importar muito mais do que cuidar só de si mesmo.</p><p>Quando for bem-sucedido em uma reação para evitar um efeito negativo, você pode escolher sofrê-lo no lugar de um Maculado que falhou na mesma reação.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 41,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "f929ba3680348366"
+        },
+        {
+          "key": "ability-plebeu-ombros-largos",
+          "data": {
+            "name": "Ombros Largos",
+            "type": "ability",
+            "img": "systems/vileborn/assets/items/categories/ability.webp",
+            "system": {
+              "slug": "plebeu-ombros-largos",
+              "originReference": "plebeu",
+              "description": "<p>Você está acostumado a carregar fardos, literais e figurativos.</p><p>Quando for sofrer exaustão, jogue 1d6: Em um resultado par, você não sofre a condição.</p>",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "unspecified",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 41,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "eea24c6642c6c2ab"
+        }
+      ]
+    },
+    {
+      "name": "vileborn-core-gifts",
+      "label": {
+        "pt-BR": "Dons",
+        "en": "Gifts"
+      },
+      "type": "Item",
+      "entries": [
+        {
+          "key": "gift-agourento-pressagio-sombrio",
+          "data": {
+            "name": "Presságio Sombrio",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-pressagio-sombrio",
+              "heritageReference": "agourento",
+              "description": "<p>Peça à Escuridão que revele a ameaça mais iminente a um alvo. Ela a mostrará por meio de uma visão breve.</p>",
+              "sideEffect": "Entretanto, a visão pode assustá-lo. Jogue 1d6: em um resultado 1, sofra medo.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 46,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "322e05a35622afbb"
+        },
+        {
+          "key": "gift-agourento-destino-distorcido",
+          "data": {
+            "name": "Destino Distorcido",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-destino-distorcido",
+              "heritageReference": "agourento",
+              "description": "<p>Por um momento, você se torna um com uma versão sua que viveu uma vida melhor. Aumente uma abordagem em um tamanho de dado (até um d10) pela duração da cena.</p>",
+              "sideEffect": "Entretanto, você arrisca se arrepender da sorte que nunca teve. Jogue 1d6: em um resultado 1, sofra raiva.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 46,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "1aa8fe8de3841a39"
+        },
+        {
+          "key": "gift-agourento-ceus-hostis",
+          "data": {
+            "name": "Céus Hostis",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-ceus-hostis",
+              "heritageReference": "agourento",
+              "description": "<p>Sua presença piora o clima em uma área, conjurando névoa, chuva ou vento.</p>",
+              "sideEffect": "Entretanto, você pode atrair raios. Jogue 1d6: em um resultado 1, um alvo aleatório (à escolha da Escuridão) sofre uma ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 46,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "db452ce37534dfdb"
+        },
+        {
+          "key": "gift-agourento-distracao-sombria",
+          "data": {
+            "name": "Distração Sombria",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-distracao-sombria",
+              "heritageReference": "agourento",
+              "description": "<p>Depois de ver o resultado, force a Escuridão a jogar novamente um dado da escuridão.</p>",
+              "sideEffect": "Entretanto, se o novo resultado for mais alto do que o anterior, o infortúnio o alcança: sofra uma ferida além de quaisquer outros efeitos do dado da escuridão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 46,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "4bb56e8b7e77e817"
+        },
+        {
+          "key": "gift-agourento-eco-da-ruina",
+          "data": {
+            "name": "Eco da Ruína",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-eco-da-ruina",
+              "heritageReference": "agourento",
+              "description": "<p>Você atrai infortúnio para um alvo, que sofre pequenos acidentes ao longo da cena. Você ganha vantagem em testes de subterfúgio contra ele.</p>",
+              "sideEffect": "Entretanto, sua mente é inundada por fatalismo. Você sofre –1 em todos os testes de vontade enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 47,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "ced430b363fd77d0"
+        },
+        {
+          "key": "gift-agourento-memoria-gravada",
+          "data": {
+            "name": "Memória Gravada",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-memoria-gravada",
+              "heritageReference": "agourento",
+              "description": "<p>Você grava um pensamento em um pequeno objeto, em uma comida ou bebida. A primeira pessoa a tocá-lo ou consumi-lo percebe a memória como você a colocou.</p>",
+              "sideEffect": "Entretanto, você arrisca perder essa mesma lembrança. Jogue 1d6: em um resultado 1, a memória passa para o objeto, e você a esquece.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 47,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "1f84a56960870d3b"
+        },
+        {
+          "key": "gift-agourento-bencao-sinistra",
+          "data": {
+            "name": "Bênção Sinistra",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-bencao-sinistra",
+              "heritageReference": "agourento",
+              "description": "<p>Aponte para um alvo e cause uma ferida a si mesmo. Ele a sofre em seu lugar.</p>",
+              "sideEffect": "Entretanto, o efeito pode não ser transferido por inteiro. Jogue 1d6: em um resultado 1, ambos sofrem a ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 47,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "36bf3a18ffe1ad95"
+        },
+        {
+          "key": "gift-agourento-espelho-do-infortunio",
+          "data": {
+            "name": "Espelho do Infortúnio",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-espelho-do-infortunio",
+              "heritageReference": "agourento",
+              "description": "<p>Redirecione uma ferida, condição ou outro efeito negativo que um aliado tenha acabado de sofrer para um alvo à sua escolha.</p>",
+              "sideEffect": "Entretanto, jogue 1d6: em um resultado 1, você falha em redirecionar o efeito para o alvo que escolheu e a Escuridão escolhe quem o sofre ao invés disso.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 47,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "5fcd95b1d294e337"
+        },
+        {
+          "key": "gift-agourento-sonho-profetico",
+          "data": {
+            "name": "Sonho Profético",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "agourento-sonho-profetico",
+              "heritageReference": "agourento",
+              "description": "<p>Antes de dormir, peça à Escuridão que mostre uma visão sobre um assunto à sua escolha. Ela revelará algo importante por meio de um sonho premonitório.</p>",
+              "sideEffect": "Entretanto, o sonho perturba seu descanso. Sofra exaustão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 47,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "b89d407e79cd100d"
+        },
+        {
+          "key": "gift-assombrado-sussurros-palidos",
+          "data": {
+            "name": "Sussurros Pálidos",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-sussurros-palidos",
+              "heritageReference": "assombrado",
+              "description": "<p>Você faz contato com um espírito e pode fazer uma pergunta, à qual ele deve responder de forma verdadeira.</p>",
+              "sideEffect": "Entretanto, sua aparência torna-se pálida e perturbadora. Você sofre –1 em todos os testes de influência enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 52,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "77d2d34d4131ed93"
+        },
+        {
+          "key": "gift-assombrado-presenca-eterea",
+          "data": {
+            "name": "Presença Etérea",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-presenca-eterea",
+              "heritageReference": "assombrado",
+              "description": "<p>Você materializa um espírito que atrapalha um alvo, ou perturba pequenos objetos em uma área à sua escolha até o fim do seu próximo turno.</p>",
+              "sideEffect": "Entretanto, você se expõe ao tormento do espírito. Jogue 1d6: em um resultado 1, sofra medo.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 52,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "432e88e4eae464e7"
+        },
+        {
+          "key": "gift-assombrado-passo-espectral",
+          "data": {
+            "name": "Passo Espectral",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-passo-espectral",
+              "heritageReference": "assombrado",
+              "description": "<p>Você se torna intangível por um momento e pode reagir a um ataque físico sem fazer uma jogada, ou atravessar um obstáculo, como uma porta ou uma parede.</p>",
+              "sideEffect": "Entretanto, você corre o risco de deixar uma parte de si no além. Sublinhe um de seus traços de personalidade: enquanto este dom estiver marcado, você não pode usá-lo.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 52,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "9980a4d8b76d0c6a"
+        },
+        {
+          "key": "gift-assombrado-ultimo-suspiro",
+          "data": {
+            "name": "Último Suspiro",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-ultimo-suspiro",
+              "heritageReference": "assombrado",
+              "description": "<p>Você revive, com todos os cinco sentidos, os últimos momentos da vida de um alvo, a partir da perspectiva dele.</p>",
+              "sideEffect": "Entretanto, o trauma é tão vívido que você pode sofrê-lo também. Jogue 1d6: em um resultado 1, sofra uma ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 52,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "83c3e419bd81b236"
+        },
+        {
+          "key": "gift-assombrado-possessao",
+          "data": {
+            "name": "Possessão",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-possessao",
+              "heritageReference": "assombrado",
+              "description": "<p>Você chama um espírito do além e abriga-o em seu corpo mortal. Aumente uma abordagem em um tamanho de dado (até um d10) pela duração da cena.</p>",
+              "sideEffect": "Entretanto, o espírito alimenta-se de sua energia. Jogue 1d6: em um resultado 1, sofra exaustão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 53,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "5f9be9034aa8c5e0"
+        },
+        {
+          "key": "gift-assombrado-segunda-chance",
+          "data": {
+            "name": "Segunda Chance",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-segunda-chance",
+              "heritageReference": "assombrado",
+              "description": "<p>Marque este dom para evitar sofrer qualquer efeito (inclusive uma ferida) que o deixaria fora de jogo.</p>",
+              "sideEffect": "Entretanto, a morte exige um preço. Jogue 1d6: em um resultado 1, um aliado à escolha da Escuridão sofre o efeito em seu lugar.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 53,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "649663945c9909c5"
+        },
+        {
+          "key": "gift-assombrado-visao-da-morte",
+          "data": {
+            "name": "Visão da Morte",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-visao-da-morte",
+              "heritageReference": "assombrado",
+              "description": "<p>Você causa uma ferida em um alvo visível instantaneamente, fazendo-o experimentar o tormento do além.</p>",
+              "sideEffect": "Entretanto, você arrisca ceder à sede de vingança dos espíritos. Jogue 1d6: em um resultado 1, sofra raiva.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 53,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "dcdc555c3960b67e"
+        },
+        {
+          "key": "gift-assombrado-coracao-sereno",
+          "data": {
+            "name": "Coração Sereno",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-coracao-sereno",
+              "heritageReference": "assombrado",
+              "description": "<p>Enquanto este dom estiver marcado, você não precisa comer, beber ou dormir. Você também ignora os efeitos da exaustão, embora ainda deva marcá-la se sofrer esse efeito.</p>",
+              "sideEffect": "Entretanto, você sente uma profunda desconexão com a vida. Enquanto este dom estiver marcado, você não pode usar sua motivação.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 53,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "cf1c4d8fb3e4bd39"
+        },
+        {
+          "key": "gift-assombrado-martirio",
+          "data": {
+            "name": "Martírio",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "assombrado-martirio",
+              "heritageReference": "assombrado",
+              "description": "<p>Você instantaneamente cura uma ferida de um aliado. Se ele estiver fora de jogo, remova sua última ferida e traga-o de volta ao jogo.</p>",
+              "sideEffect": "Entretanto, você sacrifica a sua própria vitalidade para realizar este milagre: sofra uma ferida imediatamente.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 53,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "bc25e4945f4db627"
+        },
+        {
+          "key": "gift-predador-forma-feroz",
+          "data": {
+            "name": "Forma Feroz",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-forma-feroz",
+              "heritageReference": "predador",
+              "description": "<p>Você desenvolve traços animalescos. Você recebe +1 em testes de força e ignora os efeitos de exaustão pela duração da cena.</p>",
+              "sideEffect": "Entretanto, você arrisca ser oprimido por seu instinto de caça. Jogue 1d6: em um resultado 1, sofra raiva.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 58,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "c0007eee6bc7a7b2"
+        },
+        {
+          "key": "gift-predador-sexto-sentido",
+          "data": {
+            "name": "Sexto Sentido",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-sexto-sentido",
+              "heritageReference": "predador",
+              "description": "<p>Seu instinto alerta-o sobre ameaças à sua volta: a Escuridão lhe dá uma pista sobre a natureza da ameaça, e você sabe caso trate-se de um Detestado.</p>",
+              "sideEffect": "Entretanto, o perigo percebido pode deixá-lo no limite. Jogue 1d6: em um resultado 1, sofra ansiedade.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 58,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "eb432c75a7308310"
+        },
+        {
+          "key": "gift-predador-visao-do-predador",
+          "data": {
+            "name": "Visão do Predador",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-visao-do-predador",
+              "heritageReference": "predador",
+              "description": "<p>Você consegue ver detalhes minúsculos, mesmo no escuro; receba +1 em testes de precisão pela duração da cena.</p>",
+              "sideEffect": "Entretanto, a sobrecarga sensorial o deixa confuso. Você sofre –1 em todos os testes de razão enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 58,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "c8d7182ea1d89a9d"
+        },
+        {
+          "key": "gift-predador-protetor-do-bando",
+          "data": {
+            "name": "Protetor do Bando",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-protetor-do-bando",
+              "heritageReference": "predador",
+              "description": "<p>Você sofre uma ferida no lugar de um aliado. Adicionalmente, você recebe +1 em testes de vontade durante essa cena.</p>",
+              "sideEffect": "Entretanto, seu foco concentra-se naquele que o machucou. Pela duração da cena, você sofre –1 em testes que não tenham a fonte de dano como alvo. Esse efeito encerra se você matá-lo.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 58,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "4b486fc5871ac694"
+        },
+        {
+          "key": "gift-predador-voz-do-superpredador",
+          "data": {
+            "name": "Voz do Superpredador",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-voz-do-superpredador",
+              "heritageReference": "predador",
+              "description": "<p>Você acalma até mesmo um animal furioso e convence-o a ajudá-lo. Ele o auxiliará como puder, e inclusive o defenderá.</p>",
+              "sideEffect": "Entretanto, se algo ruim acontecer com o animal, você imediatamente sofre raiva.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 59,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "e4e08370064c25ee"
+        },
+        {
+          "key": "gift-predador-cura-acelerada",
+          "data": {
+            "name": "Cura Acelerada",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-cura-acelerada",
+              "heritageReference": "predador",
+              "description": "<p>Você instantaneamente cura uma ferida usando seu metabolismo excepcional.</p>",
+              "sideEffect": "Entretanto, a velocidade do seu metabolismo pode deixá-lo faminto. Jogue 1d6: em um resultado 1, sofra exaustão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 59,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "48a53a75986711ec"
+        },
+        {
+          "key": "gift-predador-movimento-excepcional",
+          "data": {
+            "name": "Movimento Excepcional",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-movimento-excepcional",
+              "heritageReference": "predador",
+              "description": "<p>Enquanto este dom estiver marcado, você pode alcançar lugares inacessíveis pulando, deslizando, rastejando ou movendo-se como um predador.</p>",
+              "sideEffect": "Entretanto, você assume uma aparência mais bestial do que humana. Você tem desvantagem em testes de influência enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 59,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "1159e3521d19c2e2"
+        },
+        {
+          "key": "gift-predador-instinto-animal",
+          "data": {
+            "name": "Instinto Animal",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-instinto-animal",
+              "heritageReference": "predador",
+              "description": "<p>Você obtém um sucesso automático em uma reação de força, vontade ou precisão.</p>",
+              "sideEffect": "Entretanto, você se sente tentado a atacar de volta. Você tem desvantagem em testes de razão enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 59,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "95869a86d7fe9afa"
+        },
+        {
+          "key": "gift-predador-couro-animal",
+          "data": {
+            "name": "Couro Animal",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "predador-couro-animal",
+              "heritageReference": "predador",
+              "description": "<p>Sua pele torna-se resistente como a de um Feroz. Armas normais não podem causar feridas a você pela duração desta cena.</p>",
+              "sideEffect": "Entretanto, você se torna vulnerável à prata e ao aço-argento. Você tem desvantagem em todos os testes envolvendo esses materiais pela duração desta cena.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 59,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "1ab14933613b8e87"
+        },
+        {
+          "key": "gift-sanguineo-pulso-revelador",
+          "data": {
+            "name": "Pulso Revelador",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-pulso-revelador",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você se concentra nos batimentos cardíacos de um alvo. Se ele tiver um, você sabe se está contando a verdade pela duração da cena.</p>",
+              "sideEffect": "Entretanto, o som do pulso dele pode perturbar você. Jogue 1d6: em um resultado 1, sofra ansiedade.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 64,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "8ee791b1a23dc8cb"
+        },
+        {
+          "key": "gift-sanguineo-poder-do-sangue",
+          "data": {
+            "name": "Poder do Sangue",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-poder-do-sangue",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você se torna incrivelmente forte por um momento. Use seu turno para obter um sucesso automático de força.</p>",
+              "sideEffect": "Entretanto, você exaure seu coração e seu corpo. Jogue 1d6: em um resultado 1, sofra uma ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 64,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "ff1fc34d579043bc"
+        },
+        {
+          "key": "gift-sanguineo-roubo-escarlate",
+          "data": {
+            "name": "Roubo Escarlate",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-roubo-escarlate",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você entra na mente de um alvo e rouba um segredo. Não é possível fazer perguntas específicas, a Escuridão revelará o que você descobre.</p>",
+              "sideEffect": "Entretanto, seus poderes não têm a maestria de um Vampiro. Jogue 1d6: em um resultado 1, o alvo percebe que sua mente foi invadida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 64,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "6a1ef3e9d6108c2c"
+        },
+        {
+          "key": "gift-sanguineo-rastro-carmesim",
+          "data": {
+            "name": "Rastro Carmesim",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-rastro-carmesim",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você se concentra no cheiro do sangue de um alvo: enquanto este dom estiver marcado, você pode seguir seu rastro e saber sua localização aproximada sem fazer testes.</p>",
+              "sideEffect": "Entretanto, rastrear seu sangue torna-se uma obsessão. Você sofre –1 em todos os testes de razão enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 64,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "f906b6fa240928c6"
+        },
+        {
+          "key": "gift-sanguineo-nevoa-vermelha",
+          "data": {
+            "name": "Névoa Vermelha",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-nevoa-vermelha",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você se torna névoa por um instan-te, permitindo reagir a um único ataque físico sem jogar os dados, ou passar por entre barras ou grades.</p>",
+              "sideEffect": "No entanto, mudar de forma é cansativo. Jogue 1d6: em um resultado 1, sofra exaustão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 65,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "2a381d767459a9fc"
+        },
+        {
+          "key": "gift-sanguineo-seducao-sombria",
+          "data": {
+            "name": "Sedução Sombria",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-seducao-sombria",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você desperta emoções viscerais em um alvo. Você recebe +1 em testes de influência contra ele até o fim da cena.</p>",
+              "sideEffect": "No entanto, ele se torna uma distração. Enquanto este dom estiver marcado e o alvo estiver presente, você tem desvantagem em testes de precisão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 65,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "b463a7f72e3d51f4"
+        },
+        {
+          "key": "gift-sanguineo-escultor-de-sangue",
+          "data": {
+            "name": "Escultor de Sangue",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-escultor-de-sangue",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você derrama o seu próprio sangue e o molda em uma arma à sua escolha. Você tem vantagem em todos os testes em que a usar pela duração desta cena.</p>",
+              "sideEffect": "No entanto, você causa uma ferida a si mesmo, pela perda de sangue.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 65,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "8808b14e4a0a740d"
+        },
+        {
+          "key": "gift-sanguineo-precognicao-do-sangue",
+          "data": {
+            "name": "Precognição do Sangue",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-precognicao-do-sangue",
+              "heritageReference": "sanguineo",
+              "description": "<p>Ao perceber o fluxo de sangue de um alvo, você antecipa seus movimentos: receba +1 em todos os testes físicos contra ele pela duração da cena.</p>",
+              "sideEffect": "No entanto, você é tentado pelo sangue do alvo. Você tem desvantagem em testes de vontade contra o alvo até o fim da cena.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 65,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "e3e23a21cd301a0f"
+        },
+        {
+          "key": "gift-sanguineo-arritmia",
+          "data": {
+            "name": "Arritmia",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sanguineo-arritmia",
+              "heritageReference": "sanguineo",
+              "description": "<p>Você faz com que o coração do alvo erre uma batida: na próxima vez que ele tentar agir, nada acontece. Se o alvo não tiver batimentos cardíacos, o dom não tem efeito.</p>",
+              "sideEffect": "No entanto, o esforço requer uma concentração intensa. Você sofre exaustão imediatamente.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 65,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "3e3366bf4e61ce9f"
+        },
+        {
+          "key": "gift-selvagem-raizes-profundas",
+          "data": {
+            "name": "Raízes Profundas",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-raizes-profundas",
+              "heritageReference": "selvagem",
+              "description": "<p>Você entra em sintonia com a natureza à sua volta. Você ganha vantagem em testes de vontade e está imune aos efeitos de ansiedade pela duração da cena.</p>",
+              "sideEffect": "Entretanto, sua conexão com a terra o deixa mais lento. Você sofre –1 em testes de força até o fim da cena.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 70,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "1654b0ec12216dc6"
+        },
+        {
+          "key": "gift-selvagem-ventos-revigorantes",
+          "data": {
+            "name": "Ventos Revigorantes",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-ventos-revigorantes",
+              "heritageReference": "selvagem",
+              "description": "<p>Você purifica uma área pequena — uma clareira, bosque ou um riacho pequeno — de toxinas, efeitos venenosos e substâncias prejudiciais.</p>",
+              "sideEffect": "Entretanto, você corre o risco de absorver parte da contaminação. Jogue 1d6: em um resultado 1, sofra uma ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 70,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "3090da15e70ac6fe"
+        },
+        {
+          "key": "gift-selvagem-pele-de-carvalho",
+          "data": {
+            "name": "Pele de Carvalho",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-pele-de-carvalho",
+              "heritageReference": "selvagem",
+              "description": "<p>Ignore as próximas 2 feridas que sofrer.</p>",
+              "sideEffect": "Entretanto, sua aparência torna-se perturbadora. Você tem desvantagem em testes de influência enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 70,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "6ded72d28f7e9539"
+        },
+        {
+          "key": "gift-selvagem-concerto-da-terra",
+          "data": {
+            "name": "Concerto da Terra",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-concerto-da-terra",
+              "heritageReference": "selvagem",
+              "description": "<p>Você faz crescerem plantas ou vinhas capazes de alterar a estrutura de um prédio, reforçando-o ou enfraquecendo-o (à sua escolha).</p>",
+              "sideEffect": "Entretanto, você arrisca ceder ao ódio da natureza por construções. Jogue 1d6: em um resultado 1, você torna a estrutura completamente inutilizável e causa mal a todos dentro dela. Se um Maculado estiver dentro da estrutura, ele sofre uma ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 70,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "6dde435824aae764"
+        },
+        {
+          "key": "gift-selvagem-florescer-exuberante",
+          "data": {
+            "name": "Florescer Exuberante",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-florescer-exuberante",
+              "heritageReference": "selvagem",
+              "description": "<p>Você se concentra em um lugar e faz com que ele floresça, mesmo na ausência de luz solar, causando um crescimento de plantas que normalmente levaria meses.</p>",
+              "sideEffect": "Entretanto, você arrisca perder o controle desse crescimento. Jogue 1d6: em um resultado 1, a área torna-se tão selvagem que não pode ser habitada por humanos.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 71,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "a70ff4e04db50631"
+        },
+        {
+          "key": "gift-selvagem-passo-firme",
+          "data": {
+            "name": "Passo Firme",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-passo-firme",
+              "heritageReference": "selvagem",
+              "description": "<p>Enquanto este dom estiver marcado, você se move sem esforço por terreno natural, ainda que seja um terreno difícil ou traiçoeiro.</p>",
+              "sideEffect": "Entretanto, você se isola no abraço da natureza e rejeita contato humano. Enquanto este dom estiver marcado, você não pode usar seus vínculos.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 71,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "84f9f8f6cd3324f3"
+        },
+        {
+          "key": "gift-selvagem-ira-da-terra",
+          "data": {
+            "name": "Ira da Terra",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-ira-da-terra",
+              "heritageReference": "selvagem",
+              "description": "<p>Use seu turno para atacar usando elementos naturais. Você obtém um sucesso em um teste de força imediatamente.</p>",
+              "sideEffect": "Entretanto, o caos da natureza pode intoxicá-lo e fazer com que perca o controle. Jogue 1d6: em um resultado 1, sofra raiva.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 71,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "c1bf4e06955fb78c"
+        },
+        {
+          "key": "gift-selvagem-poder-das-montanhas",
+          "data": {
+            "name": "Poder das Montanhas",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-poder-das-montanhas",
+              "heritageReference": "selvagem",
+              "description": "<p>Sua força aumenta. Você recebe +1 em testes de força e ignora os efeitos de exaustão pela duração da cena.</p>",
+              "sideEffect": "Entretanto, você pode se assustar com seu próprio poder. Jogue 1d6: em um resultado 1, sofra medo.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 71,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "0d7693ceb5cb84e7"
+        },
+        {
+          "key": "gift-selvagem-eco-primordial",
+          "data": {
+            "name": "Eco Primordial",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "selvagem-eco-primordial",
+              "heritageReference": "selvagem",
+              "description": "<p>Você entra em harmonia com um lugar natural, recebendo uma visão e sensações que revelam seu estado e uma dica sobre o que esteja acontecendo ali.</p>",
+              "sideEffect": "Entretanto, se algo terrível estiver afetando o lugar, você corre o risco de sentir a dor dele. Jogue 1d6: em um resultado 1, sofra uma ferida ou uma condição relacionada com o estado do lugar, à escolha da Escuridão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 71,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "16fdbc8ba7c57456"
+        },
+        {
+          "key": "gift-sombrio-fome-das-sombras",
+          "data": {
+            "name": "Fome das Sombras",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-fome-das-sombras",
+              "heritageReference": "sombrio",
+              "description": "<p>Sua sombra devora emoções negativas. Remova uma condição sua ou de um aliado; além disso, ganhe +1 em testes de razão pela duração da cena.</p>",
+              "sideEffect": "Entretanto, as sombras podem inundar e devastar seu corpo. Jogue 1d6: em um resultado 1, você chora lágrimas negras como o piche e sofre uma ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 76,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "516a6beb4ddd6e86"
+        },
+        {
+          "key": "gift-sombrio-enregelamento",
+          "data": {
+            "name": "Enregelamento",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-enregelamento",
+              "heritageReference": "sombrio",
+              "description": "<p>Você drena uma área de calor ou gela um objeto. Se o objeto estiver em contato com a pele de um alvo, ele deve soltá-lo ou sofrer uma ferida.</p>",
+              "sideEffect": "Entretanto, você arrisca perder calor corporal. Jogue 1d6: em um resultado 1, sofra exaustão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 76,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "cdfaf8d02075f469"
+        },
+        {
+          "key": "gift-sombrio-segredos-sombrios",
+          "data": {
+            "name": "Segredos Sombrios",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-segredos-sombrios",
+              "heritageReference": "sombrio",
+              "description": "<p>Você se comunica com as sombras, que sussurram as emoções que permeiam a área ao seu redor.</p>",
+              "sideEffect": "Entretanto, essas emoções prendem-se a você. Jogue 1d6: em um resultado 1, sofra ansiedade.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 76,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "1bee7fb91ca55e87"
+        },
+        {
+          "key": "gift-sombrio-passageiro-sombrio",
+          "data": {
+            "name": "Passageiro Sombrio",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-passageiro-sombrio",
+              "heritageReference": "sombrio",
+              "description": "<p>Um passageiro repousa em sua sombra, feito inteiramente de escuridão. Escolha sua forma na primeira vez em que ativar este dom. Marque este dom para receber ajuda em uma ação ou pedir um pequeno favor simples (puxar uma alavanca, espionar alguém etc.).</p>",
+              "sideEffect": "Entretanto, enquanto este dom estiver marcado, você não pode usar seus vínculos.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 76,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "fc6f041849b1fba1"
+        },
+        {
+          "key": "gift-sombrio-reflexo-das-sombras",
+          "data": {
+            "name": "Reflexo das Sombras",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-reflexo-das-sombras",
+              "heritageReference": "sombrio",
+              "description": "<p>Sua sombra reage por você. Seja bem-sucedido em uma reação de vontade, razão ou precisão imediatamente, sem jogar dados.</p>",
+              "sideEffect": "Entretanto, enquanto este dom estiver marcado, sua sombra move-se com uma intenção própria, evidenciando sua natureza e lhe dando –1 em testes de influência.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 77,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "f0124b8abb37ef7c"
+        },
+        {
+          "key": "gift-sombrio-passo-das-sombras",
+          "data": {
+            "name": "Passo das Sombras",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-passo-das-sombras",
+              "heritageReference": "sombrio",
+              "description": "<p>Você desaparece em sua própria sombra e emerge de outra dentro de sua linha de visão.</p>",
+              "sideEffect": "Entretanto, as sombras podem capturá-lo. Jogue 1d6: em um resultado 1, a Escuridão escolhe se você reaparece no início do seu próximo turno ou no lugar errado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 77,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "1a7b6f7588be18c1"
+        },
+        {
+          "key": "gift-sombrio-tentaculos-da-escuridao",
+          "data": {
+            "name": "Tentáculos da Escuridão",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-tentaculos-da-escuridao",
+              "heritageReference": "sombrio",
+              "description": "<p>Você anima as Sombras para lutarem por você. Elas agem usando 2d8 e seguem as suas ordens por uma cena. No começo de seu turno, comande-as ou dispense-as. Dar comandos não custa uma ação.</p>",
+              "sideEffect": "Entretanto, você pode perder o controle. Jogue 1d6 no final de cada turno em que as Sombras estiverem ativas. Em um resultado 1, a Escuridão toma o controle delas no seu lugar.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 77,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "f35be553b6aa6556"
+        },
+        {
+          "key": "gift-sombrio-terrores-noturnos",
+          "data": {
+            "name": "Terrores Noturnos",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-terrores-noturnos",
+              "heritageReference": "sombrio",
+              "description": "<p>Você manifesta o medo de um alvo em sua mente, distraindo-o, assustando-o, ou pior (a Escuridão escolhe o efeito).</p>",
+              "sideEffect": "Entretanto, você pode conjurar os seus próprios medos. Jogue 1d6: em um resultado 1, sofra medo.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 77,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "716e5a5ff837b7b1"
+        },
+        {
+          "key": "gift-sombrio-manto-das-sombras",
+          "data": {
+            "name": "Manto das Sombras",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "sombrio-manto-das-sombras",
+              "heritageReference": "sombrio",
+              "description": "<p>Você esconde um alvo, deixando-o invisível até que atraia a atenção para si.</p>",
+              "sideEffect": "Entretanto, as Sombras são famintas. Jogue 1d6: em um resultado 1, o alvo sofre uma ferida.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 77,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "39edb13c29062a4c"
+        },
+        {
+          "key": "gift-venturoso-vislumbre-do-destino",
+          "data": {
+            "name": "Vislumbre do Destino",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-vislumbre-do-destino",
+              "heritageReference": "venturoso",
+              "description": "<p>Você ajusta a fortuna a seu favor. Ganhe vantagem em um teste à sua escolha.</p>",
+              "sideEffect": "Entretanto, o destino pode vingar-se. Jogue 1d6: se o resultado for ímpar, a Escuridão escolhe secretamente um de seus aliados. Em seu próximo teste, ele sofre desvantagem.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 82,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "049b3b5a26adb34e"
+        },
+        {
+          "key": "gift-venturoso-paradoxo-encantado",
+          "data": {
+            "name": "Paradoxo Encantado",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-paradoxo-encantado",
+              "heritageReference": "venturoso",
+              "description": "<p>Você subverte brevemente as leis da física: cai mais lentamente do que devia, espreme-se por um espaço apertado demais para você, ou move um objeto pesado demais para levantar.</p>",
+              "sideEffect": "Entretanto, sua mente rebela-se contra a falta de lógica do evento. Jogue 1d6: se o resultado for 1, você sofre confusão.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 82,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "7807a94fbfd5efab"
+        },
+        {
+          "key": "gift-venturoso-forma-enganadora",
+          "data": {
+            "name": "Forma Enganadora",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-forma-enganadora",
+              "heritageReference": "venturoso",
+              "description": "<p>Pela duração da cena, você assume a forma de um animal, como um gato, um corvo ou uma raposa. Você pode voltar à forma humana quando desejar.</p>",
+              "sideEffect": "Entretanto, quando retornar à forma humana, jogue 1d6: se o resultado for ímpar, você sofre –1 em testes de razão e mantém um traço comportamental típico daquele animal enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 82,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "47f30310f2028110"
+        },
+        {
+          "key": "gift-venturoso-vozes-enganadoras",
+          "data": {
+            "name": "Vozes Enganadoras",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-vozes-enganadoras",
+              "heritageReference": "venturoso",
+              "description": "<p>Você cria sons irritantes que distraem um alvo. Você recebe +1 em testes de precisão contra ele até o fim da cena.</p>",
+              "sideEffect": "Entretanto, manter a ilusão o exaure. Você sofre exaustão no fim da cena.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 82,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "81832758bf9e6469"
+        },
+        {
+          "key": "gift-venturoso-pacto-feerico",
+          "data": {
+            "name": "Pacto Feérico",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-pacto-feerico",
+              "heritageReference": "venturoso",
+              "description": "<p>Ative este dom quando selar um acordo. Se o alvo romper o pacto, você sabe disso imediatamente e ele sofre uma ferida.</p>",
+              "sideEffect": "Entretanto, se você romper o pacto, sofre as mesmas consequências.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 83,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "b881b3c02cec0156"
+        },
+        {
+          "key": "gift-venturoso-dissolucao-perversa",
+          "data": {
+            "name": "Dissolução Perversa",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-dissolucao-perversa",
+              "heritageReference": "venturoso",
+              "description": "<p>Você ganha vantagem em testes de subterfúgio e está imune à vergonha pelo resto da cena.</p>",
+              "sideEffect": "Entretanto, sua fortitude moral esmorece. Você sofre –1 em todos os testes de vontade enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 83,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "204275abc9c6ef24"
+        },
+        {
+          "key": "gift-venturoso-espelho-arcano",
+          "data": {
+            "name": "Espelho Arcano",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-espelho-arcano",
+              "heritageReference": "venturoso",
+              "description": "<p>Você assume a aparência de alguém que viu pelo menos uma vez. O efeito dura por toda a cena atual.</p>",
+              "sideEffect": "Entretanto, sua personalidade pode começar a se perder em meio à da pessoa cuja aparência está replicando. Jogue 1d6: se o resultado for 1, você não pode usar sua motivação enquanto este dom estiver marcado.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 83,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "8233c2c625611fd3"
+        },
+        {
+          "key": "gift-venturoso-segredos-e-mentiras",
+          "data": {
+            "name": "Segredos e Mentiras",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-segredos-e-mentiras",
+              "heritageReference": "venturoso",
+              "description": "<p>Os Feéricos sussurram o nome verdadeiro de um alvo em seu ouvido e revelam se estão contando a verdade sobre quem dizem ser.</p>",
+              "sideEffect": "Entretanto, eles podem enganá-lo. Jogue 1d6: se o resultado for 1, a Escuridão pode mentir para você e não há como ter certeza da resposta.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 83,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "f6209636e80451af"
+        },
+        {
+          "key": "gift-venturoso-ouro-de-tolo",
+          "data": {
+            "name": "Ouro de Tolo",
+            "type": "gift",
+            "img": "systems/vileborn/assets/items/categories/gift.webp",
+            "system": {
+              "slug": "venturoso-ouro-de-tolo",
+              "heritageReference": "venturoso",
+              "description": "<p>Você altera a aparência de um objeto por uma cena, fazendo-o parecer muito mais ou muito menos valioso, refinado ou elegante do que realmente é.</p>",
+              "sideEffect": "Entretanto, os Feéricos podem pregar uma peça terrível. Jogue 1d6: se o resultado for 1, a Escuridão pode encerrar a ilusão no momento mais inconveniente.",
+              "requirements": "",
+              "activation": "",
+              "frequency": {
+                "mode": "until-unmarked",
+                "details": ""
+              },
+              "automation": "narrative",
+              "source": {
+                "book": "core",
+                "page": 83,
+                "version": "1.0"
+              }
+            }
+          },
+          "id": "08bf8bb19cf8bb8e"
+        }
+      ]
+    },
+    {
+      "name": "vileborn-core-challenges",
+      "label": {
+        "pt-BR": "Desafios",
+        "en": "Challenges"
+      },
+      "type": "Actor",
+      "entries": [
+        {
+          "key": "challenge-sucubo",
+          "data": {
+            "name": "Súcubo",
+            "type": "challenge",
+            "system": {
+              "category": "Amaldiçoado",
+              "description": "Entre os que se rendem à escuridão, Súcubos são as mais perversas. Maliciosas e enganadoras, abandonam sua humanidade em troca de migalhas de poder.",
+              "goal": 5,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 1,
+                "influence": 0,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 1
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Libera um surto de energia sombria. Todos os Maculados sofrem exaustão e devem reagir com vontade (5) ou sofrer uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Conjura uma revoada de corvos ou insetos para atacar você. Todos os Maculados reagem com precisão ou força (5) ou sofrem uma ferida.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 2,
+                  "text": "Cobre uma área com uma névoa impenetrável. A dificuldade de testes que dependam da visão aumenta em 1."
+                },
+                {
+                  "at": 4,
+                  "text": "Tenta fugir. Se os Maculados não alcançarem o 5° sucesso até o fim do próximo turno de Maculados, ela escapa."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 218"
+            }
+          },
+          "id": "13227ca2b7a8eced"
+        },
+        {
+          "key": "challenge-megera",
+          "data": {
+            "name": "Megera",
+            "type": "challenge",
+            "system": {
+              "category": "Amaldiçoado",
+              "description": "Essas criaturas ardilosas e cruéis vivem para arruinar as vidas de indivíduos ou comunidades inteiras. Megeras, uma vez humanas, são motivadas por ressentimento ou ódio àqueles que as evitaram, maltrataram e isolaram. Transformadas nos próprios monstros que um dia foram acusadas de serem, elas só desejam vingança.",
+              "goal": 8,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 2,
+                "influence": 1,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 2
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 7,
+                  "text": "Distrai você. O Maculado que acabou de agir deve reagir com razão ou subterfúgio (5) ou sofrer confusão.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Conjura uma revoada de corvos ou insetos para atacá-lo. Todos os Maculados reagem com precisão ou força (5) ou sofrem uma ferida.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Cobre uma área com uma névoa impenetrável. A dificuldade de testes que dependam da visão aumenta em 1."
+                },
+                {
+                  "at": 6,
+                  "text": "Libera uma onda de energia sombria. Todos os Maculados sofrem exaustão e devem reagir com vontade (6) ou sofrer uma ferida."
+                },
+                {
+                  "at": 8,
+                  "text": "Antes de morrer, amaldiçoa o Maculado que deu o golpe final. A Escuridão ganha um revés que pode usar contra ele a qualquer momento no futuro."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 219"
+            }
+          },
+          "id": "1ab41ce3608383a3"
+        },
+        {
+          "key": "challenge-bruxa",
+          "data": {
+            "name": "Bruxa",
+            "type": "challenge",
+            "system": {
+              "category": "Amaldiçoado",
+              "description": "Bruxas são tão antigas e poderosas que nenhum traço de humanidade permanece nelas. Sua mera presença pode estragar colheitas, adoecer vilarejos inteiros e mergulhar as pessoas em desespero.",
+              "goal": 11,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 3,
+                "influence": 2,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 3
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 7,
+                  "text": "Distrai você. O Maculado que acabou de agir deve reagir com razão (5) ou sofrer confusão.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Conjura uma revoada de corvos ou insetos para atacá-lo. Todos os Maculados reagem com precisão ou força (5) ou sofrem uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Devora parte de você. O Maculado que acabou de agir deve reagir com razão (6) ou apagar um traço de personalidade. Um novo traço pode ser escrito no mesmo espaço mais tarde, mas aquela parte dele nunca voltará.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 2,
+                  "text": "Cobre uma área com uma névoa impenetrável. A dificuldade de testes que dependam da visão aumenta em 1."
+                },
+                {
+                  "at": 5,
+                  "text": "Libera uma onda de energia sombria. Todos os Maculados sofrem exaustão e devem reagir com vontade (6) ou sofrer uma ferida."
+                },
+                {
+                  "at": 9,
+                  "text": "Camufla-se perfeitamente com o ambiente, ficando completamente invisível."
+                },
+                {
+                  "at": 11,
+                  "text": "Amaldiçoa você antes de morrer. A Escuridão ganha um revés para cada Maculado e pode utilizá-lo a qualquer momento no futuro."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 220"
+            }
+          },
+          "id": "8ee8cb20526c1c97"
+        },
+        {
+          "key": "challenge-poltergeist",
+          "data": {
+            "name": "Poltergeist",
+            "type": "challenge",
+            "system": {
+              "category": "Caído",
+              "description": "Poltergeists são espíritos inquietos, restos etéreos de quem foram em vida. Eles se manifestam por meio de sons repentinos, quedas bruscas de temperatura e surtos violentos de fúria nos quais arremessam objetos usando energia psíquica.",
+              "goal": 5,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 1,
+                "influence": 1,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 0
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 8,
+                  "text": "Força você a viver seu tormento. Todos os Maculados reagem com vontade (5) ou sofrem ansiedade.",
+                  "exact": false
+                },
+                {
+                  "at": 11,
+                  "text": "Arremessa objetos com força violenta. Todos os Maculados reagem com precisão (5) ou sofrem uma ferida.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Tenta possuir um Maculado. O Maculado reage com vontade (5) ou perde o seu próximo turno. Durante esse período, o Poltergeist grita o seu tormento, controlando o Maculado como um fantoche."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "REGRAS ESPECIAIS No início do desafio, o Poltergeist é incorpóreo. Ele não pode interagir fisicamente com os Maculados, que não podem tocá-lo. É possível forçá-lo a tornar-se corpóreo usando salitre ou as heranças sombrias de modo sagaz, ou convencendo-o a se manifestar de forma física.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 224"
+            }
+          },
+          "id": "d02d19adc4b2dd83"
+        },
+        {
+          "key": "challenge-retornado",
+          "data": {
+            "name": "Retornado",
+            "type": "challenge",
+            "system": {
+              "category": "Caído",
+              "description": "Retornados são pessoas mortas injustamente, devolvidas ao mundo dos vivos para se vingar de seus assassinos. Violentos e implacáveis, liberam sua fúria contra tudo o que encontram, sem qualquer preocupação com o dano causado.",
+              "goal": 7,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 1,
+                "will": 2,
+                "influence": 1,
+                "reason": 1,
+                "precision": 1,
+                "subterfuge": 0
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Conjura imagens de sua morte em sua mente. Todos os Maculados reagem com vontade (6) ou sofrem ansiedade.",
+                  "exact": false
+                },
+                {
+                  "at": 8,
+                  "text": "Arremessa objetos contra você com força violenta. O Maculado que acabou de agir sofre uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 11,
+                  "text": "Faz com que sintam a dor que ele sentiu em sua morte injusta. Feridas terríveis rasgam a pele de vocês: todos os Maculados sofrem uma ferida. Eles também reagem com vontade (6) ou sofrem medo.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Abandona seu corpo e torna-se incorpóreo, se ainda não estava."
+                },
+                {
+                  "at": 6,
+                  "text": "Drena sua força vital com presença dele. Todos os Maculados sofrem exaustão."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "REGRAS ESPECIAIS Um Retornado frequentemente se manifesta voltando a habitar seu próprio corpo. Por essa razão, ele normalmente é material, embora possa abandonar o corpo por vontade própria para tornar-se incorpóreo.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 225"
+            }
+          },
+          "id": "2aa21f64fe855867"
+        },
+        {
+          "key": "challenge-martir-guardiao",
+          "data": {
+            "name": "Mártir Guardião",
+            "type": "challenge",
+            "system": {
+              "category": "Caído",
+              "description": "Mártires Guardiões estão entre os poucos que se tornam Caídos por escolha. Dedicados à proteção de um lugar ou objeto, submetem-se a um processo de mumificação autoimposta, transformando seus corpos em suas prisões. Sua questão não resolvida é a eterna defesa daquilo que prometeram proteger.",
+              "goal": 10,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 2,
+                "will": 2,
+                "influence": 2,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 2
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 5,
+                  "text": "Conjura visões de sua mumificação voluntária para dissuadi-los de prosseguir. Todos os Maculados reagem com vontade (6) ou sofrem medo.",
+                  "exact": false
+                },
+                {
+                  "at": 7,
+                  "text": "Drena sua força vital com sua presença. O Maculado que acabou de agir sofre exaustão.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Corre em sua direção e arremessa objetos com pura força de vontade. O Maculado que acabou de agir sofre uma ferida.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Pula contra um Maculado, causando uma ferida."
+                },
+                {
+                  "at": 6,
+                  "text": "Ativa um efeito de dado da escuridão à sua escolha."
+                },
+                {
+                  "at": 9,
+                  "text": "Muda de estilo de luta: a dificuldade de testes de precisão torna-se +1."
+                },
+                {
+                  "at": 10,
+                  "text": "Agradece aos Maculados por livrá-lo de seu voto. Cada Maculado cura uma ferida."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "REGRAS ESPECIAIS Um Mártir Guardião está permanentemente preso a seu corpo e nunca pode tornar-se incorpóreo.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 226"
+            }
+          },
+          "id": "e507bd023280bb1f"
+        },
+        {
+          "key": "challenge-atado",
+          "data": {
+            "name": "Atado",
+            "type": "challenge",
+            "system": {
+              "category": "Feérico",
+              "description": "Atados são humanos que celebraram um pacto com um Feérico voluntariamente e ganharam uma porção de seu poder. Embora pareçam humanos, eles são motivados exclusivamente por uma ganância sem fim.",
+              "goal": 5,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 1,
+                "influence": 1,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 1
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 7,
+                  "text": "Conjura ilusões que desorientam seus sentidos. Todos os Maculados reagem com razão (6) ou sofrem confusão.",
+                  "exact": false
+                },
+                {
+                  "at": 11,
+                  "text": "Lança-se contra você com velocidade e força sobrenaturais, causando uma ferida. Seu corpo, despreparado para lidar com tamanha força, estala e sofre visivelmente.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 5,
+                  "text": "É possuído brevemente pelo Feérico que o corrompeu. Falando com sua voz, o Feérico oferece um pacto aos Maculados: eles sempre saberão a localização dele, e ele poderá ver e ouvir através de seus sentidos. Qualquer um que aceite saberá onde o Feérico está, mas estará sujeito às regras especiais de pacto vinculante e sentidos distantes."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "REGRAS ESPECIAIS\n\nPacto vinculante: Quebrar um pacto com um Feérico permite que ele cause uma ferida ou aplique uma condição em você a cada dia, não importa onde esteja.\n\nSentidos distantes: Um Feérico pode ver e ouvir através dos sentidos de qualquer pessoa com quem tenha feito um pacto. Bloquear isso por uma cena exige um teste difícil (6) de vontade.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 230"
+            }
+          },
+          "id": "15106121ae6be4ea"
+        },
+        {
+          "key": "challenge-apanhador",
+          "data": {
+            "name": "Apanhador",
+            "type": "challenge",
+            "system": {
+              "category": "Feérico",
+              "description": "Apanhadores roubam recém-nascidos de seus berços, substituindo-os por Trocados — idênticos em aparência, mas hostis e difíceis de lidar. Algum tempo depois, eles retornam para os pais desesperados, enlutados pela perda do amor de seu filho, e dizem que o bebê está sob uma maldição. Eles se oferecem para “curar” a criança, sob a condição de que os pais concordem em cumprir com seus pedidos no futuro.",
+              "goal": 9,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 2,
+                "influence": 0,
+                "reason": 2,
+                "precision": 0,
+                "subterfuge": 2
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Provoca um revés à escolha da Escuridão.",
+                  "exact": false
+                },
+                {
+                  "at": 9,
+                  "text": "Conjura ilusões que desorientam seus sentidos. Todos os Maculados reagem com razão (6) ou sofrem confusão.",
+                  "exact": false
+                }
+              ],
+              "triggers": [],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "REGRAS ESPECIAIS\n\nDesmascarando um Apanhador: Tocar o Trocado de um Apanhador com ferro frio imediatamente revela sua forma verdadeira: uma criatura gigante com a aparência de um feto grotesco, mas inofensiva.\n\nResolvendo esse desafio: Os sucessos necessários para completar esse desafio não se limitam ao confronto direto. Use sucessos iniciais para acalmar e conversar com os pais, sucessos do meio da trilha para narrar uma investigação ou um plano para localizar o Apanhador e a criança, e os finais para o confronto final.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 231"
+            }
+          },
+          "id": "c37f8ba9007667f1"
+        },
+        {
+          "key": "challenge-sussurrador",
+          "data": {
+            "name": "Sussurrador",
+            "type": "challenge",
+            "system": {
+              "category": "Feérico",
+              "description": "Sussurradores são feéricos extremamente poderosos, especialistas em explorar a ganância para aprisionar suas vítimas. Encontrar com um Sussurrador frequentemente significa também ter que enfrentar uma horda de servos dedicados, dispostos a fazer qualquer coisa para protegê-lo.",
+              "goal": 11,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 2,
+                "influence": 2,
+                "reason": 2,
+                "precision": 1,
+                "subterfuge": 2
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 5,
+                  "text": "Conjura ilusões que desorientam seus sentidos. Todos os Maculados reagem com razão (6) ou sofrem confusão.",
+                  "exact": false
+                },
+                {
+                  "at": 8,
+                  "text": "Mostra a você o sofrimento daqueles que servem a ele. O Maculado que acabou de agir marca vergonha ou raiva, à escolha dele.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Rouba um segredo de sua mente, algo que você deseja desesperadamente manter escondido. O Maculado que acabou de agir revela esse segredo à Escuridão.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 2,
+                  "text": "Contra-ataca ou investe contra um Maculado, causando uma ferida."
+                },
+                {
+                  "at": 5,
+                  "text": "Comanda seus servos para atacar. Todos os Maculados reagem com força (5) ou sofrem uma ferida."
+                },
+                {
+                  "at": 9,
+                  "text": "Assume a aparência de um de seus servos. De agora em diante, se um Maculado atacá-lo e tirar um resultado ímpar, ele acerta o alvo errado. Se o resultado for par, o efeito termina."
+                },
+                {
+                  "at": 11,
+                  "text": "Oferece revelar um segredo sobre a verdadeira natureza da Escuridão, mas, em troca, você deve deixá-lo ir e aceitar os efeitos das regras especiais pacto vinculante e sentidos distantes."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 232"
+            }
+          },
+          "id": "aff2d298463c7f0e"
+        },
+        {
+          "key": "challenge-desfeito",
+          "data": {
+            "name": "Desfeito",
+            "type": "challenge",
+            "system": {
+              "category": "Feroz",
+              "description": "Esses seres miseráveis estão presos entre suas formas humanas e bestiais. Seus músculos e tendões estão rompidos, seus ossos, desalinhados, e seus dentes são parte humanos, parte animais. Enlouquecidos por dor e fome, lançam-se cegamente contra qualquer um a seu alcance.",
+              "goal": 6,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 2,
+                "will": 0,
+                "influence": 0,
+                "reason": 0,
+                "precision": 1,
+                "subterfuge": 0
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 8,
+                  "text": "Investe contra você em um redemoinho de garras e presas. O Maculado que acabou de agir sofre exaustão e uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Morde você e o prende com suas presas. O Maculado que acabou de agir sofre uma ferida e deve reagir com força (5) para se libertar, ou terá que reagir novamente no início de seu próximo turno para evitar sofrer outra ferida.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 6,
+                  "text": "Enlouquecido pela dor, ele rasga sua própria carne e arranca sua artéria carótida. Cada Maculado deve reagir com vontade (6) ou sofre ansiedade ou medo, à sua escolha."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 236"
+            }
+          },
+          "id": "5e36ed2874ad53e5"
+        },
+        {
+          "key": "challenge-predador",
+          "data": {
+            "name": "Predador",
+            "type": "challenge",
+            "system": {
+              "category": "Feroz",
+              "description": "Predadores são Ferozes em sua forma completa. Normalmente humanos, sob a luz da lua, transformam-se em bestas aterrorizantes que desejam carne humana. Sua força é quase imparável e sua fome nunca pode ser saciada.",
+              "goal": 8,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 2,
+                "will": 1,
+                "influence": 0,
+                "reason": 0,
+                "precision": 2,
+                "subterfuge": 0
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Contra-ataca a cada golpe, sem deixar que você descanse. O Maculado que acabou de agir sofre exaustão.",
+                  "exact": false
+                },
+                {
+                  "at": 8,
+                  "text": "Investe contra você em um redemoinho de garras e presas. O Maculado que acabou de agir sofre medo e uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Morde você e o prende com suas presas. O Maculado que acabou de agir sofre uma ferida e deve reagir com força (5) para se libertar, ou terá que reagir novamente no início de seu próximo turno para evitar sofrer outra ferida.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Emite um som entre um uivo e um rosnado. Todos os Maculados reagem com vontade (5) ou sofrem medo."
+                },
+                {
+                  "at": 6,
+                  "text": "Ergue um Maculado e arremessa-o contra outro com força brutal. Ambos sofrem uma ferida."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "REGRAS ESPECIAIS Forma humana: Quando não estiver transformado, um Feroz é indistinguível de um humano normal. Ele pode ser aprisionado ou mesmo morto com 1 sucesso. Ele não tem qualquer lembrança de sua transformação, embora possa suspeitar de algo com base em seu estado quando retorna a si.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 237"
+            }
+          },
+          "id": "c2ce414790f98914"
+        },
+        {
+          "key": "challenge-amalgama",
+          "data": {
+            "name": "Amálgama",
+            "type": "challenge",
+            "system": {
+              "category": "Feroz",
+              "description": "Alguns Ferozes transformaram-se tantas vezes que perderam qualquer traço de humanidade. Um Amálgama é uma massa de carne, presas, ossos e garras. Quase não é possível discernir sua anatomia, animada por pura ferocidade.",
+              "goal": 11,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 3,
+                "will": 1,
+                "influence": 1,
+                "reason": 0,
+                "precision": 2,
+                "subterfuge": 1
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Avança, com suas presas e garras. O Maculado que acabou de agir sofre exaustão.",
+                  "exact": false
+                },
+                {
+                  "at": 8,
+                  "text": "Rola em sua direção com membros afiados. O Maculado que acabou de agir sofre medo e uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Agarra você com força. O Maculado que acabou de agir sofre uma ferida e deve reagir com força (5) para se libertar, ou terá que reagir novamente no início de seu próximo turno para evitar sofrer outra ferida.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 1,
+                  "text": "Começa a se retorcer de forma horripilante na sua frente. Todos os Maculados reagem com vontade (6) ou sofrem medo."
+                },
+                {
+                  "at": 5,
+                  "text": "Fixa um de seus muitos olhos em você. É um olho humano, chorando e cheio de terror. O Maculado que acabou de agir sofre ansiedade e confusão."
+                },
+                {
+                  "at": 9,
+                  "text": "Divide-se em muitas massas distintas. A dificuldade de testes de subterfúgio torna-se +2."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 238"
+            }
+          },
+          "id": "a890a3e5e27da874"
+        },
+        {
+          "key": "challenge-troll",
+          "data": {
+            "name": "Troll",
+            "type": "challenge",
+            "system": {
+              "category": "Silvestre",
+              "description": "Trolls assombram lugares de passagem, como encruzilhadas isoladas e pontes antigas, onde ficam à espreita. Dotados de uma força aterradora e um intelecto cruel, eles emboscam viajantes, devoram-nos e acumulam seus pertences como troféus macabros.",
+              "goal": 5,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 1,
+                "will": 0,
+                "influence": 0,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 1
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Arremessa um pedregulho ou toco de árvore contra você. Todos os Maculados reagem com precisão ou força (5) ou sofrem uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Invoca raízes para emaranhar suas pernas. O Maculado que acabou de agir sofre uma ferida e deve reagir com precisão (5), ou não poderá se mover de sua posição atual em seu próximo turno.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 1,
+                  "text": "Profere um enigma dissonante em uma língua antiga. Todos os Maculados reagem com razão ou subterfúgio (5) ou sofrem confusão."
+                },
+                {
+                  "at": 4,
+                  "text": "Entra num acesso de fúria violenta e implacável. O modificador de testes de força aumenta em 2."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 242"
+            }
+          },
+          "id": "b66242fa7401d029"
+        },
+        {
+          "key": "challenge-apodrecido",
+          "data": {
+            "name": "Apodrecido",
+            "type": "challenge",
+            "system": {
+              "category": "Silvestre",
+              "description": "Nascidos da fusão de cadáveres e raízes emaranhadas, gerados pela decomposição e pelo ódio da terra, Apodrecidos rastejam entre as árvores, arrastando seus corpos deformados em uma caçada incessante por carne.",
+              "goal": 8,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 2,
+                "will": 1,
+                "influence": 0,
+                "reason": 1,
+                "precision": 1,
+                "subterfuge": 1
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Se retorce em espasmos grotescos, arrastando-se até você. O Maculado que acabou de agir sofre medo.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Invoca raízes para emaranhar suas pernas. O Maculado que acabou de agir sofre uma ferida e deve reagir com precisão (5), ou não poderá se mover de sua posição atual em seu próximo turno.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Derrete-se em uma massa disforme e o engolfa. O Maculado que acabou de agir sofre uma ferida e deve reagir com força (5) para libertar-se, ou terá que reagir novamente no início de seu próximo turno para evitar sofrer outra ferida.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Libera uma nuvem de esporos venenosos. Todos os Maculados sofrem exaustão."
+                },
+                {
+                  "at": 6,
+                  "text": "Divide-se em muitas massas distintas. O modificador de testes de precisão e subterfúgio aumenta em 2."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 243"
+            }
+          },
+          "id": "db96bb1f05a96319"
+        },
+        {
+          "key": "challenge-rancor-ancestral",
+          "data": {
+            "name": "Rancor Ancestral",
+            "type": "challenge",
+            "system": {
+              "category": "Silvestre",
+              "description": "Rancores ancestrais nascem da profanação de lugares naturais. Eles infectam criaturas nobres, como grandes cervos, transformando-as horrivelmente em guardiões de imensa força e resistência.",
+              "goal": 10,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 2,
+                "will": 2,
+                "influence": 1,
+                "reason": 0,
+                "precision": 2,
+                "subterfuge": 0
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Ataca você com violência descomunal. O Maculado que acabou de agir sofre exaustão ou uma ferida, à escolha dele.",
+                  "exact": false
+                },
+                {
+                  "at": 8,
+                  "text": "Invoca raízes para emaranhar suas pernas. O Maculado que acabou de agir sofre uma ferida e deve reagir com precisão (5), ou não poderá se mover de sua posição atual em seu próximo turno.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Grita, um som entre um berro e o grito de uma donzela. Todos os Maculados devem reagir com vontade (6) ou sofrer medo.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Libera uma nuvem de esporos venenosos. Todos os Maculados sofrem exaustão."
+                },
+                {
+                  "at": 6,
+                  "text": "Anima as árvores à sua volta — elas chicoteiam e atacam. Todos os Maculados reagem com precisão (6) ou sofrem uma ferida."
+                },
+                {
+                  "at": 9,
+                  "text": "Ativa um efeito de dado da escuridão à sua escolha."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 244"
+            }
+          },
+          "id": "66ef282c60faa710"
+        },
+        {
+          "key": "challenge-incubo",
+          "data": {
+            "name": "Íncubo",
+            "type": "challenge",
+            "system": {
+              "category": "Sombra",
+              "description": "Íncubos são criaturas insidiosas e repulsivas que rastejam sobre o peito das pessoas adormecidas durante a noite, provocando visões horríveis e alimentando-se de seu terror. Embora seja raro um Íncubo matar alguém, sua presença pode levar as vítimas à beira do colapso.",
+              "goal": 5,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 1,
+                "influence": 0,
+                "reason": 0,
+                "precision": 1,
+                "subterfuge": 1
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 8,
+                  "text": "Salta contra você, o toque dele gela até seus ossos. O Maculado que acabou de agir sofre uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 11,
+                  "text": "Agarra-se a você, causando pesadelos e alucinações. O Maculado que acabou de agir sofre medo e deve reagir com vontade (6) ou sofrer também ansiedade.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 2,
+                  "text": "Desperta a pessoa que está sendo assombrada, que tem uma reação agressiva, em pânico. testes contra o alvo são fáceis (4), mas ele tentará atacar qualquer um na sua linha de visão."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 248"
+            }
+          },
+          "id": "0c7f04cc41be04d1"
+        },
+        {
+          "key": "challenge-titereiro",
+          "data": {
+            "name": "Titereiro",
+            "type": "challenge",
+            "system": {
+              "category": "Sombra",
+              "description": "Nascidos do trauma infligido a uma alma inocente, os Titereiros tomam forma na sombra de suas vítimas e controlam seus corpos como se fossem marionetes sem vida. Eles forçam seus hospedeiros a reviver os abusos sofridos, atraindo novos algozes que, sem saber, estão caindo em uma armadilha. Assim que a isca tenha cumprido seu propósito, a Sombra revela-se e devora os algozes. Embora possa parecer uma forma distorcida de vingança, Titereiros nunca libertam suas marionetes. Eles as consomem devagar, drenando-as dia após dia, até que morram de exaustão.",
+              "goal": 7,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 2,
+                "influence": 0,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 1
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 7,
+                  "text": "Fala com a voz de sua marionete, implorando por misericórdia. Todos os Maculados reagem com vontade (6) ou sofrem ansiedade, confusão ou vergonha, à sua escolha.",
+                  "exact": false
+                },
+                {
+                  "at": 10,
+                  "text": "Libera uma tempestade de tentáculos e garras de sombras. Todos os Maculados reagem com precisão (6) ou sofrem uma ferida.",
+                  "exact": false
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Preenche o ar com um frio sobrenatural. Todos os Maculados reagem com vontade (6) ou sofrem exaustão."
+                },
+                {
+                  "at": 6,
+                  "text": "Força sua marionete a levar algo afiado até a própria garganta."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "REGRAS ESPECIAIS O caminho mais difícil: Matar a marionete exige somente 1 sucesso e mata o Titereiro instantaneamente. Completar o desafio sem matar a marionete elimina o Titereiro e liberta a vítima de seu controle.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 249"
+            }
+          },
+          "id": "32f8a8b060256898"
+        },
+        {
+          "key": "challenge-faminto",
+          "data": {
+            "name": "Faminto",
+            "type": "challenge",
+            "system": {
+              "category": "Sombra",
+              "description": "Famintos são Sombras poderosas que assombram grandes áreas habitadas, diminuindo lentamente a temperatura e alimentando-se do desespero de suas vítimas. Pessoas capturadas em seu alcance são atormentadas pelo frio, pela paranoia e a fome, morrendo lentamente à medida que o Faminto se fortalece.",
+              "goal": 4,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 1,
+                "influence": 1,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 0
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Influencia pessoas na área infestada, tornando-as hostis a você.",
+                  "exact": false
+                }
+              ],
+              "triggers": [],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "Gatilho sem caixa fixa: Faz a temperatura cair drasticamente, espalhando paranoia. A dificuldade em todos os testes aumenta em 1.\n\nREGRAS ESPECIAIS\n\nOs quatro loci: Cada Faminto ancora sua essência a quatro objetos escondidos na área que assombra, os quais devem ser destruídos para completar o desafio.\n\nEncontrando um locus: Escuridão, peça por testes de investigação entre um locus e o próximo. Construa tensão e destaque a paranoia crescente.\n\nIdentificando os loci: Cada locus irradia um frio tão intenso que causa uma ferida em quem o toca sem cobrir suas mãos. Frequentemente estão atrelados a eventos traumáticos, como a arma usada em um assassinato ou uma carta de despedida.\n\nDestruindo um locus: Destruir um locus é um teste normal (5), mas sempre ativa um efeito e aumenta a dificuldade para destruir o próximo.\n\nReunindo os loci: Maculados podem coletar múltiplos loci e destruir todos simultaneamente — embora talvez não percebam isso de primeira.",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 250"
+            }
+          },
+          "id": "da704f963bd0ac73"
+        },
+        {
+          "key": "challenge-sangue-fresco",
+          "data": {
+            "name": "Sangue-Fresco",
+            "type": "challenge",
+            "system": {
+              "category": "Vampiro",
+              "description": "Esses vampiros transformaram-se recentemente e ainda se apegam à identidade que tinham em vida. São criaturas astutas que, quando encurraladas, tornam-se agressivas e perigosas.",
+              "goal": 6,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 1,
+                "will": 1,
+                "influence": 0,
+                "reason": 0,
+                "precision": 1,
+                "subterfuge": 0
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 8,
+                  "text": "Transforma-se em uma revoada de morcegos. Todos os Maculados reagem com vontade (6) ou sofrem confusão.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Morde você e drena seu sangue, alimentando-se de sua força vital. O Maculado que acabou de agir sofre exaustão e uma ferida.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 5,
+                  "text": "Tenta fugir. Se os Maculados não alcançarem o 6° sucesso até o fim do próximo turno de Maculados, ele escapa."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 254"
+            }
+          },
+          "id": "a369c26e57c2c847"
+        },
+        {
+          "key": "challenge-sangue-nobre",
+          "data": {
+            "name": "Sangue-Nobre",
+            "type": "challenge",
+            "system": {
+              "category": "Vampiro",
+              "description": "Sangues-nobres são Vampiros há décadas. Refinados e poderosos, possuem uma compreensão mais profunda de seus poderes e instintos. Calculistas e jamais imprudentes, são adversários mortais, tanto física quanto mentalmente.",
+              "goal": 9,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 1,
+                "influence": 1,
+                "reason": 1,
+                "precision": 1,
+                "subterfuge": 2
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 6,
+                  "text": "Transforma-se em uma revoada de morcegos. Todos os Maculados reagem com vontade (6) ou sofrem confusão.",
+                  "exact": false
+                },
+                {
+                  "at": 8,
+                  "text": "Morde você e drena seu sangue, alimentando-se de sua força vital. O Maculado que acabou de agir sofre exaustão e uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Dissolve-se em uma forma nebulosa, tornando-se intangível. Até o fim do próximo turno, interações físicas com ele são impossíveis.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Contra-ataca, saltando contra um Maculado e causando uma ferida."
+                },
+                {
+                  "at": 6,
+                  "text": "Ativa um efeito de dado da escuridão à sua escolha."
+                },
+                {
+                  "at": 8,
+                  "text": "Tenta fugir. Se os Maculados não alcançarem o 9° sucesso até o fim do próximo turno de Maculados, ele escapa."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 255"
+            }
+          },
+          "id": "b8be09b180da0ed6"
+        },
+        {
+          "key": "challenge-sangue-anciao",
+          "data": {
+            "name": "Sangue-Ancião",
+            "type": "challenge",
+            "system": {
+              "category": "Vampiro",
+              "description": "Sangue-anciões são a mais alta expressão de poder vampírico. Viram impérios nascerem e morrerem; para eles, uma vida humana é apenas um piscar de olhos. Sua carne é de mármore, seu coração é de pedra e sua não vida é sangue.",
+              "goal": 12,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 1,
+                "will": 1,
+                "influence": 2,
+                "reason": 1,
+                "precision": 2,
+                "subterfuge": 2
+              },
+              "darkness": true,
+              "effects": [
+                {
+                  "at": 4,
+                  "text": "Transforma-se em uma revoada de morcegos. Todos os Maculados reagem com vontade (6) ou sofrem confusão.",
+                  "exact": false
+                },
+                {
+                  "at": 6,
+                  "text": "Morde você e drena seu sangue, alimentando-se de sua força vital. O Maculado que acabou de agir sofre exaustão e uma ferida.",
+                  "exact": false
+                },
+                {
+                  "at": 8,
+                  "text": "Dissolve-se em uma forma nebulosa, tornando-se intangível. Até o fim do próximo turno, interações físicas com ele são impossíveis.",
+                  "exact": false
+                },
+                {
+                  "at": 12,
+                  "text": "Invade a mente de um Maculado e provoca seu impulso.",
+                  "exact": true
+                }
+              ],
+              "triggers": [
+                {
+                  "at": 2,
+                  "text": "Contra-ataca, saltando contra um Maculado e causando uma ferida."
+                },
+                {
+                  "at": 5,
+                  "text": "Ativa um efeito de dado da escuridão à sua escolha."
+                },
+                {
+                  "at": 9,
+                  "text": "Transforma-se em um morcego monstruoso imenso. O modificador de todos os testes de força e vontade agora é +2."
+                },
+                {
+                  "at": 11,
+                  "text": "Ri com deleite, animado por se sentir desafiado novamente. Todos os Maculados sofrem medo."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "",
+              "reference": "Livro Básico 1.0, p. 256"
+            }
+          },
+          "id": "a693ea302c816d2e"
+        },
+        {
+          "key": "challenge-baile-da-corte",
+          "data": {
+            "name": "Baile da Corte",
+            "type": "challenge",
+            "system": {
+              "category": "Desafio",
+              "description": "Um baile na corte pode ser um desafio assustador. Como em um duelo, cada detalhe e gesto tem um peso. Como em um campo de batalha, cada decisão pode mudar alianças e a maré política.",
+              "goal": 5,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 0,
+                "influence": 1,
+                "reason": 1,
+                "precision": 0,
+                "subterfuge": 1
+              },
+              "darkness": false,
+              "effects": [],
+              "triggers": [
+                {
+                  "at": 3,
+                  "text": "Você se envolve em assuntos fúteis, como valsas intermináveis ​ou conversas totalmente sem sentido. Todos os Maculados reagem com vontade, razão ou influência (5), ou sofrem confusão."
+                },
+                {
+                  "at": 5,
+                  "text": "Você atinge seu objetivo, mas se isso envolver uma aliança com alguém presente no baile, essa pessoa exigirá algo em troca."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "",
+              "setbackGuide": "Você sente que cada gesto seu está sendo julgado. — Ansiedade\nA duração prolongada do evento esgota sua vontade. — Exaustão\nVocê é humilhado na frente de figuras importantes. — Vergonha\nVocê teme que suas verdadeiras intenções tenham sido descobertas. — Medo\nVocê não consegue perceber os verdadeiros propósitos de ninguém. — Confusão\nVocê é olhado com desdém. — Raiva\nVocê sofre um acidente e se machuca. — Ferida",
+              "reference": "Livro Básico 1.0, p. 259"
+            }
+          },
+          "id": "5772db9eb40d4695"
+        },
+        {
+          "key": "challenge-duelo",
+          "data": {
+            "name": "Duelo",
+            "type": "challenge",
+            "system": {
+              "category": "Desafio",
+              "description": "Um duelo é o tipo mais pessoal de confronto. É um embate entre dois indivíduos em que cada movimento é permeado de tensão. Os riscos podem ser altos: honra, vingança ou um pacto vinculativo.",
+              "goal": 6,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 1,
+                "will": 1,
+                "influence": 1,
+                "reason": 0,
+                "precision": 1,
+                "subterfuge": 1
+              },
+              "darkness": false,
+              "effects": [],
+              "triggers": [
+                {
+                  "at": 1,
+                  "text": "Acerta um golpe durante uma troca próxima, causando uma ferida."
+                },
+                {
+                  "at": 3,
+                  "text": "Fica sério. A dificuldade em todos os testes aumenta em 1."
+                },
+                {
+                  "at": 5,
+                  "text": "Tenta desarmá-lo e é bem-sucedido, a menos que você reaja com precisão (5)."
+                }
+              ],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "CONSELHO\n\nEscuridão, encerre o desafio no 2° sucesso se o oponente for inexperiente, no 4° se for experiente, ou no 6° se for excepcional.",
+              "setbackGuide": "Seu oponente mantém a pressão. — Ansiedade\nVocê começa a ficar fatigado. — Exaustão\nUm erro faz você parecer inexperiente. — Vergonha\nSeu oponente é mais habilidoso que o esperado. — Medo\nAs fintas do oponente tiram a sua concentração. — Confusão\nVocê é provocado e perde o controle. — Raiva\nVocê é atingido por um ataque preciso. — Ferida",
+              "reference": "Livro Básico 1.0, p. 260"
+            }
+          },
+          "id": "7f5309501dd79ad4"
+        },
+        {
+          "key": "challenge-investigacao",
+          "data": {
+            "name": "Investigação",
+            "type": "challenge",
+            "system": {
+              "category": "Desafio",
+              "description": "Preconceito, mentiras e desconfiança são obstáculos que um Guardião deve aprender a superar. Durante uma investigação, pistas são coletadas, testemunhas são interrogadas e tenta-se dar sentido ao caos, na esperança de que a verdade venha à tona.",
+              "goal": 4,
+              "manual": 0,
+              "round": 1,
+              "modifiers": {
+                "strength": 0,
+                "will": 0,
+                "influence": 0,
+                "reason": 1,
+                "precision": 1,
+                "subterfuge": 1
+              },
+              "darkness": false,
+              "effects": [],
+              "triggers": [],
+              "acknowledged": [],
+              "contributions": [],
+              "specialRules": "CONSELHO\n\nReveses criativos: Em uma investigação, impor condições ou causar ferimentos pode ser menos importante do que complicar a história. Evidências-chave — como um pergaminho antigo – podem estar danificadas, ou os Maculados podem perceber que o tempo está se esgotando.\n\nA escolha certa: Se os Maculados fizerem a coisa certa (por exemplo, usar pó de ferro frio onde um Feérico passou), marque um sucesso.",
+              "setbackGuide": "Você teme que as pistas estejam se perdendo. — Ansiedade\nÉ difícil permanecer concentrado por tanto tempo. — Exaustão\nUm erro faz questionarem sua competência. — Vergonha\nVocê percebe o quão perigoso isso é. — Medo\nAlgo não faz sentido. — Confusão\nUma testemunha tira você do sério. — Raiva\nVocê se machuca sem querer. — Ferida",
+              "reference": "Livro Básico 1.0, p. 261"
+            }
+          },
+          "id": "4f676aab6c36bc21"
+        }
+      ]
+    },
+    {
+      "name": "vileborn-core-setting",
+      "label": {
+        "pt-BR": "Cenário de Egas",
+        "en": "Egas setting"
+      },
+      "type": "JournalEntry",
+      "entries": [
+        {
+          "key": "journal-egas",
+          "data": {
+            "name": "Império Egas",
+            "pages": [
+              {
+                "name": "Império Egas",
+                "type": "text",
+                "text": {
+                  "format": 1,
+                  "content": "<p>O Império vive uma crise política, religiosa e material após a Escuridão ocultar o sol em 1493. Em 1498, os Maculados são recrutados pela Ordem Crepuscular para enfrentar os Detestados. A Lex Umbræ da imperatriz Victraine de Valois acentua a tensão com a Igreja Lumínica. Consulte o capítulo para a cronologia, as versões sobre a origem da Escuridão e o mapa imperial.</p><p>Referência: Livro Básico, versão 1.0, pp. 144–155. Resumo de consulta, não substitui o capítulo.</p>"
+                }
+              }
+            ]
+          },
+          "id": "bca71e741a4ea4a1"
+        },
+        {
+          "key": "journal-monte-aurelie",
+          "data": {
+            "name": "Monte Aurélie",
+            "pages": [
+              {
+                "name": "Monte Aurélie",
+                "type": "text",
+                "text": {
+                  "format": 1,
+                  "content": "<p>A fortaleza-cidadela da Ordem Crepuscular fica em Valnord. Sua disciplina militar e devoção religiosa moldam a vida dos recrutas. O grão-mestre Émeric de Valmont dirige a Ordem. Consulte o livro para a Catedral de Santa Aurélie, os demais locais e personagens notáveis.</p><p>Referência: Livro Básico, versão 1.0, pp. 156–159. Resumo de consulta, não substitui o capítulo.</p>"
+                }
+              }
+            ]
+          },
+          "id": "3572f6eccdf42055"
+        },
+        {
+          "key": "journal-valnord",
+          "data": {
+            "name": "Valnord",
+            "pages": [
+              {
+                "name": "Valnord",
+                "type": "text",
+                "text": {
+                  "format": 1,
+                  "content": "<p>Região setentrional de montanhas, fortalezas e antigas tradições de clãs. Durnheim, capital e sede da Casa de Normante, é um bastião da fronteira norte. Consulte as páginas indicadas para locais de interesse e personagens.</p><p>Referência: Livro Básico, versão 1.0, pp. 160–163. Resumo de consulta, não substitui o capítulo.</p>"
+                }
+              }
+            ]
+          },
+          "id": "21081a4341afcd34"
+        },
+        {
+          "key": "journal-cendres",
+          "data": {
+            "name": "Cendres",
+            "pages": [
+              {
+                "name": "Cendres",
+                "type": "text",
+                "text": {
+                  "format": 1,
+                  "content": "<p>O Condado Cinzento é marcado por seu passado vulcânico, pelo papel agrícola na fundação do Império e por ataques dos Detestados. As catacumbas sob os montes de Braisenoire guardam relíquias de mártires. Consulte as páginas indicadas para a região e suas figuras notáveis.</p><p>Referência: Livro Básico, versão 1.0, pp. 164–167. Resumo de consulta, não substitui o capítulo.</p>"
+                }
+              }
+            ]
+          },
+          "id": "baa52b19aa98963a"
+        },
+        {
+          "key": "journal-orvilles",
+          "data": {
+            "name": "Orvilles",
+            "pages": [
+              {
+                "name": "Orvilles",
+                "type": "text",
+                "text": {
+                  "format": 1,
+                  "content": "<p>Região de pântanos com tradições religiosas antigas que sobreviveram à Redenção Dourada. Sua capital é Sainte-Denise. Os caminhos próximos à cidade incluem figuras de argila crucificadas. Consulte o livro para locais de interesse e personagens notáveis.</p><p>Referência: Livro Básico, versão 1.0, pp. 168–171. Resumo de consulta, não substitui o capítulo.</p>"
+                }
+              }
+            ]
+          },
+          "id": "f46c39ce955e6c07"
+        },
+        {
+          "key": "journal-valois",
+          "data": {
+            "name": "Valois",
+            "pages": [
+              {
+                "name": "Valois",
+                "type": "text",
+                "text": {
+                  "format": 1,
+                  "content": "<p>O núcleo histórico do Império ocupa os vales de Valois. Aurenbourg é a capital imperial e centro da fé Lumínica. A crise contemporânea expõe disputas de poder, escassez e conflitos entre instituições. Consulte o livro para personagens e locais da capital.</p><p>Referência: Livro Básico, versão 1.0, pp. 172–175. Resumo de consulta, não substitui o capítulo.</p>"
+                }
+              }
+            ]
+          },
+          "id": "0c5fe01ef5fdc745"
+        }
+      ]
+    }
+  ]
+}
