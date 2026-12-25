@@ -251,7 +251,8 @@ export const openRollDialog = async (
       return;
     }
 
-    if (challenge && (game.user?.isGM !== true || !challenge.isCurrent())) throw new Error("VILEBORN.Challenge.Changed");
+    if (challenge && (game.user?.isGM !== true || !challenge.isCurrent()))
+      throw new Error("VILEBORN.Challenge.Changed");
 
     if (requiresGMReroll(mode, game.user?.isGM === true, request)) {
       notify.warn("VILEBORN.Roll.BlindRerollNotice");
@@ -275,6 +276,13 @@ export const openRollDialog = async (
       rollState = await snapshotImpulseRoll(actor, request, expectedPowers);
     }
 
+    if (!actor.isOwner) throw new Error("VILEBORN.Error.Permission");
+    const blindPlayer = mode === "blind" && game.user?.isGM !== true;
+    if (blindPlayer && request.kind !== "reaction" && rollState.progression.stage > 1) {
+      if (markSpent) notify.warn("VILEBORN.Power.ExplorationSpent");
+      else notify.warn("VILEBORN.Progression.BlindKeep");
+      return;
+    }
     const execution = await executeRoll(rollState, request, {
       roll: async (faces, count) => {
         const roll = await new foundry.dice.Roll(`${count}d${faces}`).evaluate();
@@ -284,8 +292,14 @@ export const openRollDialog = async (
           record: roll,
         };
       },
-      chooseReroll,
-      chooseKeep,
+      chooseReroll: (...args) => {
+        if (mode === "blind" && game.user?.isGM !== true) throw new Error("VILEBORN.Error.Permission");
+        return chooseReroll(...args);
+      },
+      chooseKeep: (...args) => {
+        if (mode === "blind" && game.user?.isGM !== true) throw new Error("VILEBORN.Error.Permission");
+        return chooseKeep(...args);
+      },
     });
 
     if (!actor.isOwner) {
@@ -294,7 +308,8 @@ export const openRollDialog = async (
       return;
     }
 
-    if (challenge && (game.user?.isGM !== true || !challenge.isCurrent())) throw new Error("VILEBORN.Challenge.Changed");
+    if (challenge && (game.user?.isGM !== true || !challenge.isCurrent()))
+      throw new Error("VILEBORN.Challenge.Changed");
     await publishRoll(actor, execution, mode, challenge?.uuid);
   } catch (error: unknown) {
     const key = error instanceof Error ? error.message : "";
