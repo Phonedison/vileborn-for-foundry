@@ -96,8 +96,11 @@ export const buildPlan = (state: CharacterState, request: RollRequest): RollPlan
   )
     throw new Error("Invalid impulse resistance");
 
-  if (request.challengeTable !== undefined && (typeof request.challengeTable !== "boolean" ||
-      (request.challengeTable && (request.kind !== "dark" || request.heritage || request.impulse))))
+  if (
+    request.challengeTable !== undefined &&
+    (typeof request.challengeTable !== "boolean" ||
+      (request.challengeTable && (request.kind !== "dark" || request.heritage || request.impulse)))
+  )
     throw new Error("Invalid challenge darkness");
   if (!DARK_THRESHOLDS.includes(request.darkness)) throw new Error("Invalid darkness threshold");
 
