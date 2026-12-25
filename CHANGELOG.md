@@ -4,6 +4,13 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
+## [0.11.1] — Visual separation (candidate)
+
+- Extract Codex Crepuscular category artwork and design references to the independent visual package; preserve the functional sheet and chat templates in the system.
+- Delegate new Item default images to Foundry and retain explicitly supplied images. Validate Item types independently of artwork.
+- Replace old system category WebP/SVG assets with neutral compatibility placeholders to preserve existing saved image URLs and the optional Core Book catalog. No document migration or module dependency.
+- Keep scoped layout styles and expose optional CSS variables for functional state/track styling. See `docs/visual-boundary.md`.
+
 ## [0.11.0] — Modular system (candidate)
 
 - Extract the Core Book catalog, installer and associated content tests to independent `vileborn-core` 0.1.0. No required modules or bundled content in the system.

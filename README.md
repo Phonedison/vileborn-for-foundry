@@ -1,10 +1,10 @@
-# Vileborn — Phase 11 / Modular system (0.11.0 candidate)
+# Vileborn — Phase 11 / Modular system (0.11.1 candidate)
 
 Unofficial private system for Foundry VTT v14. This is the development source tree, not a compiled Foundry package.
 
 ## Current scope
 
-The three-act dice engine, character state, native roll visibility, four specialized Item models, functional Item sheets and starting background integration are implemented. The creation assistant, tracked powers, social mechanics, acts/progression and GM-managed challenges are implemented. The core requires no content or theme module. The full visual identity and book/Adventure content belong to independent optional modules. This version is a candidate until the local build and Foundry acceptance tests pass.
+The three-act dice engine, character state, native roll visibility, four specialized Item models, functional Item sheets and starting background integration are implemented. The creation assistant, tracked powers, social mechanics, acts/progression and GM-managed challenges are implemented. The core requires no content or theme module. The full visual identity and book/Adventure content belong to independent optional modules. Category artwork and its design documents have been extracted to the visual package. New Items use native Foundry default artwork unless a custom image is supplied. Legacy system asset paths still serve neutral compatibility placeholders, without changing stored image paths. See `docs/visual-boundary.md`. This version is a candidate until the local build and Foundry acceptance tests pass.
 
 ## Install and validate
 
@@ -86,6 +86,6 @@ Acceptance checklist: verify a new and existing actor, world copy permissions, c
 
 ## Optional modules and upgrading from 0.10.0
 
-The system contains mechanics, data models, functional sheets, dice engine, GM tools, translations and base artwork only. Create your own world Items and challenges with no modules installed. The optional `vileborn-core` module owns the Core Book catalog and installer; `vileborn-theme` and `vileborn-apocrypha` are separate planned packages. The system does not import, activate or require any of these packages. Existing world compendia, world Items, actors, embedded Items and flags are preserved. The former system installer is no longer included; use the independent module for future installations.
+The system contains mechanics, data models, functional sheets, dice engine, GM tools, translations and neutral functional layout only. Create your own world Items and challenges with no modules installed. The optional `vileborn-core` module owns the Core Book catalog and installer; `vileborn-theme` and `vileborn-apocrypha` are separate planned packages. The system does not import, activate or require any of these packages. Existing world compendia, world Items, actors, embedded Items and flags are preserved. The former system installer is no longer included; use the independent module for future installations.
 
 For the module API, migration and acceptance checklist see `docs/modularization.md`. Keep the private book catalog outside Foundry's served Data directory. No world migrations or automatic writes are run by this release.
