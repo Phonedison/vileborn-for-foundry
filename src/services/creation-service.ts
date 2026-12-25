@@ -36,6 +36,8 @@ export const completeCreation = (
 ): Promise<void> =>
   queueCharacterUpdate(actor, async () => {
     const available = creationSources(await sources());
+    if (!actor.isOwner) throw new Error("VILEBORN.Error.Permission");
+    const beforeState = JSON.stringify(actor.characterState);
     const plan = previewCreation(actor, available, choice);
 
     if (JSON.stringify(plan) !== expected) throw new Error("VILEBORN.Creation.Changed");
@@ -66,8 +68,19 @@ export const completeCreation = (
         throw new Error("VILEBORN.Creation.Changed");
       }
 
-      if (!canCreateCharacter(actor.characterState, 0) || actor.items.contents.length !== 4)
+      if (!actor.isOwner) throw new Error("VILEBORN.Error.Permission");
+
+      if (
+        !canCreateCharacter(actor.characterState, 0) ||
+        JSON.stringify(actor.characterState) !== beforeState ||
+        actor.items.contents.length !== 4 ||
+        new Set(createdIds).size !== 4 ||
+        createdIds.some((id) => beforeIds.has(id) || !actor.items.get(id))
+      )
         throw new Error("VILEBORN.Creation.Changed");
+
+      if (plan.ids.some((id) => !available.some((item) => itemSourceId(item) === id && canUseItemDefinition(item))))
+        throw new Error("VILEBORN.Background.InvalidSelection");
 
       const origin = createdIds[0]!,
         ability = createdIds[1]!,
