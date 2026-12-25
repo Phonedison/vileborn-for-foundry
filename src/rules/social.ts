@@ -3,6 +3,7 @@ import { isCondition } from "../config/conditions.ts";
 import type { CharacterState } from "./character.ts";
 import { isFeatureBlocked, transition } from "./character.ts";
 import type { Outcome, RollPlan } from "./dice/engine.ts";
+import { evaluateKept, keepOptions } from "./dice/engine.ts";
 
 export interface Bond {
   targetUuid: string;
@@ -207,34 +208,12 @@ export const applyBondToOutcome = (plan: RollPlan, outcome: Outcome, index: numb
   if (!die || !validBondStrength(strength) || strength <= die.adjusted) return fail();
 
   const dice = outcome.dice.map((d) => (d.index === index ? { ...d, adjusted: strength } : d));
-  const candidates =
-    plan.heritage && outcome.darknessResult !== null
-      ? [
-          ...dice,
-          {
-            index: dice.length,
-            natural: outcome.darknessResult,
-            adjusted: outcome.darknessResult + plan.totalModifier,
-          },
-        ]
-      : dice;
 
-  const reaction = plan.kind === "reaction";
-  const kept = candidates.reduce((best, current) =>
-    (reaction && plan.edge === "disadvantage" ? current.adjusted < best.adjusted : current.adjusted > best.adjusted)
-      ? current
-      : best
+  const automatic = evaluateKept(plan, dice, outcome.darknessResult, outcome.darknessSetbacks);
+
+  const count = Math.min(
+    keepOptions(plan, dice, outcome.darknessResult).length,
+    Math.max(automatic.keptDice.length, outcome.keptDice?.length ?? 1)
   );
-
-  const successes = reaction ? 0 : Number(kept.adjusted >= plan.difficulty);
-  const setbacks = reaction ? 0 : Number(kept.adjusted <= plan.difficulty);
-  return {
-    ...outcome,
-    dice,
-    kept,
-    successes,
-    setbacks,
-    totalSetbacks: setbacks + outcome.darknessSetbacks,
-    reactionPassed: reaction ? kept.adjusted >= plan.difficulty : null,
-  };
+  return { ...outcome, dice, ...evaluateKept(plan, dice, outcome.darknessResult, outcome.darknessSetbacks, count) };
 };
