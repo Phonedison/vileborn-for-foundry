@@ -4,7 +4,16 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
-## [0.7.0] — Bonds, motivations and resources (candidate)
+## [0.8.0] — Acts and progression (candidate)
+
+- Persistent individual advancement records for the three acts: one approach die step, one personality, one training and one additional learned heritage Gift per act. Rapid mode allows one improvement per session and at most three of each category. Only GM controls grant advancements; existing manual character editing remains available.
+- GM can advance an individual character and synchronize selected compatible world Maculados to its current stage and session. This is forward-only, preserves individual grants, restores bonds on new acts and resets tracked ability uses on new sessions. Separate Actor updates are not a distributed transaction; retry any failed member after review.
+- Dom da Experiência increases the maximum retained character dice to two and three. The keep dialog supports choosing the number of highest eligible dice, including equality successes with setbacks. Reactions keep one die, ordinary darkness remains separate, heritage exploration includes its d12, and bond support recalculates the multi-die result. Older cards default to one kept die. Non-GM blind tests in stages 2–3 require GM execution to avoid revealing an interactive choice.
+- Additional Gifts require a matching embedded definition and are recorded independently of the starting Gift. The normal mark/impulse controls apply to all learned Gifts. Learned documents cannot be removed through the normal sheet control.
+- GM-controlled Devaneio doses, dependency rolls (d12/d8/d6, threshold 1/2/3 by stage), immediate injection healing or explicit resolution of delayed healing, and spending dependency points for narrative setbacks. Conditions and out-of-play status are preserved. Mission supply, crafting, timing of delayed healing and narrative consequences remain GM-adjudicated; no automatic mission or turn tracker is introduced.
+- 145 automated tests, 285 localization keys, no new dependencies. Full target build and Foundry acceptance remain required. Existing actors default to stage 1 and empty advancement history; reconcile manually granted historical advancements rather than replaying them.
+
+## [0.7.0] — Bonds, motivations and resources (homologated locally)
 
 - Persistent per-character social state with empty defaults for existing actors; directional bonds begin at 4, are bounded to 4–10, and are restored by the GM at the start of an act.
 - GM-adjudicated bond support on a visible roll card: replace an ordinary adjusted die result only with a higher bond value, preserve the natural roll and darkness die, recompute the outcome, and record the supporter and replacement in the existing chat message. The supporting character's mark is saved first. If the separate chat write fails, reconcile manually rather than retrying automatically.
