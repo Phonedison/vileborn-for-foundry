@@ -1,16 +1,9 @@
 # File Tree: vileborn-foundry
 
-**Generated:** 25/12/2026, 14:23:26
+**Generated:** 25/12/2026, 18:21:56
 **Root Path:** `e:\foundry-vtt\vileborn-foundry`
 
 ```
-├── 📁 artwork
-│   └── 📁 masters
-│       └── 📁 categories
-│           ├── 🖼️ ability.png
-│           ├── 🖼️ gift.png
-│           ├── 🖼️ heritage.png
-│           └── 🖼️ origin.png
 ├── 📁 content
 │   ├── 📁 core
 │   │   ├── 📁 abilities
@@ -21,17 +14,12 @@
 │   │   └── 📁 resources
 │   └── 📁 localization
 ├── 📁 docs
+│   ├── 📁 content
 │   ├── 📁 decisions
 │   │   └── 📝 ADR-001-typescript-module-syntax.md
-│   ├── 📁 design
-│   │   ├── 📝 art-002-export.md
-│   │   ├── 📝 art-003-glyphs.md
-│   │   ├── 📝 art-direction.md
-│   │   ├── ⚙️ asset-catalog.json
-│   │   ├── 📝 asset-roadmap.md
-│   │   ├── 📝 asset-specification.md
-│   │   └── 📝 color-palette.md
-│   └── 📝 filetree.md
+│   ├── 📝 filetree.md
+│   ├── 📝 modularization.md
+│   └── 📝 visual-boundary.md
 ├── 📁 public
 │   ├── 📁 assets
 │   │   ├── 📁 fonts
@@ -102,6 +90,7 @@
 │   │   └── 📄 roll-dialog.ts
 │   ├── 📁 chat
 │   │   ├── 📄 power-card.ts
+│   │   ├── 📄 roll-card-data.ts
 │   │   ├── 📄 roll-card.ts
 │   │   └── 📄 visibility.ts
 │   ├── 📁 config
@@ -159,6 +148,7 @@
 │   │   ├── 📄 challenge-service.ts
 │   │   ├── 📄 character-service.ts
 │   │   ├── 📄 creation-service.ts
+│   │   ├── 📄 item-source.ts
 │   │   ├── 📄 power-service.ts
 │   │   ├── 📄 progression-service.ts
 │   │   ├── 📄 roll-service.ts
@@ -180,6 +170,7 @@
 │   ├── 📁 utils
 │   │   ├── 📄 i18n.ts
 │   │   └── 📄 notifications.ts
+│   ├── 📄 api.ts
 │   └── 📄 vileborn.ts
 ├── 📁 tests
 │   ├── 📁 fixtures
@@ -200,9 +191,11 @@
 │   ├── 📄 item-sheet-fields.test.ts
 │   ├── 📄 item-sheet-form.test.ts
 │   ├── 📄 item-source.test.ts
+│   ├── 📄 modularization.test.ts
 │   ├── 📄 origin-data.test.ts
 │   ├── 📄 powers.test.ts
 │   ├── 📄 progression.test.ts
+│   ├── 📄 roll-card-data.test.ts
 │   ├── 📄 roll-form.test.ts
 │   ├── 📄 roll-service.test.ts
 │   ├── 📄 roll-visibility.test.ts
