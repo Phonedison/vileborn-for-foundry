@@ -2,9 +2,10 @@ import type Item from "@client/documents/item.mjs";
 import type { VilebornActor } from "../documents/actor.ts";
 import { canCreateCharacter, planCreation, type CreationChoice } from "../rules/creation.ts";
 import { queueCharacterUpdate } from "./character-service.ts";
+import { canUseItemDefinition } from "./item-source.ts";
 
 export const creationSources = (items: readonly Item[]) =>
-  items.filter((item) => !!item.id && !item.parent && item.isOwner);
+  items.filter((item) => !!item.id && !item.parent && canUseItemDefinition(item));
 
 export const previewCreation = (actor: VilebornActor, sources: readonly Item[], choice: CreationChoice) =>
   planCreation(actor.characterState, actor.items.contents.length, creationSources(sources), choice);
