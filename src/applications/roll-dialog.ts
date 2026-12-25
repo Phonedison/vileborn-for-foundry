@@ -18,6 +18,7 @@ import { reserveHeritageRoll, snapshotImpulseRoll } from "../services/power-serv
 import { executeRoll } from "../services/roll-service.ts";
 import { localize } from "../utils/i18n.ts";
 import { notify } from "../utils/notifications.ts";
+import { chooseKeep } from "./keep-dialog.ts";
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -126,8 +127,10 @@ export const openRollDialog = async (
     const dark = kind === "dark";
     const heritage = purpose === "heritage";
     const impulse = purpose === "impulse";
+
     if ((heritage && !dark) || (impulse && (!reaction || approach !== "will")))
       throw new Error("VILEBORN.Power.Changed");
+
     const exploration = heritage ? planHeritageExploration(state) : null;
     const impulseTarget = impulse ? validateImpulseResistance(state) : null;
     const expectedPowers = JSON.stringify(state.powers);
@@ -211,15 +214,17 @@ export const openRollDialog = async (
 
     let request: RollRequest;
     let mode: MessageMode;
+
     try {
-      // Never accept a user-supplied intensity or target for these two actions.
       if (exploration) data.darkness = String(exploration.threshold);
       if (impulseTarget !== null) data.difficulty = String(impulseTarget);
+
       request = {
         ...parseRollForm(approach, kind, data),
         ...(heritage ? { heritage: true } : {}),
         ...(impulse ? { impulse: true } : {}),
       };
+
       mode = parseMessageMode(data.messageMode);
     } catch {
       notify.error("VILEBORN.Error.InvalidRollInput");
@@ -241,6 +246,15 @@ export const openRollDialog = async (
       return;
     }
 
+    if (
+      mode === "blind" &&
+      game.user?.isGM !== true &&
+      kind !== "reaction" &&
+      actor.characterState.progression.stage > 1
+    ) {
+      notify.warn("VILEBORN.Progression.BlindKeep");
+      return;
+    }
     let rollState = actor.characterState;
     if (heritage) {
       rollState = await reserveHeritageRoll(actor, request, state.powers.heritageMarks);
@@ -259,6 +273,7 @@ export const openRollDialog = async (
         };
       },
       chooseReroll,
+      chooseKeep,
     });
 
     if (!actor.isOwner) {
