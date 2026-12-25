@@ -4,6 +4,13 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
+## [0.10.0] — Core compendia and Egas (candidate)
+
+- Bundled Brazilian Portuguese Core Book catalog: 105 typed Items, 24 Challenge definitions and 6 Egas reference journals; stable identity, reciprocal power references and printed source pages.
+- Explicit GM-only installer reads the local catalog outside the served build and creates six native world compendia, locks new packs, keeps GM challenge/setting content private and optionally publishes the four public Item categories in world folders for the existing creation and character sheets. Re-running only creates missing definitions; existing documents and their ownership are not overwritten.
+- Actor owners may copy tagged public catalog Items they can observe; custom definitions still require source ownership. No new power automation or artwork. English interface supported; book-derived content remains Portuguese.
+- Installation is world-specific and not automatic. Full target build and Foundry acceptance remain required.
+
 ## [0.9.0] — Challenges and GM tools (candidate)
 
 - New Challenge Actor subtype with a GM-only functional sheet: name, category, description, source, progress boxes, six approach difficulty adjustments, round count, setback guidance, special rules, and distinct progress triggers and d12 effect rows. Keep Actor permissions at None for players; no hidden text is published to the chat.
