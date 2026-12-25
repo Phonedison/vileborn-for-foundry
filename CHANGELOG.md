@@ -4,6 +4,13 @@ All notable changes to the Vileborn Foundry VTT system will be documented in thi
 
 The project follows Semantic Versioning.
 
+## [0.12.0] — Stabilization (candidate)
+
+- Validate and normalize version-1 roll-card data before publication, re-rendering and GM actions. Reconstruct dice, rerolls, bond substitutions, retained dice and totals; reject inconsistent flags and ignore unknown template context keys. Retain compatibility with single-die cards without `keepLimit`/`keptDice`. This is consistency validation, not proof of authenticity.
+- Share a local per-message mutation guard between bond support and challenge recording. Recheck ownership and blind-roll prompt restrictions after asynchronous power reservations.
+- Recheck source permissions after compendium reads, reject orphaned/misattributed compendium Items and preserve world-definition priority. Revalidate ownership, character state, embedded IDs and selected-source access during creation; preserve compensating cleanup.
+- Add 13 regression tests (181 total), preserve 327 localization keys, API v1, functional templates and optional module boundaries. No data migration or new dependencies. Document the remaining release gates in `docs/qa-v0.12.0.md`.
+
 ## [0.11.1] — Visual separation (candidate)
 
 - Extract Codex Crepuscular category artwork and design references to the independent visual package; preserve the functional sheet and chat templates in the system.
