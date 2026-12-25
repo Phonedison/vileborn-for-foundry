@@ -2,6 +2,7 @@ import type Item from "@client/documents/item.mjs";
 import { getItemDefaultImage } from "../config/system.ts";
 import type { VilebornActor } from "../documents/actor.ts";
 import { duplicateItem, isAppliedItem, planBackground, type BackgroundChoice } from "../rules/backgrounds.ts";
+import { learnedGiftIds } from "../rules/progression.ts";
 import { queueCharacterUpdate } from "./character-service.ts";
 
 export const applyBackground = (actor: VilebornActor, choice: BackgroundChoice): Promise<void> =>
@@ -38,6 +39,9 @@ export const copyCharacterItem = (actor: VilebornActor, source: Item): Promise<v
 export const removeCharacterItem = (actor: VilebornActor, id: string): Promise<void> =>
   queueCharacterUpdate(actor, async () => {
     if (!actor.items.get(id)) throw new Error("VILEBORN.Background.InvalidSelection");
-    if (isAppliedItem(actor.characterState.backgrounds, id)) throw new Error("VILEBORN.Background.AppliedItemLocked");
+
+    if (isAppliedItem(actor.characterState.backgrounds, id) || learnedGiftIds(actor.characterState).includes(id))
+      throw new Error("VILEBORN.Background.AppliedItemLocked");
+
     await actor.deleteEmbeddedDocuments("Item", [id]);
   });
