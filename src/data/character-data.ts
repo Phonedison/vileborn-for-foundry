@@ -5,7 +5,7 @@ import { defaultConditions } from "../config/conditions.ts";
 import { defaultBackgrounds, emptyBackground } from "../rules/backgrounds.ts";
 import { MAX_WOUNDS } from "../rules/character.ts";
 import { defaultPowerState, validHeritageMarks, validPowerIds } from "../rules/powers.ts";
-
+import { defaultProgression, GRANT_KINDS, STAGES, validCounter, validSession } from "../rules/progression.ts";
 import { defaultSocialState, validBondStrength } from "../rules/social.ts";
 
 const defineCharacterSchema = () => {
@@ -43,26 +43,81 @@ const defineCharacterSchema = () => {
       validate: validPowerIds,
     });
 
-  const motivation = () => new fields.SchemaField({
-    text: new fields.StringField({ initial: "", nullable: false }),
-    marked: condition(),
-  });
+  const motivation = () =>
+    new fields.SchemaField({
+      text: new fields.StringField({ initial: "", nullable: false }),
+      marked: condition(),
+    });
+
+  const stage = () =>
+    new fields.NumberField<number, number, true, false, true>({
+      required: true,
+      nullable: false,
+      initial: 1,
+      choices: [...STAGES],
+    });
+
+  const counter = () =>
+    new fields.NumberField<number, number, true, false, true>({
+      required: true,
+      nullable: false,
+      initial: 0,
+      validate: validCounter,
+    });
+
+  const session = () =>
+    new fields.NumberField<number, number, true, false, true>({
+      required: true,
+      nullable: false,
+      initial: 1,
+      validate: validSession,
+    });
+
   return {
-    social: new fields.SchemaField({
-      bonds: new fields.ArrayField(new fields.SchemaField({
-        targetUuid: new fields.StringField({ required: true, nullable: false, blank: false }),
-        name: new fields.StringField({ required: true, nullable: false, blank: false }),
-        strength: new fields.NumberField({ initial: 4, nullable: false, validate: validBondStrength }),
-        marked: condition(),
-      }), { initial: [] }),
-      aspiration: motivation(),
-      duty: motivation(),
-      resources: new fields.ArrayField(new fields.SchemaField({
-        name: new fields.StringField({ required: true, nullable: false, blank: false }),
-        details: new fields.StringField({ initial: "", nullable: false }),
-        consumable: condition(),
-      }), { initial: [] }),
-    }, { required: true, nullable: false, initial: defaultSocialState }),
+    progression: new fields.SchemaField(
+      {
+        stage: stage(),
+        mode: new fields.StringField({ initial: "acts", nullable: false, choices: ["acts", "rapid"] }),
+        session: session(),
+        grants: new fields.ArrayField(
+          new fields.SchemaField({
+            stage: stage(),
+            session: session(),
+            kind: new fields.StringField({ required: true, nullable: false, choices: [...GRANT_KINDS] }),
+            value: new fields.StringField({ required: true, nullable: false, blank: false }),
+          }),
+          { initial: [] }
+        ),
+        doses: counter(),
+        dependency: counter(),
+        pendingHealing: counter(),
+      },
+      { required: true, nullable: false, initial: defaultProgression }
+    ),
+    social: new fields.SchemaField(
+      {
+        bonds: new fields.ArrayField(
+          new fields.SchemaField({
+            targetUuid: new fields.StringField({ required: true, nullable: false, blank: false }),
+            name: new fields.StringField({ required: true, nullable: false, blank: false }),
+            strength: new fields.NumberField({ initial: 4, nullable: false, validate: validBondStrength }),
+            marked: condition(),
+          }),
+          { initial: [] }
+        ),
+        aspiration: motivation(),
+        duty: motivation(),
+        resources: new fields.ArrayField(
+          new fields.SchemaField({
+            name: new fields.StringField({ required: true, nullable: false, blank: false }),
+            details: new fields.StringField({ initial: "", nullable: false }),
+            consumable: condition(),
+          }),
+          { initial: [] }
+        ),
+      },
+      { required: true, nullable: false, initial: defaultSocialState }
+    ),
     powers: new fields.SchemaField(
       {
         heritageMarks: new fields.NumberField({
