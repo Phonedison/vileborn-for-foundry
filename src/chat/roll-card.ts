@@ -1,7 +1,8 @@
+import { chooseKeep } from "../applications/keep-dialog.ts";
 import { APPROACH_LABELS } from "../config/approaches.ts";
 import { SYSTEM_ID, SYSTEM_PATH } from "../config/system.ts";
 import { VilebornActor } from "../documents/actor.ts";
-import type { Outcome, RollPlan } from "../rules/dice/engine.ts";
+import { keepOptions, selectKept, type Outcome, type RollPlan } from "../rules/dice/engine.ts";
 import { applyBondToOutcome, bondSupportDice } from "../rules/social.ts";
 import type { RollExecution } from "../services/roll-service.ts";
 import { commitSocialAction } from "../services/social-service.ts";
@@ -29,6 +30,7 @@ interface RollCardData {
   original: number[];
   bondHistory?: { supporter: string; index: number; before: number; after: number }[];
 }
+
 interface SerializedRoll {
   toJSON(): object;
 }
@@ -52,12 +54,12 @@ const renderCard = (data: RollCardData): Promise<string> => {
     dark: plan.kind === "dark",
     heritageAdjusted:
       plan.heritage && outcome.darknessResult !== null ? outcome.darknessResult + plan.totalModifier : null,
-    heritageKept: !!plan.heritage && outcome.kept.index === plan.count,
+    heritageKept: !!plan.heritage && (outcome.keptDice ?? [outcome.kept]).some((d) => d.index === plan.count),
     dice: outcome.dice.map((d) => ({
       ...d,
       number: d.index + 1,
       original: original[d.index],
-      kept: d.index === outcome.kept.index,
+      kept: (outcome.keptDice ?? [outcome.kept]).some((k) => k.index === d.index),
       rerolled: outcome.reroll?.index === d.index,
     })),
   });
@@ -134,13 +136,17 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
   try {
     const data = readRollCard(message);
     if (!data) throw new Error("VILEBORN.Social.Changed");
+
     const expected = JSON.stringify(data);
     if (JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected) throw new Error("VILEBORN.Social.Changed");
+
     const choices = eligibleSupporters(data);
     if (!choices.length) throw new Error("VILEBORN.Social.NoSupport");
+
     const content = await foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/dialogs/bond.hbs`, {
       choices,
     });
+
     const result: unknown = await foundry.applications.api.DialogV2.wait({
       window: { title: game.i18n.localize("VILEBORN.Social.Support") },
       content,
@@ -162,6 +168,7 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
 
     if (result === null || result === undefined) return;
     if (!(result instanceof FormData)) throw new Error("VILEBORN.Social.Invalid");
+
     const selection = result.get("choice");
     if (typeof selection !== "string" || !selection) throw new Error("VILEBORN.Social.Invalid");
 
@@ -172,7 +179,16 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
     const supporter = game.actors?.contents.find((a) => a.uuid === choice?.uuid);
 
     if (!choice || !(supporter instanceof VilebornActor)) throw new Error("VILEBORN.Social.Changed");
-    const outcome = applyBondToOutcome(data.plan, data.outcome, choice.index, choice.strength);
+
+    let outcome = applyBondToOutcome(data.plan, data.outcome, choice.index, choice.strength);
+
+    const keep = keepOptions(data.plan, outcome.dice, outcome.darknessResult);
+
+    if (keep.length > 1) {
+      const count = await chooseKeep(data.plan, outcome, keep);
+      if (count !== null) outcome = selectKept(data.plan, outcome, count);
+    }
+
     const next: RollCardData = {
       ...data,
       outcome,
@@ -181,6 +197,7 @@ const useBondOnCard = async (message: foundry.documents.ChatMessage): Promise<vo
         { supporter: supporter.name ?? "", index: choice.index + 1, before: choice.before, after: choice.strength },
       ],
     };
+
     const updatedContent = await renderCard(next);
 
     if (!isGM() || !message.isContentVisible || JSON.stringify(message.getFlag(SYSTEM_ID, "roll")) !== expected)
@@ -238,11 +255,10 @@ export const registerRollCardHook = (): void => {
       container.append(button);
     };
 
-    // The native hook is synchronous. Attach immediately when the stored card is present.
-    // Do not hide the action based on eligibility at render time: actors can change later.
     if (existingCard) attachSupport(existingCard);
+
     if (!target) return;
-    // Preserve per-client localization and support core roll layouts without custom content.
+
     void renderCard(data)
       .then((content) => {
         if (!message.isContentVisible) return;
